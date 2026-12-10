@@ -54,6 +54,7 @@ function zoneOf(od) {
 function channelOf(meta) {
   if (meta.channel === 'T' || meta.channel === 'A') return meta.channel;
   if (/direct/i.test(meta.paymentMethod || '')) return 'T';
+  // T = tablet; A e W (web) sono entrambi ordini online e per Mexal restano 'A'
   return String(meta.orderNumber || '').charAt(0).toUpperCase() === 'T' ? 'T' : 'A';
 }
 

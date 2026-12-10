@@ -36,6 +36,12 @@ exports.handler = async (event) => {
   const orderProducts   = (body.orderProducts   || '').substring(0, 500);
   const orderTotals     = (body.orderTotals     || '').substring(0, 200);
   const promoCode       = (body.promoCode       || '').substring(0, 24);
+  // Canale d'ordine: 'A' = app installata, 'W' = sito web nel browser (v123). Se manca, resta 'A' come prima.
+  const channel         = body.channel === 'W' ? 'W' : 'A';
+  // Dopo il pagamento il cliente torna sullo stesso indirizzo da cui e' partito (sito o app), non su un altro dominio.
+  const ALLOWED_ORIGINS = ['https://wineclub.sienawine.it', 'https://ciliegio-shop.netlify.app'];
+  const reqOrigin = String((event.headers && (event.headers.origin || event.headers.Origin)) || '').replace(/\/$/, '');
+  const baseUrl = ALLOWED_ORIGINS.indexOf(reqOrigin) >= 0 ? reqOrigin : ALLOWED_ORIGINS[0];
 
   // Dati strutturati dell'ordine (righe con codice Mexal, totali, dazi, cliente separato...).
   // Stripe accetta max 500 caratteri per valore di metadata: il JSON viene spezzato in blocchi
@@ -68,8 +74,9 @@ exports.handler = async (event) => {
     'metadata[order_totals]='   + encodeURIComponent(orderTotals),
     'metadata[payment_method]='   + encodeURIComponent(method),
     'metadata[promo_code]='       + encodeURIComponent(promoCode),
-    'success_url=' + encodeURIComponent('https://ciliegio-shop.netlify.app/CiliegioShop.html?payment=success'),
-    'cancel_url=' + encodeURIComponent('https://ciliegio-shop.netlify.app/CiliegioShop.html?payment=cancel'),
+    'metadata[channel]='          + channel,
+    'success_url=' + encodeURIComponent(baseUrl + '/?payment=success&session_id=') + '{CHECKOUT_SESSION_ID}',
+    'cancel_url=' + encodeURIComponent(baseUrl + '/?payment=cancel'),
   ].join('&');
 
   return new Promise(function(resolve) {

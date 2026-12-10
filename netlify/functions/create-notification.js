@@ -730,7 +730,8 @@ async function handleEvent(stripeEvent, brevoKey) {
     let orderNumber = '';
     if (!isQuoteRequest) {
       try {
-        orderNumber = await allocateOrderNumber(orderKey, paymentMethod === 'direct_sale' ? 'T' : 'A');
+        // T = tablet in azienda, W = sito web nel browser, A = app installata (e ordini senza canale, come prima)
+        orderNumber = await allocateOrderNumber(orderKey, paymentMethod === 'direct_sale' ? 'T' : (m.channel === 'W' ? 'W' : 'A'));
       } catch (e) {
         console.error('Order number error:', e.message);
         await alertFailure(brevoKey, '⚠️ CiliegioShop — numero ordine NON assegnato — ' + customerName,

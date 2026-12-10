@@ -624,6 +624,7 @@ const I18N = {
     },
     error:{title:'Configuration Error',msg:'Unable to load data. Check the URLs in window.CFG.'},
     header:{home:'⌂ Home'},
+    thanks:{title:"Thank you for your order!",orderNo:"Order number",total:"Total paid",msg:"We have received your payment. A confirmation email is on its way — if you do not see it, please check your spam folder.",wait:"Confirming your order…",noNum:"Your order number will be in the confirmation email.",close:"Close",cancelTitle:"Payment cancelled",cancelMsg:"No payment was made and nothing was charged."},
     caWarn:{title:'Shipping Restriction',msg:'Please note that you cannot ship alcohol to your destination province or region!',btn:'I Understand'},
     dutyPopup:{title:'Important Notice',cancel:'Cancel',confirm:'I Understand — Send Order'},
     form:{
@@ -741,6 +742,7 @@ const I18N = {
     },
     error:{title:'Errore di configurazione',msg:"Impossibile caricare i dati. Controlla gli URL in window.CFG."},
     header:{home:'⌂ Home'},
+    thanks:{title:"Grazie per il tuo ordine!",orderNo:"Numero ordine",total:"Totale pagato",msg:"Abbiamo ricevuto il tuo pagamento. Ti stiamo inviando una email di conferma: se non la vedi, controlla nella cartella spam.",wait:"Stiamo confermando il tuo ordine…",noNum:"Il numero d'ordine sarà nella email di conferma.",close:"Chiudi",cancelTitle:"Pagamento annullato",cancelMsg:"Nessun pagamento effettuato e nessun addebito."},
     caWarn:{title:'Restrizione di spedizione',msg:'Attenzione: non è possibile spedire alcolici nella tua provincia o regione di destinazione!',btn:'Ho capito'},
     dutyPopup:{title:'Avviso importante',cancel:'Annulla',confirm:"Ho capito — Invia l'ordine"},
     form:{
@@ -858,6 +860,7 @@ const I18N = {
     },
     error:{title:'Konfigurationsfehler',msg:'Daten konnten nicht geladen werden. Überprüfen Sie die URLs in window.CFG.'},
     header:{home:'⌂ Start'},
+    thanks:{title:"Vielen Dank für Ihre Bestellung!",orderNo:"Bestellnummer",total:"Gesamtbetrag bezahlt",msg:"Wir haben Ihre Zahlung erhalten. Eine Bestätigungs-E-Mail ist unterwegs – falls Sie sie nicht finden, prüfen Sie bitte Ihren Spam-Ordner.",wait:"Ihre Bestellung wird bestätigt…",noNum:"Ihre Bestellnummer steht in der Bestätigungs-E-Mail.",close:"Schließen",cancelTitle:"Zahlung abgebrochen",cancelMsg:"Es wurde keine Zahlung vorgenommen und nichts abgebucht."},
     caWarn:{title:'Versandbeschränkung',msg:'Bitte beachten Sie, dass wir keinen Alkohol in Ihre Provinz oder Region versenden können!',btn:'Verstanden'},
     dutyPopup:{title:'Wichtiger Hinweis',cancel:'Abbrechen',confirm:'Verstanden — Bestellung senden'},
     form:{
@@ -975,6 +978,7 @@ const I18N = {
     },
     error:{title:'Erreur de configuration',msg:'Impossible de charger les données. Vérifiez les URL dans window.CFG.'},
     header:{home:'⌂ Accueil'},
+    thanks:{title:"Merci pour votre commande !",orderNo:"Numéro de commande",total:"Total payé",msg:"Nous avons bien reçu votre paiement. Un e-mail de confirmation vous est envoyé — si vous ne le voyez pas, vérifiez vos courriers indésirables.",wait:"Confirmation de votre commande…",noNum:"Votre numéro de commande figurera dans l'e-mail de confirmation.",close:"Fermer",cancelTitle:"Paiement annulé",cancelMsg:"Aucun paiement n'a été effectué et rien n'a été débité."},
     caWarn:{title:'Restriction de livraison',msg:"Veuillez noter que nous ne pouvons pas expédier d'alcool vers votre province ou région de destination !",btn:'Compris'},
     dutyPopup:{title:'Avis important',cancel:'Annuler',confirm:'Compris — Envoyer la commande'},
     form:{
@@ -1092,6 +1096,7 @@ const I18N = {
     },
     error:{title:'Error de configuración',msg:'No se pudieron cargar los datos. Comprueba las URL en window.CFG.'},
     header:{home:'⌂ Inicio'},
+    thanks:{title:"¡Gracias por tu pedido!",orderNo:"Número de pedido",total:"Total pagado",msg:"Hemos recibido tu pago. Te estamos enviando un correo de confirmación; si no lo ves, revisa la carpeta de spam.",wait:"Confirmando tu pedido…",noNum:"El número de pedido estará en el correo de confirmación.",close:"Cerrar",cancelTitle:"Pago cancelado",cancelMsg:"No se realizó ningún pago y no se cobró nada."},
     caWarn:{title:'Restricción de envío',msg:'Ten en cuenta que no podemos enviar alcohol a tu provincia o región de destino.',btn:'Entendido'},
     dutyPopup:{title:'Aviso importante',cancel:'Cancelar',confirm:'Entendido — Enviar pedido'},
     form:{
@@ -1567,6 +1572,7 @@ function App(){
   const [showPrivacy,setShowPrivacy]     = useState(false);
   const [privacyJson,setPrivacyJson]     = useState(null);
   const [showCAWarn,setShowCAWarn]       = useState(false);
+  const [thanks,setThanks]               = useState(null); // v123: popup dopo il pagamento {kind:'success'|'cancel',...}
   const [dutyReminder,setDutyReminder]   = useState(null); // null or message string
   const [cookieConsent,setCookieConsent] = useState(()=>localStorage.getItem('ciliegio_cookie_consent'));
   const [splashReady,setSplashReady]     = useState(()=>{
@@ -1584,6 +1590,20 @@ function App(){
       if(p.get('payment')==='success'||p.get('payment')==='cancel'){
         sessionStorage.removeItem('ciliegio_pending_order');
         window.history.replaceState({},'',window.location.pathname);
+        if(p.get('payment')==='cancel') setThanks({kind:'cancel'});
+        else {
+          // v123: popup di ringraziamento con numero ordine e totale (il numero arriva dal server dopo il webhook di Stripe, puo' servire qualche secondo)
+          const sid=p.get('session_id')||'';
+          setThanks({kind:'success',loading:!!sid});
+          if(sid){ let tries=0;
+            const poll=()=>{ tries++;
+              fetch('/.netlify/functions/order-status?session_id='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
+                if(d&&d.found&&d.orderNumber) setThanks({kind:'success',loading:false,orderNumber:d.orderNumber,amount:d.amount,currency:d.currency});
+                else if(tries<10) setTimeout(poll,1500);
+                else setThanks({kind:'success',loading:false});
+              }).catch(()=>{ if(tries<10) setTimeout(poll,1500); else setThanks({kind:'success',loading:false}); }); };
+            poll(); }
+        }
       }
     })();
 
@@ -1841,6 +1861,7 @@ function App(){
           orderTotals:('Products Total: €'+prod.toFixed(2)+(discount>0?'|'+discLabel+': -€'+discount.toFixed(2):'')+(duty>0?'|Import Duties (10%): €'+duty.toFixed(2):'')+('|Shipping ('+(aRate?aRate.label:'N/A')+'): €'+effectiveSc.toFixed(2))+'|FINAL TOTAL: €'+total.toFixed(2)).substring(0,490),
           method:method,
           promoCode: activePromo ? activePromo.code : '',
+          channel: (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true?'A':'W',
           orderData: buildOrderData(false),
         })
       });
@@ -1886,7 +1907,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.122</span>}
+                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.123</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -1908,6 +1929,30 @@ function App(){
           onEnableClubTest={()=>{setClubTest(true);setShowLogin(false);}}/>}
         {showWineClubCalc && <WineClubCalculator onClose={()=>setShowWineClubCalc(false)}/>}
         {showPromoManager && <PromoManager onClose={()=>setShowPromoManager(false)}/>}
+        {thanks && (
+          <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+            <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'380px',width:'100%',padding:'28px',textAlign:'center'}}>
+              <div style={{fontSize:'3rem',marginBottom:'12px'}}>{thanks.kind==='success'?'🍷':'ℹ️'}</div>
+              <h2 className="gold-text font-bold uppercase mb-4" style={{fontSize:'15px',letterSpacing:'0.05em'}}>{thanks.kind==='success'?L.thanks.title:L.thanks.cancelTitle}</h2>
+              {thanks.kind==='success'
+                ? <>
+                    <p className="text-gray-300 mb-4" style={{fontSize:'13px',lineHeight:'1.7'}}>{L.thanks.msg}</p>
+                    {thanks.loading
+                      ? <p className="text-gray-400 mb-6" style={{fontSize:'12px'}}>{L.thanks.wait}</p>
+                      : thanks.orderNumber
+                        ? <div className="mb-6" style={{border:'1px solid #D4AF37',borderRadius:'8px',padding:'12px'}}>
+                            <p className="text-gray-400" style={{fontSize:'11px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{L.thanks.orderNo}</p>
+                            <p className="gold-text font-bold" style={{fontSize:'22px',margin:'2px 0 8px'}}>{thanks.orderNumber}</p>
+                            {thanks.amount&&<><p className="text-gray-400" style={{fontSize:'11px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{L.thanks.total}</p>
+                            <p className="text-white font-bold" style={{fontSize:'18px'}}>{(thanks.currency==='EUR'?'€':thanks.currency+' ')}{Number(thanks.amount).toFixed(2)}</p></>}
+                          </div>
+                        : <p className="text-gray-400 mb-6" style={{fontSize:'12px'}}>{L.thanks.noNum}</p>}
+                  </>
+                : <p className="text-gray-300 mb-6" style={{fontSize:'13px',lineHeight:'1.7'}}>{L.thanks.cancelMsg}</p>}
+              <button onClick={()=>setThanks(null)} className="w-full p-3 rounded gold-bg font-bold uppercase hover:bg-yellow-600 transition" style={{fontSize:'14px',letterSpacing:'0.05em'}}>{L.thanks.close}</button>
+            </div>
+          </div>
+        )}
         {showCAWarn && (
           <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
             <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'360px',width:'100%',padding:'28px',textAlign:'center'}}>
