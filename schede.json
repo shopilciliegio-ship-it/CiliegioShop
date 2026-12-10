@@ -1,0 +1,1437 @@
+{
+ "_note": "Schede tecniche prodotto. Chiave = id prodotto di products.json. Dati importati dall'etichetta elettronica (passetichette.it). Testi con **parola** = allergene in grassetto.",
+ "producer": {
+  "name": "SOC. AGR. IL CILIEGIO DI PATTARO S. & FIGLI s.s.",
+  "address": "VIA UOPINI 94",
+  "city": "MONTERIGGIONI (SI)",
+  "country": "ITALIA",
+  "phone": "0577309055",
+  "email": "info@ilciliegio.com",
+  "icqrf": "SI6364"
+ },
+ "products": {
+  "42": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VITVBB23BS00750THEIA",
+   "sku": "VITVBB23BS00750THEIA",
+   "origin": "ITALIA",
+   "color": "BIANCO",
+   "geo": "Bianco Italia",
+   "grapes": "Trebbiano, Malvasia",
+   "ean": "8032610050191",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "63.1",
+    "kj": "264",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0.1",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglie",
+      "type": "Vetro incolore",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "Capsule termoretraibili in PVC (con disco interno in alluminio)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottles",
+      "type": "Colorless glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "PVC heat-shrink capsules (with internal aluminum disc)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flaschen",
+      "type": "Weißglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapseln",
+      "type": "PVC-Schrumpfkapseln (mit innerer Aluminiumscheibe)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteilles",
+      "type": "Verre incolore",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "Capsules thermo-rétractables en PVC (avec disque interne en aluminium)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botellas",
+      "type": "Vidrio incoloro",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas termorretráctiles de PVC (con disco interior de aluminio)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "2": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VIIGBB23BS00750",
+   "sku": "VIIGBB23BS00750",
+   "origin": "ITALIA",
+   "color": "BIANCO",
+   "geo": "TOSCANA BIANCO IGT",
+   "grapes": "MALVASIA, TREBBIANO, GRECHETTO",
+   "vintage": "2025",
+   "ean": "8032610050030",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414))"
+   },
+   "nutrition": {
+    "kcal": "65.97",
+    "kj": "276",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglie",
+      "type": "Vetro incolore",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "Capsule termoretraibili in PVC (con disco interno in alluminio)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottles",
+      "type": "Colorless glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "PVC heat-shrink capsules (with internal aluminum disc)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flaschen",
+      "type": "Weißglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapseln",
+      "type": "PVC-Schrumpfkapseln (mit innerer Aluminiumscheibe)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteilles",
+      "type": "Verre incolore",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "Capsules thermo-rétractables en PVC (avec disque interne en aluminium)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botellas",
+      "type": "Vidrio incoloro",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas termorretráctiles de PVC (con disco interior de aluminio)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "3": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VIIGRR23BS00750",
+   "sku": "VIIGRR23BS00750",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "TOSCANA ROSSO IGT",
+   "grapes": "SANGIOVESE, MERLOT, SYRAH",
+   "vintage": "2025",
+   "ean": "8032610050054",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "74",
+    "kj": "310",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "Capsule termoretraibili in PVC (con disco interno in alluminio)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "PVC heat-shrink capsules (with internal aluminum disc)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapseln",
+      "type": "PVC-Schrumpfkapseln (mit innerer Aluminiumscheibe)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "Capsules thermo-rétractables en PVC (avec disque interne en aluminium)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas termorretráctiles de PVC (con disco interior de aluminio)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "6": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VICSAR23BS00750",
+   "sku": "VICSAR23BS00750",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "CHIANTI COLLI SENESI DOCG",
+   "grapes": "SANGIOVESE, MERLOT, PETIT VERDOT",
+   "vintage": "2025",
+   "ean": "8032610050016",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "77",
+    "kj": "322",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
+  "7": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VICSAR20BS00750",
+   "sku": "VICSAR20BS00750",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "CHIANTI COLLI SENESI DOCG",
+   "grapes": "SANGIOVESE, COLORINO, CILIEGIOLO",
+   "vintage": "2021",
+   "ean": "8032610050023",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "84.85",
+    "kj": "355",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
+  "8": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VIIGRR21BS00750INF",
+   "sku": "VIIGRR21BS00750INF",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "TOSCANA ROSSO IGT",
+   "grapes": "SANGIOVESE, CABERNET SAUVIGNON",
+   "vintage": "2023",
+   "ean": "8032610050108",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "84.85",
+    "kj": "355",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
+  "10": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VIIGVB24BS00750FOR",
+   "sku": "VIIGVB24BS00750FOR",
+   "origin": "ITALIA",
+   "color": "BIANCO",
+   "geo": "Toscana Bianco IGT",
+   "grapes": "Viognier",
+   "vintage": "2025",
+   "ean": "8032610050085",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "71",
+    "kj": "297",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
+  "11": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VIVDAB18BA00750",
+   "sku": "VIVDAB18BA00750",
+   "origin": "ITALIA",
+   "color": "AMBRATO",
+   "geo": "VIN SANTO DEL CHIANTI DOC",
+   "grapes": "MALVASIA AROMATICA, TREBBIANO, CHARDONNAY",
+   "vintage": "2020",
+   "ean": "8032610050115",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "99.19",
+    "kj": "415",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "2.7",
+    "sugars": "2.7",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglie",
+      "type": "Vetro incolore",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottles",
+      "type": "Colorless glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flaschen",
+      "type": "Weißglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteilles",
+      "type": "Verre incolore",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botellas",
+      "type": "Vidrio incoloro",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
+  "12": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VISPUBBS00750DOLCE",
+   "sku": "VISPUB BS00750DOLCE",
+   "origin": "ITALIA",
+   "color": "BIANCO",
+   "ean": "8032610050139",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Mosto di uve concentrato, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414))",
+    "en": "Grapes, Concentrated grape must, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414))",
+    "de": "Trauben, Traubenmostkonzentrat, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414))",
+    "fr": "Raisins, Moût de raisin concentré, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414))",
+    "es": "Uvas, Mosto de uva concentrado, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414))"
+   },
+   "nutrition": {
+    "kcal": "83",
+    "kj": "347.27",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "11.2",
+    "sugars": "11.2",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     },
+     {
+      "code": "FE 40",
+      "item": "Gabbiette per tappo spumante",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     },
+     {
+      "code": "FE 40",
+      "item": "Cages for sparkling wine corks",
+      "type": "Steel",
+      "use": "Steel collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     },
+     {
+      "code": "FE 40",
+      "item": "Drahtkörbe für Sektkorken",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     },
+     {
+      "code": "FE 40",
+      "item": "Muselets",
+      "type": "Acier",
+      "use": "Collecte de l’acier"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     },
+     {
+      "code": "FE 40",
+      "item": "Bozales para tapón de espumoso",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     }
+    ]
+   }
+  },
+  "13": {
+   "kind": "wine",
+   "source": "https://passetichette.it/view_product/1147566000CLG1VISPUSBS00750S",
+   "sku": "VISPUS BS00750S",
+   "origin": "ITALIA",
+   "color": "ROSATO",
+   "ean": "8032610050481",
+   "volume_ml": 750,
+   "ingredients": {
+    "it": "Uve, Saccarosio, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414))",
+    "en": "Grapes, Sucrose, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414))",
+    "de": "Trauben, Saccharose, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414))",
+    "fr": "Raisins, Saccharose, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414))",
+    "es": "Uvas, Sacarosa, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414))"
+   },
+   "nutrition": {
+    "kcal": "73",
+    "kj": "305.43",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "1.17",
+    "sugars": "1.17",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglie",
+      "type": "Vetro incolore",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     },
+     {
+      "code": "FE 40",
+      "item": "Gabbiette per tappo spumante",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottles",
+      "type": "Colorless glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     },
+     {
+      "code": "FE 40",
+      "item": "Cages for sparkling wine corks",
+      "type": "Steel",
+      "use": "Steel collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flaschen",
+      "type": "Weißglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     },
+     {
+      "code": "FE 40",
+      "item": "Drahtkörbe für Sektkorken",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteilles",
+      "type": "Verre incolore",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     },
+     {
+      "code": "FE 40",
+      "item": "Muselets",
+      "type": "Acier",
+      "use": "Collecte de l’acier"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botellas",
+      "type": "Vidrio incoloro",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     },
+     {
+      "code": "FE 40",
+      "item": "Bozales para tapón de espumoso",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     }
+    ]
+   }
+  }
+ }
+}

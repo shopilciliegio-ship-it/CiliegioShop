@@ -8,6 +8,10 @@ L'UNICO foglio da modificare e' "Codici Mexal" (cartella CiliegioShop, file "Cod
 una riga per codice Mexal, con le colonne dell'esportazione (Codice, Descrizione, UM, EAN, Natura, Gruppo) piu',
 per i codici che sono nello shop (colonna "Nello shop" = si), le colonne da compilare:
     Disponibile (si/no) | Prezzo EUR | IVA % | Nome inglese (shop) | Italiano | Deutsch | Francais | Espanol
+SCHEDE TECNICHE DEI VINI: il foglio "Schede vini" (una riga per codice Mexal; il foglio "Produttore" ha i dati dell'azienda
+e il codice ICQRF) e' il secondo foglio da modificare: annata, grado alcolico, uvaggio, ingredienti nelle 5 lingue, valori
+nutrizionali, imballaggi, note IT/EN. Con --importa genera schede.json (letto dallo shop per il popup "Scheda tecnica").
+Una riga senza ingredienti e senza valori nutrizionali non produce nessuna scheda (il pulsante non compare).
 I fogli "Abbinamento shop" e "Nomi per lingua" sono solo una vista: li riscrive lo script a ogni esecuzione,
 leggendo "Codici Mexal". Non vanno modificati.
 
@@ -287,7 +291,252 @@ def importa():
         print("Ancora senza aliquota:")
         for x in senza:
             print(" -", x)
+    importa_schede(prods, master)
     print("\nproducts.json aggiornato (in locale). Per pubblicare nello shop serve commit + push.")
+
+
+# ---- schede tecniche vini (foglio 'Schede vini' -> schede.json) --------------------------------------------------
+
+SCHEDE_JSON = os.path.join(HERE, "schede.json")
+LANG5 = (("it", "IT"), ("en", "EN"), ("de", "DE"), ("fr", "FR"), ("es", "ES"))
+NUT = (("kcal", "Energia kcal"), ("kj", "Energia kJ"), ("fat", "Grassi g"), ("sat", "di cui saturi g"),
+       ("mono", "monoinsaturi g"), ("poly", "polinsaturi g"), ("carb", "Carboidrati g"), ("sugars", "di cui zuccheri g"),
+       ("polyols", "polioli g"), ("starch", "amido g"), ("fiber", "Fibre g"), ("protein", "Proteine g"),
+       ("salt", "Sale g"), ("vitamins", "Vitamine e sali minerali g"))
+# (chiave, intestazione, larghezza, a capo)
+SCHEDE_FIELDS = (
+    [("code", "Codice Mexal", 12, False), ("name", "Prodotto (shop)", 44, False), ("vintage", "Annata", 8, False),
+     ("abv", "Grado alcolico % vol", 11, False), ("geo", "Denominazione / IGT", 30, False), ("grapes", "Uvaggio", 32, False),
+     ("color", "Colore (BIANCO / ROSSO / ROSATO / AMBRATO)", 14, False), ("vol", "Formato ml", 9, False),
+     ("ean", "EAN (da Mexal)", 15, False), ("sku", "SKU", 22, False), ("origin", "Provenienza", 11, False)]
+    + [("ing_" + c, "Ingredienti " + L, 46, True) for c, L in LANG5]
+    + [("n_" + k, "Per 100 ml: " + h, 11, False) for k, h in NUT]
+    + [("pk_" + c, "Imballaggi " + L, 40, True) for c, L in LANG5]
+    + [("note_it", "Note IT", 40, True), ("note_en", "Note EN", 40, True), ("source", "Link etichetta", 30, False)])
+H_PRODUTTORE = (("name", "Ragione sociale"), ("address", "Indirizzo"), ("city", "Citta'"), ("country", "Paese"),
+                ("phone", "Telefono"), ("email", "Email"), ("icqrf", "Codice ICQRF"))
+ALLERGENI = {
+    "it": "solfiti|uova|latte|lisozima|caseina", "en": "sulphites|sulfites|eggs?|milk|lysozyme|casein",
+    "de": "sulfite|eier|milch|lysozym|kasein", "fr": "sulfites|oeufs|œufs|lait|lysozyme|caséine",
+    "es": "sulfitos|huevos?|leche|lisozima|caseína"}
+
+
+def _vintage(*testi):
+    import re
+    for t in testi:
+        m = re.search(r"\b(19|20)\d{2}\b", t or "")
+        if m:
+            return m.group(0)
+    return ""
+
+
+def _decimale(v):
+    """'13,5%' -> '13.5'; '63,10' -> '63.1'; vuoto -> ''. Se non e' un numero ritorna None."""
+    t = _s(v).replace(",", ".").replace("%", "").replace("vol", "").replace("g", "").strip()
+    if t == "":
+        return ""
+    try:
+        f = float(t)
+    except ValueError:
+        return None
+    return str(int(f)) if f.is_integer() else repr(round(f, 4))
+
+
+def _grassetto(testo, lang):
+    import re
+    if "**" in testo:
+        return testo
+    return re.sub(r"(?i)\b(" + ALLERGENI[lang] + r")\b", lambda m: "**" + m.group(0) + "**", testo)
+
+
+def _pk_testo(lista):
+    return "\n".join(" | ".join([x.get("code", ""), x.get("item", ""), x.get("type", ""), x.get("use", "")]) for x in lista or [])
+
+
+def _pk_lista(testo):
+    out = []
+    for riga in _s_righe(testo):
+        p = [x.strip() for x in riga.split("|")]
+        p += [""] * (4 - len(p))
+        out.append({"code": p[0], "item": p[1], "type": p[2], "use": p[3]})
+    return out
+
+
+def _s_righe(v):
+    return [r.strip() for r in str(v or "").replace("\r", "").split("\n") if r.strip()]
+
+
+def schede_esistenti():
+    try:
+        return json.load(open(SCHEDE_JSON, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"producer": {}, "products": {}}
+
+
+def codici_vino(prods):
+    """[(codice Mexal, prodotto principale)] dei vini/spumanti dello shop, nell'ordine dello shop."""
+    princ = principale(prods)
+    righe = [(c, p) for c, p in princ.items() if p.get("category") in ("WINE", "SPARKLING")]
+    righe.sort(key=lambda x: x[1].get("sort") or 999)
+    return righe
+
+
+def leggi_foglio_schede():
+    head, rows = _righe("Schede vini")
+    out = {}
+    if not head:
+        return out
+    idx = {h: i for i, h in enumerate(head) if h}
+    for r in rows:
+        if r[0] is None or not _s(r[0]):
+            continue
+        d = {}
+        for key, h, _, wrap in SCHEDE_FIELDS:
+            v = r[idx[h]] if h in idx and len(r) > idx[h] else None
+            d[key] = ("\n".join(_s_righe(v)) if wrap else _s(v))
+        out[_s(r[0])] = d
+    return out
+
+
+def leggi_foglio_produttore():
+    head, rows = _righe("Produttore")
+    return {h: _s(r[1]) for r in rows if r and r[0] for h in [r[0]]} if head else {}
+
+
+def riga_schede(code, p, ean, foglio, sch):
+    """Riga del foglio per un codice: dal foglio se c'e' gia', altrimenti seminata da schede.json (prima volta)."""
+    if code in foglio:
+        d = dict(foglio[code])
+        d["name"] = p["name"]
+        d["ean"] = ean
+        return d
+    rec = (sch.get("products") or {}).get(str(p["id"])) or {}
+    d = {k: "" for k, *_ in SCHEDE_FIELDS}
+    d.update({"code": code, "name": p["name"], "ean": ean or rec.get("ean", ""), "sku": rec.get("sku", ""),
+              "vintage": rec.get("vintage") or _vintage(p["name"]), "abv": rec.get("abv", ""),
+              "geo": rec.get("geo", ""), "grapes": rec.get("grapes", ""), "color": rec.get("color", ""),
+              "vol": str(rec.get("volume_ml", "")), "origin": rec.get("origin", ""), "source": rec.get("source", ""),
+              "note_it": (rec.get("notes") or {}).get("it", ""), "note_en": (rec.get("notes") or {}).get("en", "")})
+    for c, _ in LANG5:
+        d["ing_" + c] = ((rec.get("ingredients") or {}).get(c) or "").replace("**", "")
+        d["pk_" + c] = _pk_testo((rec.get("packaging") or {}).get(c))
+    for k, _ in NUT:
+        d["n_" + k] = str((rec.get("nutrition") or {}).get(k, ""))
+    return d
+
+
+def scrivi_fogli_schede(wb, prods, master):
+    foglio, sch = leggi_foglio_schede(), schede_esistenti()
+    ws = wb.create_sheet("Schede vini")
+    ws.append([h for _, h, _, _ in SCHEDE_FIELDS])
+    for c in ws[1]:
+        c.font = Font(bold=True)
+        c.fill = GOLD
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+    for i, (_, _, w, _) in enumerate(SCHEDE_FIELDS, 1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+    ws.freeze_panes = "C2"
+    for code, p in codici_vino(prods):
+        ean = master.get(code, {}).get("ean", "")
+        d = riga_schede(code, p, ean, foglio, sch)
+        ws.append([d[k] for k, *_ in SCHEDE_FIELDS])
+    for row in ws.iter_rows(min_row=2):
+        for c, (k, _, _, wrap) in zip(row, SCHEDE_FIELDS):
+            c.number_format = "@"
+            c.alignment = Alignment(wrap_text=wrap, vertical="top")
+            if k in ("code", "name", "ean"):
+                c.fill = GRAY
+    ws.auto_filter.ref = ws.dimensions
+    ws["A1"].comment = Comment("UNICO foglio da modificare per le schede tecniche dei vini (una riga per codice Mexal). "
+                               "Colonne grigie = vengono dallo shop/Mexal, non modificarle. Annata e Grado alcolico: "
+                               "da compilare. Allergeni: si mettono in grassetto da soli (solfiti, uova, latte...). "
+                               "Imballaggi: una riga per elemento, campi separati da |  (codice | elemento | materiale | smaltimento). "
+                               "Dopo la modifica: python aggiorna_codici_mexal.py --importa", "Claude")
+    wp = wb.create_sheet("Produttore")
+    wp.append(["Campo", "Valore"])
+    for c in wp[1]:
+        c.font = Font(bold=True)
+        c.fill = GOLD
+    prod = leggi_foglio_produttore()
+    old = sch.get("producer") or {}
+    for k, h in H_PRODUTTORE:
+        wp.append([h, prod.get(h) or old.get(k, "")])
+    wp.column_dimensions["A"].width = 22
+    wp.column_dimensions["B"].width = 60
+
+
+def importa_schede(prods, master):
+    foglio = leggi_foglio_schede()
+    if not foglio:
+        print("Foglio 'Schede vini' assente: schede.json non toccato (lancia prima lo script senza opzioni).")
+        return
+    sch = schede_esistenti()
+    prod_f = leggi_foglio_produttore()
+    producer = {k: (prod_f.get(h) or (sch.get("producer") or {}).get(k, "")) for k, h in H_PRODUTTORE}
+    out = {"_note": sch.get("_note") or "Schede tecniche prodotto (generato da aggiorna_codici_mexal.py --importa dal foglio 'Schede vini').",
+           "producer": producer, "products": {}}
+    senza, avvisi = [], []
+    princ = principale(prods)
+    for p in prods:
+        code = p.get("mexal")
+        d = foglio.get(code or "")
+        if not d or p.get("category") not in ("WINE", "SPARKLING"):
+            continue
+        if not any(d["ing_" + c] for c, _ in LANG5) and not d["n_kcal"]:
+            if princ.get(code) is p:
+                senza.append(f"{p['id']} {p['name']}")
+            continue
+        rec = {"kind": "wine"}
+        for key, nome in (("source", "source"), ("sku", "sku"), ("origin", "origin"), ("color", "color"),
+                          ("geo", "geo"), ("grapes", "grapes"), ("vintage", "vintage")):
+            if d[key]:
+                rec[nome] = d[key].upper() if key in ("origin", "color") else d[key]
+        ean = master.get(code, {}).get("ean") or d["ean"]
+        if ean:
+            rec["ean"] = ean
+        for key, nome, cast in (("vol", "volume_ml", int),):
+            if d[key]:
+                try:
+                    rec[nome] = cast(float(d[key].replace(",", ".")))
+                except ValueError:
+                    avvisi.append(f"{code}: formato non valido {d[key]!r}")
+        abv = _decimale(d["abv"])
+        if abv is None:
+            avvisi.append(f"{code}: grado alcolico non valido {d['abv']!r} (ignorato)")
+        elif abv:
+            if not (0 < float(abv) < 25):
+                avvisi.append(f"{code}: grado alcolico fuori range {abv}")
+            rec["abv"] = abv
+        rec["ingredients"] = {c: _grassetto(d["ing_" + c], c) for c, _ in LANG5 if d["ing_" + c]}
+        nut = {}
+        for k, _ in NUT:
+            v = _decimale(d["n_" + k])
+            if v is None:
+                avvisi.append(f"{code}: valore nutrizionale non valido per {k}: {d['n_' + k]!r}")
+            elif v != "":
+                nut[k] = v
+        if nut:
+            rec["nutrition"] = nut
+        pk = {c: _pk_lista(d["pk_" + c]) for c, _ in LANG5 if d["pk_" + c]}
+        if pk:
+            rec["packaging"] = pk
+        notes = {c: d["note_" + c] for c in ("it", "en") if d["note_" + c]}
+        if notes:
+            rec["notes"] = notes
+        out["products"][str(p["id"])] = rec
+    with open(SCHEDE_JSON, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"Schede tecniche: {len(out['products'])} prodotti scritti in schede.json")
+    if senza:
+        print("Righe senza ingredienti/valori (nessuna scheda nello shop):")
+        for x in senza:
+            print(" -", x)
+    for x in avvisi:
+        print("ATTENZIONE:", x)
+    manca = [p["name"] for p in prods if str(p["id"]) in out["products"] and "abv" not in out["products"][str(p["id"])]
+             and not str(p["id"]).endswith("_gift")]
+    if manca:
+        print(f"Grado alcolico mancante in {len(manca)} schede: " + "; ".join(manca))
 
 
 importa_iva = importa   # vecchio nome del comando
@@ -397,6 +646,7 @@ def main():
                                   "(le modifiche si perdono). Modifica 'Codici Mexal'.", "Claude")
     for row in ws2.iter_rows(min_row=2):
         row[5].number_format = "0.00"
+    scrivi_fogli_schede(wb, prods, master)
     wb.save(OUT)
 
     scrivi_codes_json({code: desc[code] for code in desc})

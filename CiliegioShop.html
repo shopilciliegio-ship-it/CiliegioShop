@@ -185,6 +185,7 @@
   window.CFG = {
     products : "https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/products.json",
     offers   : "https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/offers.json",
+    schede   : "https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/schede.json",
     shipping : "https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/shipping.json",
     imgBase  : "https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/",
     privacy  : "https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/privacy.json",
@@ -1572,7 +1573,9 @@ function App(){
   const [showPrivacy,setShowPrivacy]     = useState(false);
   const [privacyJson,setPrivacyJson]     = useState(null);
   const [showCAWarn,setShowCAWarn]       = useState(false);
-  const [thanks,setThanks]               = useState(null); // v123: popup dopo il pagamento {kind:'success'|'cancel',...}
+  const [thanks,setThanks]               = useState(null);
+  const [schedaId,setSchedaId]=useState(null);
+  useEffect(()=>{ const h=e=>setSchedaId(String(e.detail)); window.addEventListener('openScheda',h); return ()=>window.removeEventListener('openScheda',h); },[]); // v123: popup dopo il pagamento {kind:'success'|'cancel',...}
   const [dutyReminder,setDutyReminder]   = useState(null); // null or message string
   const [cookieConsent,setCookieConsent] = useState(()=>localStorage.getItem('ciliegio_cookie_consent'));
   const [splashReady,setSplashReady]     = useState(()=>{
@@ -1613,7 +1616,8 @@ function App(){
       fetch(window.CFG.privacy).then(r=>r.ok?r.json():null).catch(()=>null),
       fetch(window.CFG.modules).then(r=>r.ok?r.json():null).catch(()=>null),
       fetch(window.CFG.offers).then(r=>r.ok?r.json():null).catch(()=>null),
-    ]).then(([p,s,prv,mod,off])=>{setProds(p.sort((a,b)=>(a.sort||999)-(b.sort||999)));setShip(s);if(prv)setPrivacyJson(prv);if(mod)setModules(mod);if(Array.isArray(off))setOffers(off);setLoad(false);})
+      fetch(window.CFG.schede).then(r=>r.ok?r.json():null).catch(()=>null),
+    ]).then(([p,s,prv,mod,off,sch])=>{if(sch&&sch.products){window.__SCHEDE=sch;try{const q=new URLSearchParams(window.location.search).get('scheda');if(q&&sch.products[q])setSchedaId(q);}catch(e){}}setProds(p.sort((a,b)=>(a.sort||999)-(b.sort||999)));setShip(s);if(prv)setPrivacyJson(prv);if(mod)setModules(mod);if(Array.isArray(off))setOffers(off);setLoad(false);})
       .catch(()=>{setErr(L.error.msg);setLoad(false);});
     return ()=>clearTimeout(splashTimer);
   },[]);
@@ -1907,7 +1911,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.123</span>}
+                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.124</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -1929,6 +1933,7 @@ function App(){
           onEnableClubTest={()=>{setClubTest(true);setShowLogin(false);}}/>}
         {showWineClubCalc && <WineClubCalculator onClose={()=>setShowWineClubCalc(false)}/>}
         {showPromoManager && <PromoManager onClose={()=>setShowPromoManager(false)}/>}
+        {schedaId && window.__SCHEDE && window.__SCHEDE.products[schedaId] && <SchedaModal id={schedaId} lang={lang} prods={prods} onClose={()=>setSchedaId(null)}/>}
         {thanks && (
           <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
             <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'380px',width:'100%',padding:'28px',textAlign:'center'}}>
@@ -2547,7 +2552,7 @@ function OfferCard({offer,info,onAdd,blocked,lang}){
       </div>
       <p className="text-gray-400" style={{fontSize:'9px'}}>{T.inc} · {info.units} {T.bt}:</p>
       <ul className="text-gray-300" style={{fontSize:'10px',lineHeight:'1.3',listStyle:'none',padding:0,margin:0}}>
-        {info.items.map(x=><li key={x.prod.id}>{x.qty}× {pName(x.prod,lang)}</li>)}
+        {info.items.map(x=><li key={x.prod.id}>{x.qty}× {pName(x.prod,lang)} <SchedaLink id={x.prod.id} lang={lang} inline/></li>)}
       </ul>
       <div className="flex items-baseline gap-2" style={{marginTop:'2px'}}>
         <span className="gold-text font-bold" style={{fontSize:'16px'}}>€{(offer.price+shipInc).toFixed(2)}</span>
@@ -2558,6 +2563,73 @@ function OfferCard({offer,info,onAdd,blocked,lang}){
       {blocked
         ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700 text-center" style={{fontSize:'10px',padding:'3px 0'}}>{L.product.notAvailable}</div>
         :<button onClick={onAdd} className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition" style={{fontSize:'10px',padding:'3px 0'}}>{T.add}</button>}
+    </div>
+  );
+}
+
+/* ── Scheda tecnica ───────────────────────────────────────── */
+const SCHEDA_T={
+  en:{link:'Technical sheet',title:'Technical sheet',prod:'Product',type:'Product type',vol:'Net quantity',origin:'Country of origin',vintage:'Vintage',abv:'Alcohol by volume',notes:'Notes',geo:'Geographical indication',grapes:'Grape varieties',color:'Colour',ean:'EAN code',sku:'SKU',ing:'Ingredients',nut:'Nutrition declaration',per:'per 100 ml',packs:'Packaging',pcode:'Code',pitem:'Item',ptype:'Material',puse:'Disposal',check:'Check your local waste rules.',maker:'Producer and bottler',icqrf:'ICQRF code',src:'Source: electronic label',close:'Close',resp:'Please drink responsibly.',
+    kinds:{wine:'Wine'},colors:{AMBRATO:'Amber',BIANCO:'White',ROSSO:'Red',ROSATO:'Rosé'},countries:{ITALIA:'Italy'},
+    n:{kcal:'Energy (kcal)',kj:'Energy (kJ)',fat:'Fat',sat:'- saturated fat',mono:'- monounsaturated fat',poly:'- polyunsaturated fat',carb:'Carbohydrates',sugars:'- sugars',polyols:'- polyols',starch:'- starch',fiber:'Fibre',protein:'Protein',salt:'Salt',vitamins:'Vitamins and minerals'}},
+  it:{link:'Scheda tecnica',title:'Scheda tecnica',prod:'Prodotto',type:'Tipologia prodotto',vol:'Quantità netta',origin:'Paese di provenienza',vintage:'Annata',abv:'Grado alcolico',notes:'Note',geo:'Indicazione geografica',grapes:'Uvaggio',color:'Colore',ean:'Codice EAN',sku:'Codice SKU',ing:'Ingredienti',nut:'Dichiarazione nutrizionale',per:'per 100 ml',packs:'Imballaggi',pcode:'Codice',pitem:'Elemento',ptype:'Materiale',puse:'Smaltimento',check:'Verifica le disposizioni del tuo comune.',maker:'Produttore e imbottigliatore',icqrf:'Codice ICQRF',src:'Fonte: etichetta elettronica',close:'Chiudi',resp:'Bevi responsabilmente.',
+    kinds:{wine:'Vino'},colors:{AMBRATO:'Ambrato',BIANCO:'Bianco',ROSSO:'Rosso',ROSATO:'Rosato'},countries:{ITALIA:'Italia'},
+    n:{kcal:'Energia (kcal)',kj:'Energia (kJ)',fat:'Grassi',sat:'- acidi grassi saturi',mono:'- acidi grassi monoinsaturi',poly:'- acidi grassi polinsaturi',carb:'Carboidrati',sugars:'- zuccheri',polyols:'- polioli',starch:'- amido',fiber:'Fibre',protein:'Proteine',salt:'Sale',vitamins:'Vitamine e sali minerali'}},
+  de:{link:'Datenblatt',title:'Datenblatt',prod:'Produkt',type:'Produktart',vol:'Nettomenge',origin:'Herkunftsland',vintage:'Jahrgang',abv:'Alkoholgehalt',notes:'Hinweise',geo:'Geografische Angabe',grapes:'Rebsorten',color:'Farbe',ean:'EAN-Code',sku:'SKU',ing:'Zutaten',nut:'Nährwertdeklaration',per:'pro 100 ml',packs:'Verpackung',pcode:'Code',pitem:'Teil',ptype:'Material',puse:'Entsorgung',check:'Bitte beachten Sie die Vorschriften Ihrer Gemeinde.',maker:'Erzeuger und Abfüller',icqrf:'ICQRF-Code',src:'Quelle: elektronisches Etikett',close:'Schließen',resp:'Bitte genießen Sie verantwortungsvoll.',
+    kinds:{wine:'Wein'},colors:{AMBRATO:'Bernstein',BIANCO:'Weiß',ROSSO:'Rot',ROSATO:'Rosé'},countries:{ITALIA:'Italien'},
+    n:{kcal:'Energie (kcal)',kj:'Energie (kJ)',fat:'Fett',sat:'- gesättigte Fettsäuren',mono:'- einfach ungesättigte Fettsäuren',poly:'- mehrfach ungesättigte Fettsäuren',carb:'Kohlenhydrate',sugars:'- Zucker',polyols:'- mehrwertige Alkohole',starch:'- Stärke',fiber:'Ballaststoffe',protein:'Eiweiß',salt:'Salz',vitamins:'Vitamine und Mineralstoffe'}},
+  fr:{link:'Fiche technique',title:'Fiche technique',prod:'Produit',type:'Type de produit',vol:'Volume nominal',origin:'Pays de provenance',vintage:'Millésime',abv:'Titre alcoométrique',notes:'Notes',geo:'Indication géographique',grapes:'Cépages',color:'Couleur',ean:'Code EAN',sku:'Code SKU',ing:'Ingrédients',nut:'Déclaration nutritionnelle',per:'pour 100 ml',packs:'Emballages',pcode:'Code',pitem:'Élément',ptype:'Matériau',puse:'Tri',check:'Vérifiez les consignes de tri de votre commune.',maker:'Producteur et embouteilleur',icqrf:'Code ICQRF',src:'Source : étiquette électronique',close:'Fermer',resp:'À consommer avec modération.',
+    kinds:{wine:'Vin'},colors:{AMBRATO:'Ambré',BIANCO:'Blanc',ROSSO:'Rouge',ROSATO:'Rosé'},countries:{ITALIA:'Italie'},
+    n:{kcal:'Énergie (kcal)',kj:'Énergie (kJ)',fat:'Matières grasses',sat:'- acides gras saturés',mono:'- acides gras mono-insaturés',poly:'- acides gras polyinsaturés',carb:'Glucides',sugars:'- sucres',polyols:'- polyols',starch:'- amidon',fiber:'Fibres',protein:'Protéines',salt:'Sel',vitamins:'Vitamines et minéraux'}},
+  es:{link:'Ficha técnica',title:'Ficha técnica',prod:'Producto',type:'Tipo de producto',vol:'Cantidad neta',origin:'País de origen',vintage:'Añada',abv:'Graduación alcohólica',notes:'Notas',geo:'Indicación geográfica',grapes:'Variedades de uva',color:'Color',ean:'Código EAN',sku:'Código SKU',ing:'Ingredientes',nut:'Declaración nutricional',per:'por 100 ml',packs:'Envases',pcode:'Código',pitem:'Elemento',ptype:'Material',puse:'Reciclaje',check:'Consulta las normas de tu municipio.',maker:'Productor y embotellador',icqrf:'Código ICQRF',src:'Fuente: etiqueta electrónica',close:'Cerrar',resp:'Bebe con moderación.',
+    kinds:{wine:'Vino'},colors:{AMBRATO:'Ámbar',BIANCO:'Blanco',ROSSO:'Tinto',ROSATO:'Rosado'},countries:{ITALIA:'Italia'},
+    n:{kcal:'Energía (kcal)',kj:'Energía (kJ)',fat:'Grasas',sat:'- ácidos grasos saturados',mono:'- ácidos grasos monoinsaturados',poly:'- ácidos grasos poliinsaturados',carb:'Hidratos de carbono',sugars:'- azúcares',polyols:'- polioles',starch:'- almidón',fiber:'Fibra',protein:'Proteínas',salt:'Sal',vitamins:'Vitaminas y minerales'}}
+};
+function SchedaLink({id,lang,inline}){
+  if(!(window.__SCHEDE&&window.__SCHEDE.products&&window.__SCHEDE.products[id])) return null;
+  const T=SCHEDA_T[lang]||SCHEDA_T.en;
+  return <button type="button" onClick={e=>{e.stopPropagation();window.dispatchEvent(new CustomEvent('openScheda',{detail:id}));}}
+    className="scheda-link" style={{background:'none',border:'none',padding:0,margin:inline?'0 0 0 4px':'0',cursor:'pointer',color:'#D4AF37',textDecoration:'underline',fontSize:inline?'9px':'9px',lineHeight:'1.2'}}>{inline?'ⓘ ':'ⓘ '}{T.link}</button>;
+}
+function SchedaModal({id,lang,prods,onClose}){
+  const S=window.__SCHEDE, d=S.products[id], pr=S.producer||{};
+  const T=SCHEDA_T[lang]||SCHEDA_T.en;
+  const p=(prods||[]).find(x=>String(x.id)===String(id));
+  const bold=t=>String(t||'').split('**').map((s,i)=>i%2?<b key={i} style={{color:'#fff'}}>{s}</b>:s);
+  const row=(k,v)=>v?<tr key={k}><td style={{padding:'4px 8px 4px 0',color:'#9ca3af',width:'42%',verticalAlign:'top'}}>{k}</td><td style={{padding:'4px 0',color:'#e5e7eb'}}>{v}</td></tr>:null;
+  const nrows=['kcal','kj','fat','sat','mono','poly','carb','sugars','polyols','starch','fiber','protein','salt','vitamins'].filter(k=>d.nutrition&&d.nutrition[k]!==undefined);
+  const dec=v=>lang==='en'?v:String(v).replace('.',',');
+  const H=({children})=><p className="gold-text font-bold uppercase" style={{fontSize:'11px',letterSpacing:'0.06em',margin:'14px 0 4px',borderBottom:'1px solid #3a3320',paddingBottom:'2px'}}>{children}</p>;
+  const pk=(d.packaging&&(d.packaging[lang]||d.packaging.en))||[];
+  return(
+    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:2100,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}} onClick={onClose}>
+      <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'520px',width:'100%',maxHeight:'92vh',overflowY:'auto',padding:'18px'}} onClick={e=>e.stopPropagation()}>
+        <div style={{display:'flex',justifyContent:'space-between',gap:'8px',alignItems:'flex-start'}}>
+          <div>
+            <p className="gold-text font-bold uppercase" style={{fontSize:'10px',letterSpacing:'0.08em'}}>{T.title}</p>
+            <h2 className="font-bold text-gray-100" style={{fontSize:'14px',lineHeight:'1.25'}}>{p?pName(p,lang):''}</h2>
+          </div>
+          <button onClick={onClose} aria-label={T.close} style={{background:'none',border:'none',color:'#9ca3af',fontSize:'22px',lineHeight:1,cursor:'pointer'}}>×</button>
+        </div>
+        <div style={{fontSize:'12px'}}>
+          <H>{T.prod}</H>
+          <table style={{width:'100%',fontSize:'12px'}}><tbody>
+            {row(T.type,T.kinds[d.kind]||d.kind)}{row(T.vintage,d.vintage)}{row(T.abv,d.abv?(lang==='en'?d.abv:String(d.abv).replace('.',','))+'% vol':'')}{row(T.vol,d.volume_ml?d.volume_ml+' ml':'')}{row(T.origin,T.countries[d.origin]||d.origin)}{row(T.geo,d.geo)}{row(T.grapes,d.grapes)}{row(T.color,T.colors[d.color]||d.color)}{row(T.ean,d.ean)}{row(T.sku,d.sku)}
+          </tbody></table>
+          {d.notes&&(d.notes[lang]||d.notes.en||d.notes.it)&&<><H>{T.notes}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45',whiteSpace:'pre-line'}}>{d.notes[lang]||d.notes.en||d.notes.it}</p></>}
+          {d.ingredients&&<><H>{T.ing}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45'}}>{bold(d.ingredients[lang]||d.ingredients.en||d.ingredients.it)}</p></>}
+          {d.nutrition&&<><H>{T.nut} · {T.per}</H>
+            <table style={{width:'100%',fontSize:'12px'}}><tbody>{nrows.map(k=><tr key={k} style={{borderBottom:'1px solid #222'}}><td style={{padding:'3px 8px 3px 0',color:'#d1d5db'}}>{T.n[k]}</td><td style={{padding:'3px 0',textAlign:'right',color:'#e5e7eb'}}>{dec(d.nutrition[k])}</td></tr>)}</tbody></table></>}
+          {pk.length>0&&<><H>{T.packs}</H>
+            <table style={{width:'100%',fontSize:'11px'}}><thead><tr style={{color:'#9ca3af',textAlign:'left'}}><th style={{padding:'2px 4px 2px 0'}}>{T.pcode}</th><th>{T.pitem}</th><th>{T.ptype}</th><th>{T.puse}</th></tr></thead>
+              <tbody>{pk.map((r,i)=><tr key={i} style={{borderTop:'1px solid #222',verticalAlign:'top',color:'#d1d5db'}}><td style={{padding:'3px 4px 3px 0',whiteSpace:'nowrap'}}>{r.code}</td><td style={{paddingRight:'4px'}}>{r.item}</td><td style={{paddingRight:'4px'}}>{r.type}</td><td>{r.use}</td></tr>)}</tbody></table>
+            <p className="text-gray-500" style={{fontSize:'10px',fontStyle:'italic',marginTop:'3px'}}>{T.check}</p></>}
+          <H>{T.maker}</H>
+          <p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5'}}><b>{pr.name}</b><br/>{pr.address} · {pr.city}<br/>{pr.phone} · {pr.email}<br/>{T.icqrf}: {pr.icqrf}</p>
+          <p className="text-gray-500" style={{fontSize:'10px',marginTop:'10px'}}>{T.resp}{d.source&&<> · <a href={d.source} target="_blank" rel="noopener noreferrer" style={{color:'#9ca3af'}}>{T.src}</a></>}</p>
+        </div>
+        <button onClick={onClose} className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition" style={{fontSize:'11px',padding:'6px 0',marginTop:'12px'}}>{T.close}</button>
+      </div>
     </div>
   );
 }
@@ -2575,6 +2647,7 @@ function ProductCard({p,onAdd,blocked,lang}){
         ?<img src={src} alt={pName(p,lang)} className="prod-img" onError={()=>setImgErr(true)} style={disabled?{filter:'grayscale(100%)'}:{}}/>
         :<div className="prod-img-fallback">🍷</div>}
       <p className="font-bold leading-tight text-gray-200" style={{fontSize:'10px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
+      <SchedaLink id={p.id} lang={lang}/>
       <p className="gold-text font-bold" style={{fontSize:'11px'}}>€{(p.price+(window.__INCL?((p.category==='WINE'||p.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(p.id):0)).toFixed(2)}</p>
       {window.__INCL&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included<br/>(min. order 6 bottles)</p>}
       {unavail
