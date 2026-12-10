@@ -124,6 +124,7 @@
     input, select { background:#1a1a1a; color:#fff; border:1px solid #333; outline:none; }
     input:focus   { border-color:#D4AF37; }
     input.err-field { border-color:#ef4444 !important; }
+    input.warn-field { border-color:#eab308 !important; }
     ::-webkit-scrollbar { width:5px; }
     ::-webkit-scrollbar-track { background:#000; }
     ::-webkit-scrollbar-thumb { background:#D4AF37; border-radius:4px; }
@@ -642,7 +643,7 @@ const I18N = {
       emailTypoMsg:'Did you mean {d}?', emailTypoFix:'Fix it', emailTypoKeep:"No, it's correct",
       checking:'Verifying address…',
       addrWarnMsg:"⚠️ We couldn't verify this address online. Please double-check street, ZIP code, city and region before continuing.",
-      addrWarnFix:'Fix address', addrWarnConfirm:'Yes, the data is correct — continue anyway', addrWhyStreet:"We couldn't find this street at that ZIP code and city: check the street name, the number and any suite or apartment.", addrWhyCapCity:"The ZIP code and the city don't seem to match.", addrRedHint:"The fields marked in red are the ones to check.",
+      addrWarnFix:'Fix address', addrWarnConfirm:'Yes, the data is correct — continue anyway', addrWhyStreet:"We couldn't find this street at that ZIP code and city: check the street name, the number and any suite or apartment.", addrWhyCapCity:"The ZIP code and the city don't seem to match.", addrRedHint:"The fields marked in red are the ones to check.", addrWhyCensus:"We found this street, but the ZIP code, state or county you entered don't match it.", addrWhyCity:"The official city for this address is {c}. If yours is correct (for example a neighbourhood or an alternative name), you can continue.",
       addrSuggestLabel:'Did you mean:', addrSuggestUse:'Use this address',
       continue:'Continue to Summary',
     },
@@ -760,7 +761,7 @@ const I18N = {
       emailTypoMsg:'Forse intendevi {d}?', emailTypoFix:'Correggi', emailTypoKeep:'No, è corretto',
       checking:'Verifica indirizzo…',
       addrWarnMsg:"⚠️ Non siamo riusciti a verificare questo indirizzo online. Controlla via, CAP, città e regione prima di continuare.",
-      addrWarnFix:'Correggi indirizzo', addrWarnConfirm:'Sì, i dati sono corretti — procedi comunque', addrWhyStreet:"Non abbiamo trovato questa via per quel CAP e quella città: controlla il nome della via, il numero e l'eventuale interno.", addrWhyCapCity:"Il CAP e la città non sembrano corrispondere.", addrRedHint:"I campi segnati in rosso sono quelli da controllare.",
+      addrWarnFix:'Correggi indirizzo', addrWarnConfirm:'Sì, i dati sono corretti — procedi comunque', addrWhyStreet:"Non abbiamo trovato questa via per quel CAP e quella città: controlla il nome della via, il numero e l'eventuale interno.", addrWhyCapCity:"Il CAP e la città non sembrano corrispondere.", addrRedHint:"I campi segnati in rosso sono quelli da controllare.", addrWhyCensus:"Abbiamo trovato questa via, ma il CAP, lo stato o la contea che hai scritto non corrispondono.", addrWhyCity:"La città ufficiale per questo indirizzo è {c}. Se la tua è corretta (per esempio un quartiere o un nome alternativo), puoi continuare.",
       addrSuggestLabel:'Forse intendevi:', addrSuggestUse:'Usa questo indirizzo',
       continue:'Continua al riepilogo',
     },
@@ -878,7 +879,7 @@ const I18N = {
       emailTypoMsg:'Meinten Sie {d}?', emailTypoFix:'Korrigieren', emailTypoKeep:'Nein, ist richtig',
       checking:'Adresse wird überprüft…',
       addrWarnMsg:'⚠️ Wir konnten diese Adresse online nicht verifizieren. Bitte überprüfen Sie Straße, Postleitzahl, Stadt und Region, bevor Sie fortfahren.',
-      addrWarnFix:'Adresse korrigieren', addrWarnConfirm:'Ja, die Angaben sind korrekt — trotzdem fortfahren', addrWhyStreet:"Wir haben diese Straße zu dieser Postleitzahl und Stadt nicht gefunden: Bitte prüfen Sie Straßenname, Hausnummer und eventuell Suite oder Wohnung.", addrWhyCapCity:"Postleitzahl und Stadt scheinen nicht zusammenzupassen.", addrRedHint:"Die rot markierten Felder sollten Sie prüfen.",
+      addrWarnFix:'Adresse korrigieren', addrWarnConfirm:'Ja, die Angaben sind korrekt — trotzdem fortfahren', addrWhyStreet:"Wir haben diese Straße zu dieser Postleitzahl und Stadt nicht gefunden: Bitte prüfen Sie Straßenname, Hausnummer und eventuell Suite oder Wohnung.", addrWhyCapCity:"Postleitzahl und Stadt scheinen nicht zusammenzupassen.", addrRedHint:"Die rot markierten Felder sollten Sie prüfen.", addrWhyCensus:"Wir haben diese Straße gefunden, aber Postleitzahl, Bundesstaat oder County stimmen nicht damit überein.", addrWhyCity:"Die offizielle Stadt für diese Adresse ist {c}. Wenn Ihre Angabe stimmt (z. B. ein Stadtteil oder ein anderer Name), können Sie fortfahren.",
       addrSuggestLabel:'Meinten Sie:', addrSuggestUse:'Diese Adresse verwenden',
       continue:'Weiter zur Übersicht',
     },
@@ -996,7 +997,7 @@ const I18N = {
       emailTypoMsg:'Vouliez-vous dire {d} ?', emailTypoFix:'Corriger', emailTypoKeep:"Non, c'est correct",
       checking:'Vérification de l’adresse…',
       addrWarnMsg:"⚠️ Nous n'avons pas pu vérifier cette adresse en ligne. Merci de revérifier la rue, le code postal, la ville et la région avant de continuer.",
-      addrWarnFix:"Corriger l'adresse", addrWarnConfirm:'Oui, les données sont correctes — continuer quand même', addrWhyStreet:"Nous n'avons pas trouvé cette rue pour ce code postal et cette ville : vérifiez le nom de la rue, le numéro et l'éventuel appartement ou bureau.", addrWhyCapCity:"Le code postal et la ville ne semblent pas correspondre.", addrRedHint:"Les champs marqués en rouge sont à vérifier.",
+      addrWarnFix:"Corriger l'adresse", addrWarnConfirm:'Oui, les données sont correctes — continuer quand même', addrWhyStreet:"Nous n'avons pas trouvé cette rue pour ce code postal et cette ville : vérifiez le nom de la rue, le numéro et l'éventuel appartement ou bureau.", addrWhyCapCity:"Le code postal et la ville ne semblent pas correspondre.", addrRedHint:"Les champs marqués en rouge sont à vérifier.", addrWhyCensus:"Nous avons trouvé cette rue, mais le code postal, l'État ou le comté saisis ne correspondent pas.", addrWhyCity:"La ville officielle pour cette adresse est {c}. Si la vôtre est correcte (par exemple un quartier ou un autre nom), vous pouvez continuer.",
       addrSuggestLabel:'Vouliez-vous dire :', addrSuggestUse:'Utiliser cette adresse',
       continue:'Continuer vers le récapitulatif',
     },
@@ -1114,7 +1115,7 @@ const I18N = {
       emailTypoMsg:'¿Quisiste decir {d}?', emailTypoFix:'Corregir', emailTypoKeep:'No, es correcto',
       checking:'Verificando dirección…',
       addrWarnMsg:'⚠️ No pudimos verificar esta dirección en línea. Comprueba calle, código postal, ciudad y región antes de continuar.',
-      addrWarnFix:'Corregir dirección', addrWarnConfirm:'Sí, los datos son correctos — continuar de todos modos', addrWhyStreet:"No hemos encontrado esta calle para ese código postal y ciudad: comprueba el nombre de la calle, el número y el posible apartamento u oficina.", addrWhyCapCity:"El código postal y la ciudad no parecen coincidir.", addrRedHint:"Los campos marcados en rojo son los que hay que revisar.",
+      addrWarnFix:'Corregir dirección', addrWarnConfirm:'Sí, los datos son correctos — continuar de todos modos', addrWhyStreet:"No hemos encontrado esta calle para ese código postal y ciudad: comprueba el nombre de la calle, el número y el posible apartamento u oficina.", addrWhyCapCity:"El código postal y la ciudad no parecen coincidir.", addrRedHint:"Los campos marcados en rojo son los que hay que revisar.", addrWhyCensus:"Hemos encontrado esta calle, pero el código postal, el estado o el condado que has escrito no coinciden.", addrWhyCity:"La ciudad oficial de esta dirección es {c}. Si la tuya es correcta (por ejemplo un barrio o un nombre alternativo), puedes continuar.",
       addrSuggestLabel:'¿Quisiste decir:', addrSuggestUse:'Usar esta dirección',
       continue:'Continuar al resumen',
     },
@@ -1493,7 +1494,32 @@ async function verifyAddressCensus(form){
 async function verifyAddressPlausible(form){
   if(form.natCode==='US'){
     const cen=await verifyAddressCensus(form);
-    if(cen&&cen.matched) return {ok:true,reason:'census'};
+    if(cen&&cen.matched){
+      // Il Census trova la via anche se CAP/stato/contea scritti non sono quelli veri: li confrontiamo con i dati ufficiali.
+      const bad=[];
+      const zipT=normZip(form.zip).slice(0,5);
+      if(cen.zip&&zipT&&zipT!==cen.zip) bad.push('zip');
+      const sT=usStateCode(form.state);
+      if(cen.state&&sT&&sT!==cen.state) bad.push('state');
+      const nc=x=>String(x||'').toUpperCase().replace(/\b(COUNTY|PARISH|BOROUGH|CENSUS AREA|MUNICIPALITY|CITY AND)\b/g,'').replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim();
+      const cT=nc(form.province), cR=nc(cen.county);
+      if(cR&&cT.length>3&&cT!==sT&&!(cT.includes(cR)||cR.includes(cT))) bad.push('province');
+      if(!bad.length){
+        // CAP, stato e contea tornano. Se la citta' scritta e' diversa da quella ufficiale lo diciamo (giallo), senza bloccare:
+        // molti indirizzi veri usano nomi di quartiere o di citta' alternativi.
+        const cityT=normCity(form.city), cityR=normCity(cen.city);
+        if(cityR&&cityT&&cityT!==cityR&&!cityT.includes(cityR)&&!cityR.includes(cityT)){
+          return {ok:false,reason:'census-city',bad:[],warn:['city'],officialCity:cen.city.toUpperCase(),
+            suggestion:{address:String(form.address||'').toUpperCase(),zip:String(form.zip||'').toUpperCase(),city:cen.city.toUpperCase(),
+              province:String(form.province||'').toUpperCase(),state:String(form.state||'').toUpperCase()}};
+        }
+        return {ok:true,reason:'census'};
+      }
+      return {ok:false,reason:'census-mismatch',bad,suggestion:{address:String(form.address||'').toUpperCase(),
+        zip:bad.includes('zip')?cen.zip:String(form.zip||'').toUpperCase(),city:String(form.city||'').toUpperCase(),
+        province:bad.includes('province')&&cen.county?cen.county.toUpperCase():String(form.province||'').toUpperCase(),
+        state:bad.includes('state')&&cen.stateName?cen.stateName.toUpperCase():String(form.state||'').toUpperCase()}};
+    }
   }
   const res=await verifyAddressOSM(form);
   if(!res.ok&&sameAddr(res.suggestion,form)) res.suggestion=null;
@@ -1562,7 +1588,7 @@ async function findAddressSuggestion(form){
 
     return {
       address:((lead?(houseNo+' '+best.name):(best.name+(houseNo?(' '+houseNo):'')))+(unitTail?(' '+unitTail):'')).toUpperCase(),
-      zip:(best.postcode||form.zip).toUpperCase(),
+      zip:((form.natCode==='US'?form.zip:(best.postcode||form.zip))||'').toUpperCase(),
       city:(best.city||form.city).toUpperCase(),
       province:(best.county||best.state_district||form.province).toUpperCase(),
       state:(best.state||form.state).toUpperCase(),
@@ -1958,7 +1984,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.126</span>}
+                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.127</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -2096,7 +2122,8 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
   const [checking,setChecking] = useState(false);
   const [addrWarn,setAddrWarn] = useState(null);
   const [badF,setBadF] = useState({}); // campi indirizzo segnati in rosso: {campo: valore al momento dell'avviso}; si spengono da soli appena il cliente modifica il campo
-  const bc=(k)=>(badF[k]!==undefined&&badF[k]===form[k]?' err-field':'');
+  const [softF,setSoftF] = useState({}); // campi da controllare (giallo, non bloccante)
+  const bc=(k)=>(badF[k]!==undefined&&badF[k]===form[k]?' err-field':(softF[k]!==undefined&&softF[k]===form[k]?' warn-field':''));
   const nations = COUNTRIES.filter(c=>c.name.startsWith(natTxt.toUpperCase()));
 
   useEffect(()=>{ setAddrWarn(null); },[form.address,form.zip,form.city,form.province,form.state]);
@@ -2140,14 +2167,14 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
     setChecking(true);
     const res=await verifyAddressPlausible(form);
     setChecking(false);
-    if(res.ok){ setBadF({}); onNext(); } else { const mk={}; (res.bad||[]).forEach(k=>{mk[k]=form[k];}); setBadF(mk); setAddrWarn(res); }
+    if(res.ok){ setBadF({}); setSoftF({}); onNext(); } else { const mk={}, sk={}; (res.bad||[]).forEach(k=>{mk[k]=form[k];}); (res.warn||[]).forEach(k=>{sk[k]=form[k];}); setBadF(mk); setSoftF(sk); setAddrWarn(res); }
   };
 
   const applySuggestion=()=>{
     const s=addrWarn&&addrWarn.suggestion;
     if(!s) return;
     setForm(f=>({...f,address:s.address,zip:s.zip,city:s.city,province:s.province,state:s.state}));
-    setBadF({}); setAddrWarn(null);
+    setBadF({}); setSoftF({}); setAddrWarn(null);
   };
 
   return(
@@ -2267,7 +2294,7 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
       {addrWarn&&
         <div className="mt-6 p-3 rounded border border-yellow-700 bg-yellow-950">
           <p className="text-xs text-yellow-300 mb-3">{L.form.addrWarnMsg}</p>
-          {addrWarn.reason&&L.form.addrWhyStreet&&<p className="text-xs text-yellow-200 mb-3">{addrWarn.reason==='street-not-found'?L.form.addrWhyStreet:L.form.addrWhyCapCity}{(addrWarn.bad||[]).length>0&&<> {L.form.addrRedHint}</>}</p>}
+          {addrWarn.reason&&L.form.addrWhyStreet&&<p className="text-xs text-yellow-200 mb-3">{addrWarn.reason==='street-not-found'?L.form.addrWhyStreet:addrWarn.reason==='census-mismatch'?L.form.addrWhyCensus:addrWarn.reason==='census-city'?L.form.addrWhyCity.replace('{c}',addrWarn.officialCity||''):L.form.addrWhyCapCity}{(addrWarn.bad||[]).length>0&&<> {L.form.addrRedHint}</>}</p>}
           {addrWarn.suggestion&&
             <div className="mb-3 p-2 rounded bg-black/30 border border-yellow-800">
               <p className="text-xs text-gray-400 mb-1">{L.form.addrSuggestLabel}</p>
@@ -2312,7 +2339,8 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
   const [checking,setChecking] = useState(false);
   const [addrWarn,setAddrWarn] = useState(null);
   const [badF,setBadF] = useState({}); // campi indirizzo segnati in rosso: {campo: valore al momento dell'avviso}; si spengono da soli appena il cliente modifica il campo
-  const bc=(k)=>(badF[k]!==undefined&&badF[k]===form[k]?' err-field':'');
+  const [softF,setSoftF] = useState({}); // campi da controllare (giallo, non bloccante)
+  const bc=(k)=>(badF[k]!==undefined&&badF[k]===form[k]?' err-field':(softF[k]!==undefined&&softF[k]===form[k]?' warn-field':''));
   const nations = COUNTRIES.filter(c=>c.name.startsWith(natTxt.toUpperCase()));
 
   useEffect(()=>{ setAddrWarn(null); },[form.address,form.zip,form.city,form.province,form.state]);
@@ -2355,14 +2383,14 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
     setChecking(true);
     const res=await verifyAddressPlausible(form);
     setChecking(false);
-    if(res.ok){ setBadF({}); onNext(); } else { const mk={}; (res.bad||[]).forEach(k=>{mk[k]=form[k];}); setBadF(mk); setAddrWarn(res); }
+    if(res.ok){ setBadF({}); setSoftF({}); onNext(); } else { const mk={}, sk={}; (res.bad||[]).forEach(k=>{mk[k]=form[k];}); (res.warn||[]).forEach(k=>{sk[k]=form[k];}); setBadF(mk); setSoftF(sk); setAddrWarn(res); }
   };
 
   const applySuggestion=()=>{
     const s=addrWarn&&addrWarn.suggestion;
     if(!s) return;
     setForm(f=>({...f,address:s.address,zip:s.zip,city:s.city,province:s.province,state:s.state}));
-    setBadF({}); setAddrWarn(null);
+    setBadF({}); setSoftF({}); setAddrWarn(null);
   };
 
   return(
@@ -2468,7 +2496,7 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
       {addrWarn&&
         <div className="mt-6 p-3 rounded border border-yellow-700 bg-yellow-950">
           <p className="text-xs text-yellow-300 mb-3">{L.form.addrWarnMsg}</p>
-          {addrWarn.reason&&L.form.addrWhyStreet&&<p className="text-xs text-yellow-200 mb-3">{addrWarn.reason==='street-not-found'?L.form.addrWhyStreet:L.form.addrWhyCapCity}{(addrWarn.bad||[]).length>0&&<> {L.form.addrRedHint}</>}</p>}
+          {addrWarn.reason&&L.form.addrWhyStreet&&<p className="text-xs text-yellow-200 mb-3">{addrWarn.reason==='street-not-found'?L.form.addrWhyStreet:addrWarn.reason==='census-mismatch'?L.form.addrWhyCensus:addrWarn.reason==='census-city'?L.form.addrWhyCity.replace('{c}',addrWarn.officialCity||''):L.form.addrWhyCapCity}{(addrWarn.bad||[]).length>0&&<> {L.form.addrRedHint}</>}</p>}
           {addrWarn.suggestion&&
             <div className="mb-3 p-2 rounded bg-black/30 border border-yellow-800">
               <p className="text-xs text-gray-400 mb-1">{L.form.addrSuggestLabel}</p>
