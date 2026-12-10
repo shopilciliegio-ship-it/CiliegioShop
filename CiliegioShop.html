@@ -642,7 +642,7 @@ const I18N = {
       emailTypoMsg:'Did you mean {d}?', emailTypoFix:'Fix it', emailTypoKeep:"No, it's correct",
       checking:'Verifying address…',
       addrWarnMsg:"⚠️ We couldn't verify this address online. Please double-check street, ZIP code, city and region before continuing.",
-      addrWarnFix:'Fix address', addrWarnConfirm:'Yes, the data is correct — continue anyway',
+      addrWarnFix:'Fix address', addrWarnConfirm:'Yes, the data is correct — continue anyway', addrWhyStreet:"We couldn't find this street at that ZIP code and city: check the street name, the number and any suite or apartment.", addrWhyCapCity:"The ZIP code and the city don't seem to match.", addrRedHint:"The fields marked in red are the ones to check.",
       addrSuggestLabel:'Did you mean:', addrSuggestUse:'Use this address',
       continue:'Continue to Summary',
     },
@@ -760,7 +760,7 @@ const I18N = {
       emailTypoMsg:'Forse intendevi {d}?', emailTypoFix:'Correggi', emailTypoKeep:'No, è corretto',
       checking:'Verifica indirizzo…',
       addrWarnMsg:"⚠️ Non siamo riusciti a verificare questo indirizzo online. Controlla via, CAP, città e regione prima di continuare.",
-      addrWarnFix:'Correggi indirizzo', addrWarnConfirm:'Sì, i dati sono corretti — procedi comunque',
+      addrWarnFix:'Correggi indirizzo', addrWarnConfirm:'Sì, i dati sono corretti — procedi comunque', addrWhyStreet:"Non abbiamo trovato questa via per quel CAP e quella città: controlla il nome della via, il numero e l'eventuale interno.", addrWhyCapCity:"Il CAP e la città non sembrano corrispondere.", addrRedHint:"I campi segnati in rosso sono quelli da controllare.",
       addrSuggestLabel:'Forse intendevi:', addrSuggestUse:'Usa questo indirizzo',
       continue:'Continua al riepilogo',
     },
@@ -878,7 +878,7 @@ const I18N = {
       emailTypoMsg:'Meinten Sie {d}?', emailTypoFix:'Korrigieren', emailTypoKeep:'Nein, ist richtig',
       checking:'Adresse wird überprüft…',
       addrWarnMsg:'⚠️ Wir konnten diese Adresse online nicht verifizieren. Bitte überprüfen Sie Straße, Postleitzahl, Stadt und Region, bevor Sie fortfahren.',
-      addrWarnFix:'Adresse korrigieren', addrWarnConfirm:'Ja, die Angaben sind korrekt — trotzdem fortfahren',
+      addrWarnFix:'Adresse korrigieren', addrWarnConfirm:'Ja, die Angaben sind korrekt — trotzdem fortfahren', addrWhyStreet:"Wir haben diese Straße zu dieser Postleitzahl und Stadt nicht gefunden: Bitte prüfen Sie Straßenname, Hausnummer und eventuell Suite oder Wohnung.", addrWhyCapCity:"Postleitzahl und Stadt scheinen nicht zusammenzupassen.", addrRedHint:"Die rot markierten Felder sollten Sie prüfen.",
       addrSuggestLabel:'Meinten Sie:', addrSuggestUse:'Diese Adresse verwenden',
       continue:'Weiter zur Übersicht',
     },
@@ -996,7 +996,7 @@ const I18N = {
       emailTypoMsg:'Vouliez-vous dire {d} ?', emailTypoFix:'Corriger', emailTypoKeep:"Non, c'est correct",
       checking:'Vérification de l’adresse…',
       addrWarnMsg:"⚠️ Nous n'avons pas pu vérifier cette adresse en ligne. Merci de revérifier la rue, le code postal, la ville et la région avant de continuer.",
-      addrWarnFix:"Corriger l'adresse", addrWarnConfirm:'Oui, les données sont correctes — continuer quand même',
+      addrWarnFix:"Corriger l'adresse", addrWarnConfirm:'Oui, les données sont correctes — continuer quand même', addrWhyStreet:"Nous n'avons pas trouvé cette rue pour ce code postal et cette ville : vérifiez le nom de la rue, le numéro et l'éventuel appartement ou bureau.", addrWhyCapCity:"Le code postal et la ville ne semblent pas correspondre.", addrRedHint:"Les champs marqués en rouge sont à vérifier.",
       addrSuggestLabel:'Vouliez-vous dire :', addrSuggestUse:'Utiliser cette adresse',
       continue:'Continuer vers le récapitulatif',
     },
@@ -1114,7 +1114,7 @@ const I18N = {
       emailTypoMsg:'¿Quisiste decir {d}?', emailTypoFix:'Corregir', emailTypoKeep:'No, es correcto',
       checking:'Verificando dirección…',
       addrWarnMsg:'⚠️ No pudimos verificar esta dirección en línea. Comprueba calle, código postal, ciudad y región antes de continuar.',
-      addrWarnFix:'Corregir dirección', addrWarnConfirm:'Sí, los datos son correctos — continuar de todos modos',
+      addrWarnFix:'Corregir dirección', addrWarnConfirm:'Sí, los datos son correctos — continuar de todos modos', addrWhyStreet:"No hemos encontrado esta calle para ese código postal y ciudad: comprueba el nombre de la calle, el número y el posible apartamento u oficina.", addrWhyCapCity:"El código postal y la ciudad no parecen coincidir.", addrRedHint:"Los campos marcados en rojo son los que hay que revisar.",
       addrSuggestLabel:'¿Quisiste decir:', addrSuggestUse:'Usar esta dirección',
       continue:'Continuar al resumen',
     },
@@ -1384,7 +1384,7 @@ function cityCandidates(a){
 //     from Nominatim (no silent "close enough" snapping at this level).
 // Fails OPEN on our own network/API errors — an outage on our side must
 // never block a legitimate order — but reports those via notifyAdminError.
-async function verifyAddressPlausible(form){
+async function verifyAddressOSM(form){
   try{
     const capUrl='https://nominatim.openstreetmap.org/search?postalcode='+encodeURIComponent(form.zip)+
       '&countrycodes='+form.natCode.toLowerCase()+'&format=json&addressdetails=1&limit=1';
@@ -1392,11 +1392,18 @@ async function verifyAddressPlausible(form){
     if(!capRes.ok) throw new Error('HTTP '+capRes.status);
     const capData=await capRes.json();
     const capHit=capData.length?capData[0]:null;
+    // Nome della citta' anche nella lingua del paese (Firenze/Florence, Muenchen/Munich): vale se coincide con uno dei due.
+    let capLocal=null; const locLang=addrLocalLang(form.natCode);
+    if(locLang){ try{ const r2=await fetch(capUrl,{headers:{'Accept-Language':locLang}}); if(r2.ok){ const d2=await r2.json(); capLocal=d2.length?d2[0]:null; } }catch(e){} }
+    const capCands=[...(capHit?cityCandidates(capHit.address):[]),...(capLocal?cityCandidates(capLocal.address):[])];
 
     const wantCity=normCity(form.city);
-    const capCityOk=!!capHit&&cityCandidates(capHit.address).includes(wantCity);
+    const capCityOk=capCands.includes(wantCity);
+    // OpenStreetMap a volte conosce il CAP solo come contea/stato, senza nome di citta' (es. molti CAP USA):
+    // in quel caso non puo' dire che la citta' e' sbagliata, quindi si passa al controllo della strada.
+    const capNoCityData=!!capHit&&capCands.length===0;
 
-    if(!capCityOk){
+    if(!capCityOk&&!capNoCityData){
       const cityUrl='https://nominatim.openstreetmap.org/search?city='+encodeURIComponent(form.city)+
         '&countrycodes='+form.natCode.toLowerCase()+'&format=json&addressdetails=1&limit=1';
       const cityRes=await fetch(cityUrl,{headers:{'Accept-Language':'en'}});
@@ -1434,12 +1441,13 @@ async function verifyAddressPlausible(form){
             state:(a.state||form.state).toUpperCase(),
           };
         }
-        return {ok:false,reason:'cap-city-mismatch',suggestion};
+        const bad=suggestion?['zip','city'].filter(k=>String(suggestion[k]||'').toUpperCase()!==String(form[k]||'').toUpperCase()):['zip','city'];
+        return {ok:false,reason:'cap-city-mismatch',suggestion,bad:bad.length?bad:['zip','city']};
       }
     }
 
     const streetUrl='https://nominatim.openstreetmap.org/search?'+
-      'street='+encodeURIComponent(form.address)+
+      'street='+encodeURIComponent(stripUnit(form.address))+
       '&postalcode='+encodeURIComponent(form.zip)+
       '&city='+encodeURIComponent(form.city)+
       '&countrycodes='+form.natCode.toLowerCase()+
@@ -1449,11 +1457,47 @@ async function verifyAddressPlausible(form){
     const streetData=await streetRes.json();
     if(streetData.length) return {ok:true};
 
-    return {ok:false,reason:'street-not-found',suggestion:await findAddressSuggestion(form)};
+    return {ok:false,reason:'street-not-found',suggestion:await findAddressSuggestion(form),bad:['address']};
   }catch(e){
     notifyAdminError('address-verify-failed',{form,error:String(e&&e.message||e)});
     return {ok:true,reason:'network-error'};
   }
+}
+
+function addrLocalLang(c){ return ({IT:'it',DE:'de',AT:'de',FR:'fr',ES:'es'})[c]||null; }
+// Toglie l'interno finale ("STE D-8", "APT 4B", "#12", "UNIT 3") che confonde la ricerca della strada.
+function stripUnit(a){
+  return String(a||'').replace(/[,\s]+(?:(?:STE|SUITE|UNIT|APT|APARTMENT|FL|FLOOR|RM|ROOM|BLDG|BUILDING|LOT|SPACE|SPC)\.?\s*#?\s*[\w-]+|#\s*[\w-]+)\s*$/i,'').trim();
+}
+// Il suggerimento e' inutile se coincide con quello che il cliente ha gia' scritto.
+function sameAddr(s,f){
+  if(!s) return false;
+  const n=x=>String(x||'').toUpperCase().replace(/\s+/g,' ').trim();
+  return n(s.address)===n(f.address)&&n(s.zip)===n(f.zip)&&n(s.city)===n(f.city)&&n(s.province)===n(f.province)&&n(s.state)===n(f.state);
+}
+// Secondo controllo solo per gli USA: US Census Bureau tramite la nostra funzione (il browser non puo' chiamarlo direttamente).
+// Ritorna {matched:true|false} oppure null se il servizio non risponde (in quel caso si va avanti col solo controllo OSM).
+async function verifyAddressCensus(form){
+  try{
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch('/.netlify/functions/verify-address',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({address:form.address,city:form.city,state:form.state,zip:form.zip}),signal:ctl.signal});
+    clearTimeout(t);
+    if(!r.ok) return null;
+    const d=await r.json();
+    return d&&typeof d.matched==='boolean'?d:null;
+  }catch(e){ return null; }
+}
+// Esito: {ok:true} oppure {ok:false,reason,suggestion,bad:[campi da segnare in rosso]}.
+// USA: se il Census riconosce l'indirizzo e' valido; se non lo riconosce si chiede un secondo parere a OpenStreetMap.
+async function verifyAddressPlausible(form){
+  if(form.natCode==='US'){
+    const cen=await verifyAddressCensus(form);
+    if(cen&&cen.matched) return {ok:true,reason:'census'};
+  }
+  const res=await verifyAddressOSM(form);
+  if(!res.ok&&sameAddr(res.suggestion,form)) res.suggestion=null;
+  return res;
 }
 
 function normStreetWord(s){
@@ -1492,9 +1536,12 @@ async function findAddressSuggestion(form){
     if(!cData.length) return null;
     const cHit=cData[0];
 
-    const m=form.address.trim().match(/^(.*?)[,]?\s*(\d+[A-Za-z]?)\s*$/);
-    const streetPart=m?m[1].trim():form.address.trim();
-    const houseNo=m?m[2]:'';
+    const baseAddr=stripUnit(form.address);
+    const unitTail=form.address.trim().slice(baseAddr.length).trim();
+    const lead=baseAddr.match(/^(\d+[A-Za-z]?)\s+(\D.*)$/);
+    const m=lead?null:baseAddr.match(/^(.*?)[,]?\s*(\d+[A-Za-z]?)\s*$/);
+    const streetPart=lead?lead[2].trim():(m?m[1].trim():baseAddr);
+    const houseNo=lead?lead[1]:(m?m[2]:'');
 
     const pUrl='https://photon.komoot.io/api/?q='+encodeURIComponent(streetPart)+
       '&limit=10&osm_tag=highway&lat='+cHit.lat+'&lon='+cHit.lon+'&zoom=14&location_bias_scale=0.9';
@@ -1514,7 +1561,7 @@ async function findAddressSuggestion(form){
     if(!best) return null;
 
     return {
-      address:(best.name+(houseNo?(' '+houseNo):'')).toUpperCase(),
+      address:((lead?(houseNo+' '+best.name):(best.name+(houseNo?(' '+houseNo):'')))+(unitTail?(' '+unitTail):'')).toUpperCase(),
       zip:(best.postcode||form.zip).toUpperCase(),
       city:(best.city||form.city).toUpperCase(),
       province:(best.county||best.state_district||form.province).toUpperCase(),
@@ -1911,7 +1958,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.125</span>}
+                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.126</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -2048,6 +2095,8 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
   const [domTypoOverride,setDomTypoOverride] = useState('');
   const [checking,setChecking] = useState(false);
   const [addrWarn,setAddrWarn] = useState(null);
+  const [badF,setBadF] = useState({}); // campi indirizzo segnati in rosso: {campo: valore al momento dell'avviso}; si spengono da soli appena il cliente modifica il campo
+  const bc=(k)=>(badF[k]!==undefined&&badF[k]===form[k]?' err-field':'');
   const nations = COUNTRIES.filter(c=>c.name.startsWith(natTxt.toUpperCase()));
 
   useEffect(()=>{ setAddrWarn(null); },[form.address,form.zip,form.city,form.province,form.state]);
@@ -2091,14 +2140,14 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
     setChecking(true);
     const res=await verifyAddressPlausible(form);
     setChecking(false);
-    if(res.ok) onNext(); else setAddrWarn(res);
+    if(res.ok){ setBadF({}); onNext(); } else { const mk={}; (res.bad||[]).forEach(k=>{mk[k]=form[k];}); setBadF(mk); setAddrWarn(res); }
   };
 
   const applySuggestion=()=>{
     const s=addrWarn&&addrWarn.suggestion;
     if(!s) return;
     setForm(f=>({...f,address:s.address,zip:s.zip,city:s.city,province:s.province,state:s.state}));
-    setAddrWarn(null);
+    setBadF({}); setAddrWarn(null);
   };
 
   return(
@@ -2133,7 +2182,7 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
           <label className="block text-xs text-gray-400 mb-1">{L.form.zip}
             <span className="ml-2 text-gray-600 italic text-xs">{L.form.zipHint}</span>
           </label>
-          <input className="w-full p-3 rounded uppercase" type="text"
+          <input className={"w-full p-3 rounded uppercase"+bc('zip')} type="text"
             placeholder={form.natCode?L.form.zipPh:L.form.zipPhDisabled}
             value={form.zip}
             onChange={e=>setForm(f=>({...f,zip:e.target.value.toUpperCase()}))}
@@ -2154,24 +2203,24 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
 
         {/* Address */}
         <div><label className="block text-xs text-gray-400 mb-1">{L.form.address}</label>
-          <input className="w-full p-3 rounded uppercase" type="text" placeholder={L.form.addressPh}
+          <input className={"w-full p-3 rounded uppercase"+bc('address')} type="text" placeholder={L.form.addressPh}
             value={form.address} onChange={e=>setForm(f=>({...f,address:e.target.value.toUpperCase()}))}/>
         </div>
 
         {/* City */}
         <div><label className="block text-xs text-gray-400 mb-1">{L.form.city}</label>
-          <input className="w-full p-3 rounded uppercase" type="text"
+          <input className={"w-full p-3 rounded uppercase"+bc('city')} type="text"
             value={form.city} onChange={e=>setForm(f=>({...f,city:e.target.value.toUpperCase()}))}/>
         </div>
 
         {/* Province / State */}
         <div className="grid grid-cols-2 gap-3">
           <div><label className="block text-xs text-gray-400 mb-1">{L.form.province}</label>
-            <input className="w-full p-3 rounded uppercase" type="text" value={form.province}
+            <input className={"w-full p-3 rounded uppercase"+bc('province')} type="text" value={form.province}
               onChange={e=>setForm(f=>({...f,province:e.target.value.toUpperCase()}))}/>
           </div>
           <div><label className="block text-xs text-gray-400 mb-1">{L.form.state}</label>
-            <input className="w-full p-3 rounded uppercase" type="text" value={form.state}
+            <input className={"w-full p-3 rounded uppercase"+bc('state')} type="text" value={form.state}
               onChange={e=>setForm(f=>({...f,state:e.target.value.toUpperCase()}))}/>
           </div>
         </div>
@@ -2218,6 +2267,7 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
       {addrWarn&&
         <div className="mt-6 p-3 rounded border border-yellow-700 bg-yellow-950">
           <p className="text-xs text-yellow-300 mb-3">{L.form.addrWarnMsg}</p>
+          {addrWarn.reason&&L.form.addrWhyStreet&&<p className="text-xs text-yellow-200 mb-3">{addrWarn.reason==='street-not-found'?L.form.addrWhyStreet:L.form.addrWhyCapCity}{(addrWarn.bad||[]).length>0&&<> {L.form.addrRedHint}</>}</p>}
           {addrWarn.suggestion&&
             <div className="mb-3 p-2 rounded bg-black/30 border border-yellow-800">
               <p className="text-xs text-gray-400 mb-1">{L.form.addrSuggestLabel}</p>
@@ -2261,6 +2311,8 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
   const [domTypoOverride,setDomTypoOverride] = useState('');
   const [checking,setChecking] = useState(false);
   const [addrWarn,setAddrWarn] = useState(null);
+  const [badF,setBadF] = useState({}); // campi indirizzo segnati in rosso: {campo: valore al momento dell'avviso}; si spengono da soli appena il cliente modifica il campo
+  const bc=(k)=>(badF[k]!==undefined&&badF[k]===form[k]?' err-field':'');
   const nations = COUNTRIES.filter(c=>c.name.startsWith(natTxt.toUpperCase()));
 
   useEffect(()=>{ setAddrWarn(null); },[form.address,form.zip,form.city,form.province,form.state]);
@@ -2303,14 +2355,14 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
     setChecking(true);
     const res=await verifyAddressPlausible(form);
     setChecking(false);
-    if(res.ok) onNext(); else setAddrWarn(res);
+    if(res.ok){ setBadF({}); onNext(); } else { const mk={}; (res.bad||[]).forEach(k=>{mk[k]=form[k];}); setBadF(mk); setAddrWarn(res); }
   };
 
   const applySuggestion=()=>{
     const s=addrWarn&&addrWarn.suggestion;
     if(!s) return;
     setForm(f=>({...f,address:s.address,zip:s.zip,city:s.city,province:s.province,state:s.state}));
-    setAddrWarn(null);
+    setBadF({}); setAddrWarn(null);
   };
 
   return(
@@ -2343,7 +2395,7 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
           <label className="block text-xs text-gray-400 mb-1">{L.form.zip}
             <span className="ml-2 text-gray-600 italic text-xs">{L.form.zipHint}</span>
           </label>
-          <input className="w-full p-3 rounded uppercase" type="text"
+          <input className={"w-full p-3 rounded uppercase"+bc('zip')} type="text"
             placeholder={form.natCode?L.form.zipPh:L.form.zipPhDisabled}
             value={form.zip}
             onChange={e=>setForm(f=>({...f,zip:e.target.value.toUpperCase()}))}
@@ -2362,22 +2414,22 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
         </div>
 
         <div><label className="block text-xs text-gray-400 mb-1">{L.form.address}</label>
-          <input className="w-full p-3 rounded uppercase" type="text" placeholder={L.form.addressPh}
+          <input className={"w-full p-3 rounded uppercase"+bc('address')} type="text" placeholder={L.form.addressPh}
             value={form.address} onChange={e=>setForm(f=>({...f,address:e.target.value.toUpperCase()}))}/>
         </div>
 
         <div><label className="block text-xs text-gray-400 mb-1">{L.form.city}</label>
-          <input className="w-full p-3 rounded uppercase" type="text"
+          <input className={"w-full p-3 rounded uppercase"+bc('city')} type="text"
             value={form.city} onChange={e=>setForm(f=>({...f,city:e.target.value.toUpperCase()}))}/>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div><label className="block text-xs text-gray-400 mb-1">{L.form.province}</label>
-            <input className="w-full p-3 rounded uppercase" type="text" value={form.province}
+            <input className={"w-full p-3 rounded uppercase"+bc('province')} type="text" value={form.province}
               onChange={e=>setForm(f=>({...f,province:e.target.value.toUpperCase()}))}/>
           </div>
           <div><label className="block text-xs text-gray-400 mb-1">{L.form.state}</label>
-            <input className="w-full p-3 rounded uppercase" type="text" value={form.state}
+            <input className={"w-full p-3 rounded uppercase"+bc('state')} type="text" value={form.state}
               onChange={e=>setForm(f=>({...f,state:e.target.value.toUpperCase()}))}/>
           </div>
         </div>
@@ -2416,6 +2468,7 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
       {addrWarn&&
         <div className="mt-6 p-3 rounded border border-yellow-700 bg-yellow-950">
           <p className="text-xs text-yellow-300 mb-3">{L.form.addrWarnMsg}</p>
+          {addrWarn.reason&&L.form.addrWhyStreet&&<p className="text-xs text-yellow-200 mb-3">{addrWarn.reason==='street-not-found'?L.form.addrWhyStreet:L.form.addrWhyCapCity}{(addrWarn.bad||[]).length>0&&<> {L.form.addrRedHint}</>}</p>}
           {addrWarn.suggestion&&
             <div className="mb-3 p-2 rounded bg-black/30 border border-yellow-800">
               <p className="text-xs text-gray-400 mb-1">{L.form.addrSuggestLabel}</p>
