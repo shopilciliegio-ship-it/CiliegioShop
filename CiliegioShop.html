@@ -523,7 +523,7 @@ const ZONE_MAP = {
   PL:'EU_ZONE_8',CZ:'EU_ZONE_8',SK:'EU_ZONE_8',HU:'EU_ZONE_8',
   BG:'EU_ZONE_9',EE:'EU_ZONE_9',LV:'EU_ZONE_9',LT:'EU_ZONE_9',RO:'EU_ZONE_9',
   // Resto del mondo (no superalcolici); la Cina ha tariffa propria con tetto di 2 bottiglie
-  KR:'ROTW',HK:'ROTW',MO:'ROTW',JP:'ROTW',SG:'ROTW',TW:'ROTW',PH:'ROTW',AU:'ROTW',NZ:'ROTW',CN:'ROTW_CINA',
+  KR:'ROTW',HK:'ROTW',MO:'ROTW',JP:'ROTW',SG:'ROTW',TW:'ROTW',PH:'ROTW',AU:'ROTW',NZ:'ROTW', // Cina tolta (10/12): paese senza tabella, prezzi base + avviso
 };
 
 const USA_SPECIAL = ['HI','AK','PR','AL','AR','UT','MS','VI'];
@@ -531,8 +531,10 @@ const CA_NO_WINE  = ['NEW BRUNSWICK','NEWFOUNDLAND','NORTHWEST TERRITORIES',
   'NOVA SCOTIA','NUNAVUT','PRINCE EDWARD ISLAND','SASKATCHEWAN','YUKON'];
 // Province abbreviations for the same blocked provinces
 const CA_NO_WINE_ABBR = ['NB','NL','NT','NS','NU','PE','SK','YT'];
-const QTY_TIERS   = [3,6,12,18,24,30,36,42,48,54,60];
+const QTY_TIERS   = [6,12,18,24,30,36,42,48,54,60]; // tolto lo scaglione da 3 (resta solo per l'Italia, vedi shipRate)
 const OIL_WEIGHTS = {20:0.5, 21:0.75, 22:1.5, 23:2.0, 24:4.0, 25:6.0};
+const isWineI=(i)=>i.id!=='5_gift'&&(i.category==='WINE'||i.category==='SPARKLING'); // l'omaggio 11+1 conta solo vino/spumante
+function slotOf(id){ const w=OIL_WEIGHTS[id==='5_gift'?5:id]; return w? w/1.5 : 1; } // slot frazionari per mostrare il prezzo (1 slot = 1,5 kg)
 const UNIT_KG = 1.5;
 function effectiveUnits(item){
   const realId = item.id==='5_gift' ? 5 : item.id;
@@ -1199,7 +1201,8 @@ const I18N = {
 /* ── Helpers ───────────────────────────────────────────────── */
 function shipRate(obj,qty){
   if(!obj) return 0;
-  const t=QTY_TIERS.find(t=>qty<=t)||QTY_TIERS[QTY_TIERS.length-1];
+  const tiers=(obj.countries&&obj.countries.includes('IT'))?[3,...QTY_TIERS]:QTY_TIERS; // lo scaglione da 3 resta solo per l'Italia
+  const t=tiers.find(t=>qty<=t)||tiers[tiers.length-1];
   return parseFloat(obj.rates[String(t)])||0;
 }
 function dLabel(key,speed,rateObj){
@@ -1217,8 +1220,9 @@ function deliveryLabel(label,lang){
   const m=label.match(/(\d+)/);
   return m?I18N[lang].cart.deliveryDays(m[1]):label;
 }
-function rateKey(code,speed,wine){
+function rateKey(code,speed,wine,special){
   if(code==='US'){
+    if(special) return 'USA_SPECIAL_STANDARD'; // HI, AK, PR, AL, AR, UT, MS, VI: tariffa maggiorata, solo standard
     if(wine) return speed==='EXPRESS'?'USA_WINE_EXPRESS':'USA_WINE_STANDARD';
     return speed==='EXPRESS'?'USA_EXTRA_EXPRESS':'USA_EXTRA_STANDARD';
   }
@@ -1517,17 +1521,17 @@ async function findAddressSuggestion(form){
 }
 
 // Restituisce la label dello scaglione applicato — es. "(4–6 pieces)"
-function tierLabel(qty,lang){
+function tierLabel(qty,lang,it){
   const pieces = I18N[lang||'en'].cart.pieces;
   if(qty<=0) return '';
-  const steps=[[1,3],[4,6],[7,12],[13,18],[19,24],[25,30],[31,36],[37,42],[43,48],[49,54],[55,60]];
+  const steps=[...(it?[[1,3],[4,6]]:[[1,6]]),[7,12],[13,18],[19,24],[25,30],[31,36],[37,42],[43,48],[49,54],[55,60]];
   for(const [lo,hi] of steps) if(qty>=lo&&qty<=hi) return pieces(lo,hi);
   return pieces(55,60);
 }
 // Quanti items interi si possono aggiungere prima che lo scaglione spedizione cambi
-function shippingTierHint(shipQty){
+function shippingTierHint(shipQty,it){
   if(shipQty<=0) return 0;
-  const currentTier=QTY_TIERS.find(t=>shipQty<=t);
+  const currentTier=(it?[3,...QTY_TIERS]:QTY_TIERS).find(t=>shipQty<=t);
   if(!currentTier) return 0;
   return Math.floor(currentTier-shipQty);
 }
@@ -1602,9 +1606,24 @@ function App(){
   // Vino O Sparkling → listino USA_WINE (con dazi)
   const wine  = cart.some(i=>i.category==='WINE'||i.category==='SPARKLING');
   const shipForm = useDestForm ? destForm : form;
-  const aKey  = rateKey(shipForm.natCode,speed,wine);
+  const usSpecial = shipForm.natCode==='US' && USA_SPECIAL.includes(usStateCode(shipForm.state));
+  const aKey  = rateKey(shipForm.natCode,speed,wine,usSpecial);
   const aRate = ship&&aKey?ship[aKey]:null;
   const sc    = shipQty>0&&aRate?shipRate(aRate,shipQty):0;
+  // Spedizione inclusa: prezzo in vetrina = prezzo base + spedizione a pezzo calcolata sullo scaglione da 6 (listino reale).
+  // Il carrello mostra SEMPRE lo stesso prezzo della vetrina. Ordine minimo 6 pezzi, solo multipli di 6 (6,12,18...).
+  // Dai 12 pezzi in su la spedizione vera costa meno: la differenza e' uno sconto in carrello, cosi' il prezzo a pezzo non cambia.
+  // I TOTALI NON cambiano rispetto allo shop attuale: e' solo il modo di mostrare i prezzi.
+  const inclUS = ship && (['US','CA'].includes(shipForm.natCode) || (ZONE_MAP[shipForm.natCode] && !['IT','CN'].includes(shipForm.natCode)));
+  const inclCC = shipForm.natCode==='US'?'USA':shipForm.natCode==='CA'?'Canada':String(shipForm.nationality||'').toLowerCase().replace(/(^|[\s-])\S/g,m=>m.toUpperCase());
+  const refPer = (isWine)=>{ if(!inclUS) return 0; const k=rateKey(shipForm.natCode,speed,isWine,usSpecial); const r=k&&ship[k]; return r?parseFloat(r.rates['6'])/6:0; };
+  const itemShipPS = (c)=> (c.price>0 ? refPer(c.category==='WINE'||c.category==='SPARKLING') * slotOf(c.id) : 0);
+  const dispShip = inclUS ? cart.reduce((t,c)=>t+itemShipPS(c)*c.qty,0) : 0;
+  const hasOilI = cart.some(c=>c.price>0&&slotOf(c.id)!==1), hasWineI = cart.some(c=>c.price>0&&(c.category==='WINE'||c.category==='SPARKLING'));
+  window.__INCL = inclUS ? {on:true, cc:inclCC, hasOil:hasOilI, oilOnly:hasOilI&&!hasWineI, wine:refPer(true), other:refPer(false), dispShip, saving: shipQty>0?(dispShip-sc):0,
+    ok: shipQty>=6 && shipQty%6===0, need: shipQty<6?6-shipQty:(6-shipQty%6)%6, shipQty, speed} : null;
+  // Paesi con spedizione inclusa (minimo 6 bottiglie): la Selection da 3 bottiglie sparisce e la Medium diventa 'Base'. Italia e paesi senza tabella: offerte invariate.
+  const offersEff = (inclUS&&Array.isArray(offers)) ? offers.filter(o=>o.id!=='sel_base').map(o=>o.id==='sel_medium'?{...o,name:'Ciliegio Selection Base',names:undefined}:o) : offers;
   const giftActive  = giftChoice===true;
   // Ciliegio Selection: le righe restano ai prezzi di listino, lo sconto e' la differenza col prezzo dell'offerta.
   // Esclude 5% da 12 pezzi, bottiglia omaggio, codici promo e spedizione gratuita Italia.
@@ -1618,8 +1637,8 @@ function App(){
     price:selGroups.reduce((t,g)=>t+g.unit*g.n,0)} : null;
   const discount      = activeSel ? Math.max(0,Math.round((prod-activeSel.price)*100)/100)
                        : activePromo&&activePromo.type==='percent' ? prod*(activePromo.percent/100)
-                       : (!giftActive && !activePromo && qty>=12) ? prod*0.05 : 0;
-  const selPct        = activeSel&&prod>0 ? discount/prod*100 : 0;
+                       : (!giftActive && !activePromo && qty>=12 && !inclUS) ? prod*0.05 : 0;
+  const selPct        = activeSel&&prod>0 ? discount/(prod+(inclUS?dispShip:0))*100 : 0;
   const discLabel     = activeSel ? activeSel.name+' (-'+selPct.toFixed(1)+'%)'
                        : activePromo&&activePromo.type==='percent' ? 'Promo '+activePromo.code+' (-'+activePromo.percent+'%)' : 'Discount (5%)';
   const discounted    = prod - discount;
@@ -1628,7 +1647,7 @@ function App(){
   const duty          = shipForm.natCode==='US'?discounted*0.1:0;
   const total         = discounted + effectiveSc + duty;
   const dl    = deliveryLabel(dLabel(aKey,speed,aRate),lang);
-  const spSel = ['US','CA'].includes(shipForm.natCode);
+  const spSel = ['US','CA'].includes(shipForm.natCode) && !usSpecial;
   const totals= {qty,shipQty,prod,discount,ship:effectiveSc,duty,final:total,sel:activeSel?{...activeSel,list:prod,pct:selPct}:null};
 
   // Dati strutturati dell'ordine per l'export Mexal (CSV): stessi numeri mostrati al cliente,
@@ -1867,7 +1886,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.121</span>}
+                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.122</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -1956,7 +1975,7 @@ function App(){
             if(typeof gtag!=='undefined') gtag('event','step_catalog',{event_category:'funnel'});
             setStep(3);
           }}/>}
-        {step===3 && <CatalogStep products={prods} offers={offers} cart={cart} setCart={setCart} lang={lang}
+        {step===3 && <CatalogStep products={prods} offers={offersEff} cart={cart} setCart={setCart} lang={lang}
           speed={speed} setSpeed={setSpeed} spSel={spSel}
           aRate={aRate} aKey={aKey} hasDuty={duty>0} dl={dl}
           totals={totals} onSend={handleSendOrder} onDirectSend={sendWA} onEmail={sendEmail} onSMS={sendSMS} onStripe={goToStripe} onQuoteRequest={sendQuoteRequest} getMailtoUrl={getMailtoUrl} isVendita={isVendita} natCode={shipForm.natCode} province={shipForm.province} state={shipForm.state}
@@ -2467,7 +2486,8 @@ function offerInfo(offer,products){
 function OfferCard({offer,info,onAdd,blocked,lang}){
   const L = I18N[lang];
   const T = OFFER_T[lang]||OFFER_T.en;
-  const pct = info.pct.toFixed(1).replace('.',lang==='en'?'.':',');
+  const shipInc = window.__INCL ? info.items.reduce((t,x)=>t+((x.prod.category==='WINE'||x.prod.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(x.prod.id)*x.qty,0) : 0;
+  const pct = ((info.list-offer.price)/(info.list+shipInc)*100).toFixed(1).replace('.',lang==='en'?'.':',');
   const name = (offer.names&&offer.names[lang])||offer.name;
   const seen = {};
   const thumbs = info.items.filter(x=>x.prod.img&&!seen[x.prod.id]&&(seen[x.prod.id]=1)).slice(0,5);
@@ -2485,9 +2505,10 @@ function OfferCard({offer,info,onAdd,blocked,lang}){
         {info.items.map(x=><li key={x.prod.id}>{x.qty}× {pName(x.prod,lang)}</li>)}
       </ul>
       <div className="flex items-baseline gap-2" style={{marginTop:'2px'}}>
-        <span className="gold-text font-bold" style={{fontSize:'16px'}}>€{offer.price.toFixed(2)}</span>
-        <span className="text-gray-500" style={{fontSize:'11px',textDecoration:'line-through'}}>€{info.list.toFixed(2)}</span>
+        <span className="gold-text font-bold" style={{fontSize:'16px'}}>€{(offer.price+shipInc).toFixed(2)}</span>
+        <span className="text-gray-500" style={{fontSize:'11px',textDecoration:'line-through'}}>€{(info.list+shipInc).toFixed(2)}</span>
       </div>
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included</p>}
       <p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.2'}}>{T.note}</p>
       {blocked
         ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700 text-center" style={{fontSize:'10px',padding:'3px 0'}}>{L.product.notAvailable}</div>
@@ -2509,7 +2530,8 @@ function ProductCard({p,onAdd,blocked,lang}){
         ?<img src={src} alt={pName(p,lang)} className="prod-img" onError={()=>setImgErr(true)} style={disabled?{filter:'grayscale(100%)'}:{}}/>
         :<div className="prod-img-fallback">🍷</div>}
       <p className="font-bold leading-tight text-gray-200" style={{fontSize:'10px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
-      <p className="gold-text font-bold" style={{fontSize:'11px'}}>€{p.price.toFixed(2)}</p>
+      <p className="gold-text font-bold" style={{fontSize:'11px'}}>€{(p.price+(window.__INCL?((p.category==='WINE'||p.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(p.id):0)).toFixed(2)}</p>
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included<br/>(min. order 6 bottles)</p>}
       {unavail
         ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'10px',padding:'3px 0'}}>{L.product.outOfStock}</div>
         :blocked
@@ -2529,6 +2551,12 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
   const L = I18N[lang];
   const OT = OFFER_T[lang]||OFFER_T.en;
   const italyFreeShip = !totals.sel && natCode==='IT' && (totals.prod - totals.discount) > 100;
+  const CUR={US:'USD',CA:'CAD',GB:'GBP',CH:'CHF',JP:'JPY',AU:'AUD',NZ:'NZD',SE:'SEK',DK:'DKK',NO:'NOK',PL:'PLN',CZ:'CZK',HU:'HUF',CN:'CNY',HK:'HKD',SG:'SGD',KR:'KRW',MX:'MXN',BR:'BRL',IN:'INR'}[natCode];
+  const [fx,setFx]=useState(null);
+  useEffect(()=>{ setFx(null); if(!CUR) return; let off=false;
+    fetch('https://api.frankfurter.dev/v1/latest?base=EUR&symbols='+CUR).then(r=>r.json()).then(d=>{ if(!off&&d&&d.rates&&d.rates[CUR]) setFx({cur:CUR,rate:d.rates[CUR],date:d.date}); }).catch(()=>{});
+    return ()=>{off=true}; },[CUR]);
+  const totalEUR = (window.__INCL&&!window.__INCL.ok)?(totals.prod+window.__INCL.dispShip-totals.discount+totals.duty):totals.final;
   return(
     <div style={{display:'flex',flexDirection:'column',height:'100%',gap:'4px',overflow:'hidden'}}>
 
@@ -2573,7 +2601,8 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
                 <button onClick={()=>onRemoveSel(g.id)} className="text-red-400 hover:text-red-300" style={{fontSize:'10px',marginLeft:'4px'}}>✕</button>
               </div>
             </div>
-            <p className="text-gray-300" style={{fontSize:'10px'}}>€{(g.unit*g.n).toFixed(2)} {OT.was} €{g.list.toFixed(2)} (-{((g.list-g.unit*g.n)/g.list*100).toFixed(1)}%)</p>
+            {(()=>{const sh=window.__INCL?cart.filter(c=>c.selId===g.id).reduce((t,c)=>t+((c.category==='WINE'||c.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(c.id)*c.qty,0):0;
+              return <p className="text-gray-300" style={{fontSize:'10px'}}>€{(g.unit*g.n+sh).toFixed(2)} {OT.was} €{(g.list+sh).toFixed(2)} (-{((g.list-g.unit*g.n)/(g.list+sh)*100).toFixed(1)}%){window.__INCL?' · shipping incl.':''}</p>;})()}
           </div>))}
         {totals.sel&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.2'}}>{OT.note}</p>}
         {cart.length===0
@@ -2583,7 +2612,7 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-gray-200 truncate" style={{fontSize:'10px'}}>{pName(c,lang)}</p>
                 <p className="text-gray-400" style={{fontSize:'10px'}}>
-                  €{c.price.toFixed(2)} ×{c.qty} = <span className="text-gray-300">€{(c.price*c.qty).toFixed(2)}</span>
+                  {(()=>{const u=c.price+(window.__INCL&&c.price>0?((c.category==='WINE'||c.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(c.id):0);return <>€{u.toFixed(2)} ×{c.qty} = <span className="text-gray-300">€{(u*c.qty).toFixed(2)}</span></>;})()}
                 </p>
               </div>
               {c.id!=='5_gift'&&!c.promoGift&&!c.selId&&<div className="flex gap-1 shrink-0">
@@ -2615,22 +2644,28 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
 
       {/* Totals — always visible, pinned above Send button */}
       <div className="cart-send">
+      {window.__INCL&&<p className="text-center" style={{color:'#4ade80',fontSize:'11px',margin:'6px 0 0'}}>✔ Shipping to {window.__INCL.cc==='USA'?'the USA':window.__INCL.cc} is INCLUDED in the prices · Minimum order: 6 bottles (6, 12, 18…)</p>}
       <div className="border-t border-gray-800 pt-2" style={{fontSize:'11px'}}>
-        <div className="flex justify-between text-gray-400"><span>{L.cart.products(totals.qty)}</span><span>€{totals.prod.toFixed(2)}</span></div>
+        <div className="flex justify-between text-gray-400"><span>{L.cart.products(totals.qty)}</span><span>€{(totals.prod+(window.__INCL?window.__INCL.dispShip:0)).toFixed(2)}</span></div>
         {totals.discount>0&&<div className="flex justify-between" style={{color:'#4ade80'}}><span>{totals.sel?totals.sel.name+' (-'+totals.sel.pct.toFixed(1)+'%)':activePromo&&activePromo.type==='percent'?L.cart.promo.discountLabel(activePromo.code,activePromo.percent):L.cart.discount}</span><span>-€{totals.discount.toFixed(2)}</span></div>}
+        {window.__INCL&&window.__INCL.ok&&window.__INCL.saving>0.005&&<div className="flex justify-between" style={{color:'#4ade80'}}><span>Discount ({window.__INCL.shipQty})</span><span>-€{window.__INCL.saving.toFixed(2)}</span></div>}
         {hasDuty&&<div className="flex justify-between text-gray-400"><span>{L.cart.duties}</span><span>€{totals.duty.toFixed(2)}</span></div>}
         {italyFreeShip
           ?<div className="flex justify-between" style={{color:'#4ade80'}}><span>{L.cart.shipping}</span><span>{L.cart.freeShip}</span></div>
-          :<div className="flex justify-between text-gray-400"><span>{L.cart.shipping}</span><span className="text-white"><span className="text-gray-300 mr-1" style={{fontSize:'10px'}}>{tierLabel(totals.shipQty,lang)}</span>€{totals.ship.toFixed(2)}</span></div>}
-        {!italyFreeShip&&!totals.sel&&aRate&&!aRate.max_items&&(()=>{const h=shippingTierHint(totals.shipQty);return h>0?<p className="text-right" style={{color:'#60a5fa',fontSize:'10px',marginTop:'2px'}}>{L.cart.addMoreItems(h)}</p>:null;})()}
+          :window.__INCL
+            ?null
+            :<div className="flex justify-between text-gray-400"><span>{L.cart.shipping}</span><span className="text-white"><span className="text-gray-300 mr-1" style={{fontSize:'10px'}}>{tierLabel(totals.shipQty,lang,natCode==='IT')}</span>€{totals.ship.toFixed(2)}</span></div>}
+        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#f87171',fontSize:'11px',marginTop:'2px'}}>{window.__INCL.oilOnly?`Add ${window.__INCL.need} more oil slots`:window.__INCL.hasOil?`Add ${window.__INCL.need} products / ${window.__INCL.need} more oil slots`:`Add ${window.__INCL.need} products`}</p>}
+        {!window.__INCL&&!italyFreeShip&&!totals.sel&&aRate&&!aRate.max_items&&(()=>{const h=shippingTierHint(totals.shipQty,natCode==='IT');return h>0?<p className="text-right" style={{color:'#60a5fa',fontSize:'10px',marginTop:'2px'}}>{L.cart.addMoreItems(h)}</p>:null;})()}
         {totals.qty>0&&!aRate&&<p className="text-yellow-600 text-right" style={{fontSize:'10px'}}>{L.cart.noRate}</p>}
         <div className="flex justify-between font-bold gold-text border-t border-gray-800 pt-1 mt-1" style={{fontSize:'13px'}}>
-          <span>{L.cart.total}</span><span>€{totals.final.toFixed(2)}</span>
+          <span>{L.cart.total}</span><span>€{totalEUR.toFixed(2)}</span>
         </div>
+        {fx&&totals.qty>0&&<p className="text-right text-gray-400" style={{fontSize:'10px',margin:'2px 0 0'}}>≈ {new Intl.NumberFormat('en-US',{style:'currency',currency:fx.cur,maximumFractionDigits:fx.rate>50?0:2}).format(totalEUR*fx.rate)} · approx., ECB rate {fx.date}</p>}
       </div>
-      <button onClick={onPlaceOrder} disabled={cart.length===0}
+      <button onClick={onPlaceOrder} disabled={cart.length===0||(window.__INCL&&!window.__INCL.ok)}
         className={`w-full rounded font-bold uppercase transition
-          ${cart.length>0?'gold-bg hover:bg-yellow-600':'bg-gray-800 text-gray-500 cursor-not-allowed'}`}
+          ${(cart.length>0&&!(window.__INCL&&!window.__INCL.ok))?'gold-bg hover:bg-yellow-600':'bg-gray-800 text-gray-500 cursor-not-allowed'}`}
         style={{fontSize:'12px',padding:'9px 0',letterSpacing:'0.05em',marginTop:'10px'}}>
         {L.cart.placeOrder}
       </button></div>
@@ -3041,16 +3076,16 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
     });
     // After adding, check new qty
     const newQty = currentQty + 1;
-    const currentNonGiftQtyForPopup = cart.reduce((s,i)=>i.id==='5_gift'?s:s+i.qty,0) + (prod.id==='5_gift'?0:1);
+    const currentNonGiftQtyForPopup = cart.reduce((s,i)=>isWineI(i)?s+i.qty:s,0) + (isWineI(prod)?1:0);
     if(giftChoice===null && !activePromo && currentNonGiftQtyForPopup===11) {
       // Don't offer gift to blocked CA provinces (no alcohol shipping)
       if(caBlock){ setGiftChoice(false); }
       else { setShowGiftPopup(true); }
     } else if(giftChoice===true) {
       // Count only NON-gift items currently in cart
-      const currentNonGiftQty = cart.reduce((s,i)=>i.id==='5_gift'?s:s+i.qty, 0);
+      const currentNonGiftQty = cart.reduce((s,i)=>isWineI(i)?s+i.qty:s, 0);
       // Add 1 if the product being added is not a gift
-      const nonGiftQty = currentNonGiftQty + (prod.id==='5_gift'?0:1);
+      const nonGiftQty = currentNonGiftQty + (isWineI(prod)?1:0);
       const expectedGifts = Math.floor(nonGiftQty / 11);
       const currentGifts = cart.filter(i=>i.id==='5_gift').reduce((s,i)=>s+i.qty,0);
       if(expectedGifts > currentGifts){
@@ -3100,7 +3135,7 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
     setCart(prev=>{
       const updated = prev.map(p=>p.id===id?{...p,qty:p.qty-1}:p).filter(p=>p.qty>0);
       if(giftChoice===true){
-        const nonGiftQty = updated.reduce((s,i)=>i.id==='5_gift'?s:s+i.qty,0);
+        const nonGiftQty = updated.reduce((s,i)=>isWineI(i)?s+i.qty:s,0);
         const expectedGifts = Math.floor(nonGiftQty/11);
         const currentGifts = updated.filter(i=>i.id==='5_gift').reduce((s,i)=>s+i.qty,0);
         if(currentGifts > expectedGifts){
