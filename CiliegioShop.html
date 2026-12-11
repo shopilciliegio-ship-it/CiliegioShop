@@ -1984,7 +1984,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.127</span>}
+                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.128</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -2650,22 +2650,23 @@ function OfferCard({offer,info,onAdd,blocked,lang}){
 
 /* ── Scheda tecnica ───────────────────────────────────────── */
 const SCHEDA_T={
-  en:{link:'Technical sheet',title:'Technical sheet',prod:'Product',type:'Product type',vol:'Net quantity',origin:'Country of origin',sulph:'Contains sulphites',vintage:'Vintage',abv:'Alcohol by volume',notes:'Notes',geo:'Geographical indication',grapes:'Grape varieties',color:'Colour',ean:'EAN code',sku:'SKU',ing:'Ingredients',nut:'Nutrition declaration',per:'per 100 ml',packs:'Packaging',pcode:'Code',pitem:'Item',ptype:'Material',puse:'Disposal',check:'Check your local waste rules.',maker:'Producer and bottler',icqrf:'ICQRF code',src:'Source: electronic label',close:'Close',resp:'Please drink responsibly.',
-    kinds:{wine:'Wine'},colors:{AMBRATO:'Amber',BIANCO:'White',ROSSO:'Red',ROSATO:'Rosé'},countries:{ITALIA:'Italy'},
+  en:{link:'Technical sheet',title:'Technical sheet',prod:'Product',type:'Product type',vol:'Net quantity',origin:'Country of origin',sulph:'Contains sulphites',vintage:'Vintage',abv:'Alcohol by volume',notes:'Notes',geo:'Geographical indication',grapes:'Grape varieties',color:'Colour',ean:'EAN code',sku:'SKU',ing:'Ingredients',nut:'Nutrition declaration',per:'per 100 ml',perg:'per 100 g',contains:"Contains",traces:"May contain traces of",grown:"Country of cultivation",milled:"Country of milling",makerF:"Producer",packs:'Packaging',pcode:'Code',pitem:'Item',ptype:'Material',puse:'Disposal',check:'Check your local waste rules.',maker:'Producer and bottler',icqrf:'ICQRF code',src:'Source: electronic label',close:'Close',resp:'Please drink responsibly.',
+    kinds:{wine:'Wine',food:"Food product",oil:"Extra virgin olive oil",spirit:"Alcoholic beverage"},colors:{AMBRATO:'Amber',BIANCO:'White',ROSSO:'Red',ROSATO:'Rosé'},countries:{ITALIA:'Italy'},
     n:{kcal:'Energy (kcal)',kj:'Energy (kJ)',fat:'Fat',sat:'- saturated fat',mono:'- monounsaturated fat',poly:'- polyunsaturated fat',carb:'Carbohydrates',sugars:'- sugars',polyols:'- polyols',starch:'- starch',fiber:'Fibre',protein:'Protein',salt:'Salt',vitamins:'Vitamins and minerals'}},
-  it:{link:'Scheda tecnica',title:'Scheda tecnica',prod:'Prodotto',type:'Tipologia prodotto',vol:'Quantità netta',origin:'Paese di provenienza',sulph:'Contiene solfiti',vintage:'Annata',abv:'Grado alcolico',notes:'Note',geo:'Indicazione geografica',grapes:'Uvaggio',color:'Colore',ean:'Codice EAN',sku:'Codice SKU',ing:'Ingredienti',nut:'Dichiarazione nutrizionale',per:'per 100 ml',packs:'Imballaggi',pcode:'Codice',pitem:'Elemento',ptype:'Materiale',puse:'Smaltimento',check:'Verifica le disposizioni del tuo comune.',maker:'Produttore e imbottigliatore',icqrf:'Codice ICQRF',src:'Fonte: etichetta elettronica',close:'Chiudi',resp:'Bevi responsabilmente.',
-    kinds:{wine:'Vino'},colors:{AMBRATO:'Ambrato',BIANCO:'Bianco',ROSSO:'Rosso',ROSATO:'Rosato'},countries:{ITALIA:'Italia'},
+  it:{link:'Scheda tecnica',title:'Scheda tecnica',prod:'Prodotto',type:'Tipologia prodotto',vol:'Quantità netta',origin:'Paese di provenienza',sulph:'Contiene solfiti',vintage:'Annata',abv:'Grado alcolico',notes:'Note',geo:'Indicazione geografica',grapes:'Uvaggio',color:'Colore',ean:'Codice EAN',sku:'Codice SKU',ing:'Ingredienti',nut:'Dichiarazione nutrizionale',per:'per 100 ml',perg:'per 100 g',contains:"Contiene",traces:"Può contenere tracce di",grown:"Paese di coltivazione",milled:"Paese di molitura",makerF:"Produttore",packs:'Imballaggi',pcode:'Codice',pitem:'Elemento',ptype:'Materiale',puse:'Smaltimento',check:'Verifica le disposizioni del tuo comune.',maker:'Produttore e imbottigliatore',icqrf:'Codice ICQRF',src:'Fonte: etichetta elettronica',close:'Chiudi',resp:'Bevi responsabilmente.',
+    kinds:{wine:'Vino',food:"Prodotto alimentare",oil:"Olio extra vergine di oliva",spirit:"Bevanda alcolica"},colors:{AMBRATO:'Ambrato',BIANCO:'Bianco',ROSSO:'Rosso',ROSATO:'Rosato'},countries:{ITALIA:'Italia'},
     n:{kcal:'Energia (kcal)',kj:'Energia (kJ)',fat:'Grassi',sat:'- acidi grassi saturi',mono:'- acidi grassi monoinsaturi',poly:'- acidi grassi polinsaturi',carb:'Carboidrati',sugars:'- zuccheri',polyols:'- polioli',starch:'- amido',fiber:'Fibre',protein:'Proteine',salt:'Sale',vitamins:'Vitamine e sali minerali'}},
-  de:{link:'Datenblatt',title:'Datenblatt',prod:'Produkt',type:'Produktart',vol:'Nettomenge',origin:'Herkunftsland',sulph:'Enthält Sulfite',vintage:'Jahrgang',abv:'Alkoholgehalt',notes:'Hinweise',geo:'Geografische Angabe',grapes:'Rebsorten',color:'Farbe',ean:'EAN-Code',sku:'SKU',ing:'Zutaten',nut:'Nährwertdeklaration',per:'pro 100 ml',packs:'Verpackung',pcode:'Code',pitem:'Teil',ptype:'Material',puse:'Entsorgung',check:'Bitte beachten Sie die Vorschriften Ihrer Gemeinde.',maker:'Erzeuger und Abfüller',icqrf:'ICQRF-Code',src:'Quelle: elektronisches Etikett',close:'Schließen',resp:'Bitte genießen Sie verantwortungsvoll.',
-    kinds:{wine:'Wein'},colors:{AMBRATO:'Bernstein',BIANCO:'Weiß',ROSSO:'Rot',ROSATO:'Rosé'},countries:{ITALIA:'Italien'},
+  de:{link:'Datenblatt',title:'Datenblatt',prod:'Produkt',type:'Produktart',vol:'Nettomenge',origin:'Herkunftsland',sulph:'Enthält Sulfite',vintage:'Jahrgang',abv:'Alkoholgehalt',notes:'Hinweise',geo:'Geografische Angabe',grapes:'Rebsorten',color:'Farbe',ean:'EAN-Code',sku:'SKU',ing:'Zutaten',nut:'Nährwertdeklaration',per:'pro 100 ml',perg:'pro 100 g',contains:"Enthält",traces:"Kann Spuren enthalten von",grown:"Anbauland",milled:"Land der Vermahlung",makerF:"Hersteller",packs:'Verpackung',pcode:'Code',pitem:'Teil',ptype:'Material',puse:'Entsorgung',check:'Bitte beachten Sie die Vorschriften Ihrer Gemeinde.',maker:'Erzeuger und Abfüller',icqrf:'ICQRF-Code',src:'Quelle: elektronisches Etikett',close:'Schließen',resp:'Bitte genießen Sie verantwortungsvoll.',
+    kinds:{wine:'Wein',food:"Lebensmittel",oil:"Natives Olivenöl extra",spirit:"Alkoholisches Getränk"},colors:{AMBRATO:'Bernstein',BIANCO:'Weiß',ROSSO:'Rot',ROSATO:'Rosé'},countries:{ITALIA:'Italien'},
     n:{kcal:'Energie (kcal)',kj:'Energie (kJ)',fat:'Fett',sat:'- gesättigte Fettsäuren',mono:'- einfach ungesättigte Fettsäuren',poly:'- mehrfach ungesättigte Fettsäuren',carb:'Kohlenhydrate',sugars:'- Zucker',polyols:'- mehrwertige Alkohole',starch:'- Stärke',fiber:'Ballaststoffe',protein:'Eiweiß',salt:'Salz',vitamins:'Vitamine und Mineralstoffe'}},
-  fr:{link:'Fiche technique',title:'Fiche technique',prod:'Produit',type:'Type de produit',vol:'Volume nominal',origin:'Pays de provenance',sulph:'Contient des sulfites',vintage:'Millésime',abv:'Titre alcoométrique',notes:'Notes',geo:'Indication géographique',grapes:'Cépages',color:'Couleur',ean:'Code EAN',sku:'Code SKU',ing:'Ingrédients',nut:'Déclaration nutritionnelle',per:'pour 100 ml',packs:'Emballages',pcode:'Code',pitem:'Élément',ptype:'Matériau',puse:'Tri',check:'Vérifiez les consignes de tri de votre commune.',maker:'Producteur et embouteilleur',icqrf:'Code ICQRF',src:'Source : étiquette électronique',close:'Fermer',resp:'À consommer avec modération.',
-    kinds:{wine:'Vin'},colors:{AMBRATO:'Ambré',BIANCO:'Blanc',ROSSO:'Rouge',ROSATO:'Rosé'},countries:{ITALIA:'Italie'},
+  fr:{link:'Fiche technique',title:'Fiche technique',prod:'Produit',type:'Type de produit',vol:'Volume nominal',origin:'Pays de provenance',sulph:'Contient des sulfites',vintage:'Millésime',abv:'Titre alcoométrique',notes:'Notes',geo:'Indication géographique',grapes:'Cépages',color:'Couleur',ean:'Code EAN',sku:'Code SKU',ing:'Ingrédients',nut:'Déclaration nutritionnelle',per:'pour 100 ml',perg:'pour 100 g',contains:"Contient",traces:"Peut contenir des traces de",grown:"Pays de culture",milled:"Pays de mouture",makerF:"Producteur",packs:'Emballages',pcode:'Code',pitem:'Élément',ptype:'Matériau',puse:'Tri',check:'Vérifiez les consignes de tri de votre commune.',maker:'Producteur et embouteilleur',icqrf:'Code ICQRF',src:'Source : étiquette électronique',close:'Fermer',resp:'À consommer avec modération.',
+    kinds:{wine:'Vin',food:"Produit alimentaire",oil:"Huile d'olive vierge extra",spirit:"Boisson alcoolisée"},colors:{AMBRATO:'Ambré',BIANCO:'Blanc',ROSSO:'Rouge',ROSATO:'Rosé'},countries:{ITALIA:'Italie'},
     n:{kcal:'Énergie (kcal)',kj:'Énergie (kJ)',fat:'Matières grasses',sat:'- acides gras saturés',mono:'- acides gras mono-insaturés',poly:'- acides gras polyinsaturés',carb:'Glucides',sugars:'- sucres',polyols:'- polyols',starch:'- amidon',fiber:'Fibres',protein:'Protéines',salt:'Sel',vitamins:'Vitamines et minéraux'}},
-  es:{link:'Ficha técnica',title:'Ficha técnica',prod:'Producto',type:'Tipo de producto',vol:'Cantidad neta',origin:'País de origen',sulph:'Contiene sulfitos',vintage:'Añada',abv:'Graduación alcohólica',notes:'Notas',geo:'Indicación geográfica',grapes:'Variedades de uva',color:'Color',ean:'Código EAN',sku:'Código SKU',ing:'Ingredientes',nut:'Declaración nutricional',per:'por 100 ml',packs:'Envases',pcode:'Código',pitem:'Elemento',ptype:'Material',puse:'Reciclaje',check:'Consulta las normas de tu municipio.',maker:'Productor y embotellador',icqrf:'Código ICQRF',src:'Fuente: etiqueta electrónica',close:'Cerrar',resp:'Bebe con moderación.',
-    kinds:{wine:'Vino'},colors:{AMBRATO:'Ámbar',BIANCO:'Blanco',ROSSO:'Tinto',ROSATO:'Rosado'},countries:{ITALIA:'Italia'},
+  es:{link:'Ficha técnica',title:'Ficha técnica',prod:'Producto',type:'Tipo de producto',vol:'Cantidad neta',origin:'País de origen',sulph:'Contiene sulfitos',vintage:'Añada',abv:'Graduación alcohólica',notes:'Notas',geo:'Indicación geográfica',grapes:'Variedades de uva',color:'Color',ean:'Código EAN',sku:'Código SKU',ing:'Ingredientes',nut:'Declaración nutricional',per:'por 100 ml',perg:'por 100 g',contains:"Contiene",traces:"Puede contener trazas de",grown:"País de cultivo",milled:"País de molienda",makerF:"Productor",packs:'Envases',pcode:'Código',pitem:'Elemento',ptype:'Material',puse:'Reciclaje',check:'Consulta las normas de tu municipio.',maker:'Productor y embotellador',icqrf:'Código ICQRF',src:'Fuente: etiqueta electrónica',close:'Cerrar',resp:'Bebe con moderación.',
+    kinds:{wine:'Vino',food:"Producto alimentario",oil:"Aceite de oliva virgen extra",spirit:"Bebida alcohólica"},colors:{AMBRATO:'Ámbar',BIANCO:'Blanco',ROSSO:'Tinto',ROSATO:'Rosado'},countries:{ITALIA:'Italia'},
     n:{kcal:'Energía (kcal)',kj:'Energía (kJ)',fat:'Grasas',sat:'- ácidos grasos saturados',mono:'- ácidos grasos monoinsaturados',poly:'- ácidos grasos poliinsaturados',carb:'Hidratos de carbono',sugars:'- azúcares',polyols:'- polioles',starch:'- almidón',fiber:'Fibra',protein:'Proteínas',salt:'Sal',vitamins:'Vitaminas y minerales'}}
 };
+const ALLERG={'glutine':{it:'glutine',en:'gluten',de:'Gluten',fr:'gluten',es:'gluten'},'latte':{it:'latte',en:'milk',de:'Milch',fr:'lait',es:'leche'},'uova':{it:'uova',en:'eggs',de:'Eier',fr:'œufs',es:'huevos'},'soia':{it:'soia',en:'soy',de:'Soja',fr:'soja',es:'soja'},'senape':{it:'senape',en:'mustard',de:'Senf',fr:'moutarde',es:'mostaza'},'sesamo':{it:'sesamo',en:'sesame',de:'Sesam',fr:'sésame',es:'sésamo'},'arachidi':{it:'arachidi',en:'peanuts',de:'Erdnüsse',fr:'arachides',es:'cacahuetes'},'frutta a guscio':{it:'frutta a guscio',en:'tree nuts',de:'Schalenfrüchte',fr:'fruits à coque',es:'frutos de cáscara'},'mandorle':{it:'mandorle',en:'almonds',de:'Mandeln',fr:'amandes',es:'almendras'},'nocciole':{it:'nocciole',en:'hazelnuts',de:'Haselnüsse',fr:'noisettes',es:'avellanas'},'noci':{it:'noci',en:'walnuts',de:'Walnüsse',fr:'noix',es:'nueces'},'solfiti':{it:'solfiti',en:'sulphites',de:'Sulfite',fr:'sulfites',es:'sulfitos'},'sedano':{it:'sedano',en:'celery',de:'Sellerie',fr:'céleri',es:'apio'},'pesce':{it:'pesce',en:'fish',de:'Fisch',fr:'poisson',es:'pescado'},'crostacei':{it:'crostacei',en:'crustaceans',de:'Krebstiere',fr:'crustacés',es:'crustáceos'},'molluschi':{it:'molluschi',en:'molluscs',de:'Weichtiere',fr:'mollusques',es:'moluscos'},'lupini':{it:'lupini',en:'lupin',de:'Lupinen',fr:'lupin',es:'altramuces'}};
 function SchedaLink({id,lang,inline}){
   if(!(window.__SCHEDE&&window.__SCHEDE.products&&window.__SCHEDE.products[id])) return null;
   const T=SCHEDA_T[lang]||SCHEDA_T.en;
@@ -2685,7 +2686,9 @@ function SchedaModal({id,lang,prods,onClose}){
   const H=({children})=><p className="gold-text font-bold uppercase" style={{fontSize:'11px',letterSpacing:'0.06em',margin:'14px 0 4px',borderBottom:'1px solid #3a3320',paddingBottom:'2px'}}>{children}</p>;
   const chip=(t,k)=>t?<span key={k} style={{display:'inline-block',border:'1px solid #D4AF37',color:'#D4AF37',borderRadius:'999px',padding:'2px 9px',fontSize:'11px',fontWeight:700,margin:'0 5px 5px 0',whiteSpace:'nowrap'}}>{t}</span>:null;
   const chips=[chip(d.vintage,'v'),chip(d.abv?dec(d.abv)+'% vol':'','a'),chip(d.geo,'g')];
-  const facts=[[T.type,T.kinds[d.kind]||d.kind],[T.vol,d.volume_ml?d.volume_ml+' ml':''],[T.origin,T.countries[d.origin]||d.origin],[T.color,T.colors[d.color]||d.color],[T.grapes,d.grapes]].filter(x=>x[1]);
+  const wtTxt=d.weight_g?(d.weight_g>=1000?dec(d.weight_g/1000)+' kg':d.weight_g+' g'):'';
+  const isWine=d.kind==='wine';
+  const facts=[[T.type,T.kinds[d.kind]||d.kind],[T.vol,d.volume_ml?d.volume_ml+' ml':wtTxt],...((d.grown_in||d.milled_in)?[[T.grown,T.countries[d.grown_in]||d.grown_in],[T.milled,T.countries[d.milled_in]||d.milled_in]]:[[T.origin,T.countries[d.origin]||d.origin]]),[T.color,T.colors[d.color]||d.color],[T.grapes,d.grapes]].filter(x=>x[1]);
   const factsGrid=(cols)=><div style={{display:'grid',gridTemplateColumns:cols,gap:'6px 12px',fontSize:'12px'}}>{facts.map(([k,v])=><div key={k}><div style={{color:'#9ca3af',fontSize:'10px',textTransform:'uppercase',letterSpacing:'0.04em'}}>{k}</div><div style={{color:'#e5e7eb'}}>{v}</div></div>)}</div>;
   const n=d.nutrition||{};
   const nz=k=>n[k]!==undefined&&parseFloat(n[k])!==0;
@@ -2693,7 +2696,7 @@ function SchedaModal({id,lang,prods,onClose}){
     .filter(([k])=>['fat','sat','carb','sugars','protein','salt'].includes(k)?n[k]!==undefined:nz(k));
   const lab=k=>T.n[k].replace(/^- /,'');
   const nut=d.nutrition&&<>
-    <H>{T.nut} · {T.per}</H>
+    <H>{T.nut} · {d.nutrition_per==='g'?T.perg:T.per}</H>
     <div style={{display:'flex',alignItems:'baseline',gap:'8px',marginBottom:'6px'}}><span className="text-gray-300" style={{fontSize:'13px'}}>{T.n.kcal.split(' (')[0]}</span><span className="gold-text font-bold" style={{fontSize:'20px'}}>{dec(n.kcal)} kcal</span><span className="text-gray-400" style={{fontSize:'13px'}}>/ {dec(n.kj)} kJ</span></div>
     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 18px',fontSize:'12px'}}>
       {nutRows.map(([k,sub])=><div key={k} style={{display:'flex',justifyContent:'space-between',borderBottom:'1px solid #222',padding:'3px 0',paddingLeft:sub?'10px':0,color:sub?'#9ca3af':'#d1d5db'}}><span>{lab(k)}</span><span style={{color:'#e5e7eb'}}>{dec(n[k])} g</span></div>)}
@@ -2701,8 +2704,14 @@ function SchedaModal({id,lang,prods,onClose}){
   const pk=(d.packaging&&(d.packaging[lang]||d.packaging.en))||[];
   const note=d.notes&&(d.notes[lang]||d.notes.en||d.notes.it);
   const Det=({title,children})=><details style={{borderBottom:'1px solid #2a2a2a',padding:'7px 0'}}><summary style={{cursor:'pointer',color:'#D4AF37',fontSize:'11px',letterSpacing:'0.06em',textTransform:'uppercase',fontWeight:700}}>{title}</summary><div style={{paddingTop:'6px'}}>{children}</div></details>;
-  const sulph=hasSulph&&<span style={{display:'inline-block',background:'#2a2412',color:'#f3d88a',border:'1px solid #6b5a1e',borderRadius:'4px',padding:'2px 8px',fontSize:'11px',fontWeight:700}}>⚠ {T.sulph}</span>;
-  const imgEl=(w)=>img&&<img src={img} alt="" style={{width:w+'px',height:'auto',aspectRatio:'500/1004',objectFit:'contain',background:'#1a1a1a',borderRadius:'6px',flex:'none'}} onError={e=>{e.target.style.display='none';}}/>;
+  const noteBlock=note&&<><H>{T.notes}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45',whiteSpace:'pre-line'}}>{note}</p></>;
+  const ingBlock=ingTxt&&<><H>{T.ing}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45'}}>{bold(ingTxt)}</p></>;
+  const alName=x=>(ALLERG[x]&&ALLERG[x][lang])||x;
+  const alA=(d.allergens||[]), alT=(d.traces||[]);
+  const alBadge=(txt,k,soft)=><span key={k} style={{display:'inline-block',background:soft?'#1f1c14':'#2a2412',color:soft?'#e8d9a8':'#f3d88a',border:'1px solid '+(soft?'#4d4220':'#6b5a1e'),borderRadius:'4px',padding:'2px 8px',fontSize:'11px',fontWeight:soft?600:700,margin:'0 5px 5px 0'}}>⚠ {txt}</span>;
+  const alergie=<>{alA.length>0&&alBadge(T.contains+' '+alA.map(alName).join(', '),'c')}{alT.length>0&&alBadge(T.traces+' '+alT.map(alName).join(', '),'t',true)}</>;
+  const sulph=(hasSulph&&!alA.includes('solfiti'))&&<span style={{display:'inline-block',background:'#2a2412',color:'#f3d88a',border:'1px solid #6b5a1e',borderRadius:'4px',padding:'2px 8px',fontSize:'11px',fontWeight:700}}>⚠ {T.sulph}</span>;
+  const imgEl=(w)=>img&&<img src={img} alt="" style={{width:w+'px',height:'auto',aspectRatio:isWine?'500/1004':'auto',objectFit:'contain',background:'#1a1a1a',borderRadius:'6px',flex:'none'}} onError={e=>{e.target.style.display='none';}}/>;
   const title=<><p className="gold-text font-bold uppercase" style={{fontSize:'10px',letterSpacing:'0.08em'}}>{T.title}</p>
     <h2 className="font-bold text-gray-100" style={{fontSize:'15px',lineHeight:'1.25',margin:'2px 0 8px'}}>{p?pName(p,lang):''}</h2></>;
   return(
@@ -2713,22 +2722,24 @@ function SchedaModal({id,lang,prods,onClose}){
           ? <>{title}<div>{chips}</div>
               <div style={{display:'flex',gap:'14px',marginTop:'6px'}}>
                 {imgEl(118)}
-                <div style={{flex:1,minWidth:0}}>{factsGrid('1fr')}<div style={{marginTop:'8px'}}>{sulph}</div></div>
+                <div style={{flex:1,minWidth:0}}>{factsGrid('1fr')}<div style={{marginTop:'8px'}}>{alergie}{sulph}</div>{!isWine&&<>{ingBlock}{noteBlock}</>}</div>
               </div></>
           : <div style={{display:'flex',gap:'12px'}}>
               {imgEl(82)}
-              <div style={{flex:1,minWidth:0}}>{title}<div>{chips}</div><div style={{margin:'2px 0 0'}}>{sulph}</div></div>
+              <div style={{flex:1,minWidth:0}}>{title}<div>{chips}</div><div style={{margin:'2px 0 0'}}>{alergie}{sulph}</div></div>
             </div>}
         {V!=='B'&&<div style={{marginTop:'12px'}}>{factsGrid('1fr 1fr')}</div>}
-        {note&&<><H>{T.notes}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45',whiteSpace:'pre-line'}}>{note}</p></>}
-        {ingTxt&&<><H>{T.ing}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45'}}>{bold(ingTxt)}</p></>}
+        {(isWine||V!=='B')&&noteBlock}
+        {(isWine||V!=='B')&&ingBlock}
         {nut}
         <div style={{marginTop:'12px'}}>
           {pk.length>0&&<Det title={T.packs}>
             <table style={{width:'100%',fontSize:'11px'}}><tbody>{pk.map((r,i)=><tr key={i} style={{borderTop:i?'1px solid #222':'none',verticalAlign:'top',color:'#d1d5db'}}><td style={{padding:'3px 6px 3px 0',whiteSpace:'nowrap'}}>{r.code}</td><td style={{paddingRight:'6px'}}>{r.item}</td><td style={{paddingRight:'6px'}}>{r.type}</td><td>{r.use}</td></tr>)}</tbody></table>
             <p className="text-gray-500" style={{fontSize:'10px',fontStyle:'italic',marginTop:'3px'}}>{T.check}</p></Det>}
-          <Det title={T.maker}>
-            <p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5'}}><b>{pr.name}</b><br/>{pr.address} · {pr.city}<br/>{pr.phone} · {pr.email}<br/>{T.icqrf}: {pr.icqrf}</p>
+          <Det title={T.makerF}>
+            {d.maker
+              ?<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5',whiteSpace:'pre-line'}}>{d.maker}</p>
+              :<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5'}}><b>{pr.name}</b><br/>{pr.address} · {pr.city}<br/>{pr.phone} · {pr.email}<br/>{T.icqrf}: {pr.icqrf}</p>}
             {(d.ean||d.sku)&&<p className="text-gray-500" style={{fontSize:'10px',marginTop:'6px'}}>{d.ean&&<>{T.ean}: {d.ean}</>}{d.sku&&<> · {T.sku}: {d.sku}</>}</p>}
           </Det>
         </div>

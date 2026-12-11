@@ -19,7 +19,9 @@
    "geo": "Bianco Italia",
    "grapes": "Trebbiano, Malvasia",
    "ean": "8032610050191",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "12",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -156,7 +158,9 @@
    "grapes": "MALVASIA, TREBBIANO, GRECHETTO",
    "vintage": "2025",
    "ean": "8032610050030",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "12",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414))",
@@ -293,7 +297,9 @@
    "grapes": "SANGIOVESE, MERLOT, SYRAH",
    "vintage": "2025",
    "ean": "8032610050054",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "13",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -420,6 +426,417 @@
     ]
    }
   },
+  "4": {
+   "kind": "wine",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "TOSCANA ROSSO IGT",
+   "grapes": "SANGIOVESE, MERLOT, SYRAH",
+   "vintage": "2026",
+   "ean": "8032610050245",
+   "nutrition_per": "ml",
+   "volume_ml": 750,
+   "abv": "13.5",
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "74",
+    "kj": "310",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "Capsule termoretraibili in PVC (con disco interno in alluminio)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "PVC heat-shrink capsules (with internal aluminum disc)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapseln",
+      "type": "PVC-Schrumpfkapseln (mit innerer Aluminiumscheibe)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsules",
+      "type": "Capsules thermo-rétractables en PVC (avec disque interne en aluminium)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas termorretráctiles de PVC (con disco interior de aluminio)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "5": {
+   "kind": "wine",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "CHIANTI COLLI SENESI DOCG",
+   "grapes": "SANGIOVESE, MERLOT, PETIT VERDOT",
+   "vintage": "2025",
+   "ean": "8032610050986",
+   "nutrition_per": "ml",
+   "volume_ml": 750,
+   "abv": "14",
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "77",
+    "kj": "322",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
+  "5_gift": {
+   "kind": "wine",
+   "origin": "ITALIA",
+   "color": "ROSSO",
+   "geo": "CHIANTI COLLI SENESI DOCG",
+   "grapes": "SANGIOVESE, MERLOT, PETIT VERDOT",
+   "vintage": "2025",
+   "ean": "8032610050986",
+   "nutrition_per": "ml",
+   "volume_ml": 750,
+   "abv": "14",
+   "ingredients": {
+    "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
+    "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
+    "de": "Trauben, Gases und Verpackungsgase (Unter Schutzatmosphäre abgefüllt), Konservierungsstoffe und Antioxidationsmittel (**Sulfite**), Stabilisatoren (Gummi arabicum (E414), Kaliumpolyaspartate (E456))",
+    "fr": "Raisins, Gaz et gaz d'emballage (Mis en bouteille sous atmosphère protectrice), Conservateurs et antioxydants (**Sulfites**), Agents stabilisants (Gomme arabique (E414), Polyaspartate de potassium (E456))",
+    "es": "Uvas, Gases y gases de envasado (Embotellado en atmósfera protectora), Conservantes y antioxidantes (**Sulfitos**), Agentes estabilizantes (Goma arábiga (E414), Poliaspartato de potasio (E456))"
+   },
+   "nutrition": {
+    "kcal": "77",
+    "kj": "322",
+    "fat": "0",
+    "sat": "0",
+    "mono": "0",
+    "poly": "0",
+    "carb": "0",
+    "sugars": "0",
+    "polyols": "0",
+    "starch": "0",
+    "fiber": "0",
+    "protein": "0",
+    "salt": "0",
+    "vitamins": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 71",
+      "item": "Bottiglie",
+      "type": "Vetro verde e blu",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappi",
+      "type": "Sughero",
+      "use": "Raccolta differenziata dedicata"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsule",
+      "type": "Capsule polilaminato-alluminio",
+      "use": "Raccolta alluminio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 71",
+      "item": "Bottles",
+      "type": "Green and blue glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Caps",
+      "type": "Cork",
+      "use": "Waste sorting"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Aluminum-poly laminate capsules",
+      "use": "Aluminum collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 71",
+      "item": "Flaschen",
+      "type": "Grün- und Blauglas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschlüsse",
+      "type": "Kork",
+      "use": "Getrennte Sammlung"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Kapseln",
+      "type": "Mehrschichtkapseln aus Aluminium",
+      "use": "Aluminiumsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 71",
+      "item": "Bouteilles",
+      "type": "Verre vert et bleu",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchons",
+      "type": "Liège",
+      "use": "Collecte sélective dédiée"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Capsules",
+      "type": "Capsules en poly-laminé aluminium",
+      "use": "Collecte d'aluminium"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 71",
+      "item": "Botellas",
+      "type": "Vidrio verde y azul",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapones",
+      "type": "Corcho",
+      "use": "Recogida selectiva dedicada"
+     },
+     {
+      "code": "C/ALU 90",
+      "item": "Cápsulas",
+      "type": "Cápsulas de polilaminado de aluminio",
+      "use": "Recogida de aluminio"
+     }
+    ]
+   }
+  },
   "6": {
    "kind": "wine",
    "source": "https://passetichette.it/view_product/1147566000CLG1VICSAR23BS00750",
@@ -430,7 +847,9 @@
    "grapes": "SANGIOVESE, MERLOT, PETIT VERDOT",
    "vintage": "2025",
    "ean": "8032610050016",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "14",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -567,7 +986,9 @@
    "grapes": "SANGIOVESE, COLORINO, CILIEGIOLO",
    "vintage": "2021",
    "ean": "8032610050023",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "14.5",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -704,7 +1125,9 @@
    "grapes": "SANGIOVESE, CABERNET SAUVIGNON",
    "vintage": "2023",
    "ean": "8032610050108",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "14.5",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -841,7 +1264,9 @@
    "grapes": "Viognier",
    "vintage": "2025",
    "ean": "8032610050085",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "13",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -978,7 +1403,9 @@
    "grapes": "MALVASIA AROMATICA, TREBBIANO, CHARDONNAY",
    "vintage": "2020",
    "ean": "8032610050115",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "17.5",
    "ingredients": {
     "it": "Uve, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414), Poliaspartato di potassio (E456))",
     "en": "Grapes, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414), Potassium polyaspartate (E456))",
@@ -1112,7 +1539,9 @@
    "origin": "ITALIA",
    "color": "BIANCO",
    "ean": "8032610050139",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "6.5",
    "ingredients": {
     "it": "Uve, Mosto di uve concentrato, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414))",
     "en": "Grapes, Concentrated grape must, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414))",
@@ -1276,7 +1705,9 @@
    "origin": "ITALIA",
    "color": "ROSATO",
    "ean": "8032610050481",
+   "nutrition_per": "ml",
    "volume_ml": 750,
+   "abv": "11.5",
    "ingredients": {
     "it": "Uve, Saccarosio, Gas e gas di imballaggio (Imbottigliato in atmosfera protettiva), Conservanti e antiossidanti (**Solfiti**), Agenti stabilizzanti (Gomma arabica (E414))",
     "en": "Grapes, Sucrose, Gases and packaging gases (Bottled in a protective atmosphere), Preservatives and antioxidants (**Sulphites**), Stabilizers (Acacia gum (E414))",
@@ -1429,6 +1860,2626 @@
       "item": "Bozales para tapón de espumoso",
       "type": "Acero",
       "use": "Recogida de acero"
+     }
+    ]
+   }
+  },
+  "14": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Distilleria DETA\nVia Caduti di Nassiriya 5/A · 50028 Barberino Tavarnelle (FI) · Italia\nCod. Accisa IT00FIA00125S",
+   "ean": "8032610050221",
+   "nutrition_per": "ml",
+   "volume_ml": 500,
+   "abv": "30",
+   "ingredients": {
+    "it": "Alcool, zucchero, infuso di limone, aromi naturali",
+    "en": "Alcohol, sugar, lemon infusion, natural flavourings",
+    "de": "Alkohol, Zucker, Zitronenaufguss, natürliche Aromen",
+    "fr": "Alcool, sucre, infusion de citron, arômes naturels",
+    "es": "Alcohol, azúcar, infusión de limón, aromas naturales"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappo",
+      "type": "Sughero",
+      "use": "Raccolta organico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsula",
+      "type": "PVC",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Cap",
+      "type": "Cork",
+      "use": "Organic waste collection"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Glassammlung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschluss",
+      "type": "Kork",
+      "use": "Bioabfall"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapsel",
+      "type": "PVC",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchon",
+      "type": "Liège",
+      "use": "Collecte des biodéchets"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapón",
+      "type": "Corcho",
+      "use": "Recogida de orgánico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsula",
+      "type": "PVC",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "15": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Distilleria DETA\nVia Caduti di Nassiriya 5/A · 50028 Barberino Tavarnelle (FI) · Italia\nCod. Accisa IT00FIA00125S",
+   "ean": "8032610050078",
+   "nutrition_per": "ml",
+   "volume_ml": 500,
+   "abv": "25",
+   "ingredients": {
+    "it": "Alcool, zucchero, infuso ed estratto di carciofo, aromi naturali",
+    "en": "Alcohol, sugar, artichoke infusion and extract, natural flavourings",
+    "de": "Alkohol, Zucker, Artischockenaufguss und -extrakt, natürliche Aromen",
+    "fr": "Alcool, sucre, infusion et extrait d'artichaut, arômes naturels",
+    "es": "Alcohol, azúcar, infusión y extracto de alcachofa, aromas naturales"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappo",
+      "type": "Sughero",
+      "use": "Raccolta organico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsula",
+      "type": "PVC",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Cap",
+      "type": "Cork",
+      "use": "Organic waste collection"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Glassammlung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschluss",
+      "type": "Kork",
+      "use": "Bioabfall"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapsel",
+      "type": "PVC",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchon",
+      "type": "Liège",
+      "use": "Collecte des biodéchets"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapón",
+      "type": "Corcho",
+      "use": "Recogida de orgánico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsula",
+      "type": "PVC",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "16": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Distilleria DETA\nVia Caduti di Nassiriya 5/A · 50028 Barberino Tavarnelle (FI) · Italia\nCod. Accisa IT00FIA00125S",
+   "ean": "8032610050214",
+   "nutrition_per": "ml",
+   "volume_ml": 500,
+   "abv": "30",
+   "ingredients": {
+    "it": "Alcool, zucchero, aromi naturali",
+    "en": "Alcohol, sugar, natural flavourings",
+    "de": "Alkohol, Zucker, natürliche Aromen",
+    "fr": "Alcool, sucre, arômes naturels",
+    "es": "Alcohol, azúcar, aromas naturales"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappo",
+      "type": "Sughero",
+      "use": "Raccolta organico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsula",
+      "type": "PVC",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Cap",
+      "type": "Cork",
+      "use": "Organic waste collection"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Glassammlung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschluss",
+      "type": "Kork",
+      "use": "Bioabfall"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapsel",
+      "type": "PVC",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchon",
+      "type": "Liège",
+      "use": "Collecte des biodéchets"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapón",
+      "type": "Corcho",
+      "use": "Recogida de orgánico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsula",
+      "type": "PVC",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "17": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Distilleria DETA\nVia Caduti di Nassiriya 5/A · 50028 Barberino Tavarnelle (FI) · Italia\nCod. Accisa IT00FIA00125S",
+   "allergens": [
+    "solfiti"
+   ],
+   "ean": "8032610050238",
+   "nutrition_per": "ml",
+   "volume_ml": 500,
+   "abv": "30",
+   "ingredients": {
+    "it": "Infuso alcolico di ciliegie, vino, zucchero, succo di ciliegie",
+    "en": "Alcoholic cherry infusion, wine, sugar, cherry juice",
+    "de": "Alkoholischer Kirschaufguss, Wein, Zucker, Kirschsaft",
+    "fr": "Infusion alcoolique de cerises, vin, sucre, jus de cerise",
+    "es": "Infusión alcohólica de cerezas, vino, azúcar, zumo de cereza"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappo",
+      "type": "Sughero",
+      "use": "Raccolta organico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsula",
+      "type": "PVC",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Cap",
+      "type": "Cork",
+      "use": "Organic waste collection"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Glassammlung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschluss",
+      "type": "Kork",
+      "use": "Bioabfall"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Kapsel",
+      "type": "PVC",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchon",
+      "type": "Liège",
+      "use": "Collecte des biodéchets"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapón",
+      "type": "Corcho",
+      "use": "Recogida de orgánico"
+     },
+     {
+      "code": "C/PVC 90",
+      "item": "Cápsula",
+      "type": "PVC",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "18": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Distilleria Deta s.r.l.\nStrada di Poneta 2/16 · Barberino Tavarnelle (FI) · Italia\nImbottigliato nello stabilimento di Via Caduti di Nassiriya 5, 50028 Barberino Tavarnelle (FI) · Cod. Accisa IT00FIA00125S",
+   "ean": "8032610050146",
+   "nutrition_per": "ml",
+   "volume_ml": 700,
+   "abv": "43",
+   "ingredients": {},
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappo",
+      "type": "Sughero",
+      "use": "Raccolta organico"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Capsula",
+      "type": "PVC",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Cap",
+      "type": "Cork",
+      "use": "Organic waste collection"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Glassammlung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschluss",
+      "type": "Kork",
+      "use": "Bioabfall"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Kapsel",
+      "type": "PVC",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchon",
+      "type": "Liège",
+      "use": "Collecte des biodéchets"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapón",
+      "type": "Corcho",
+      "use": "Recogida de orgánico"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Cápsula",
+      "type": "PVC",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "19": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Distilleria Deta s.r.l.\nStrada di Poneta 2/16 · Barberino Tavarnelle (FI) · Italia\nImbottigliato nello stabilimento di Via Caduti di Nassiriya 5, 50028 Barberino Tavarnelle (FI) · Cod. Accisa IT00FIA00125S",
+   "ean": "8032610050153",
+   "nutrition_per": "ml",
+   "volume_ml": 500,
+   "abv": "43",
+   "ingredients": {},
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 70",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tappo",
+      "type": "Sughero",
+      "use": "Raccolta organico"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Capsula",
+      "type": "PVC",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 70",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Cap",
+      "type": "Cork",
+      "use": "Organic waste collection"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 70",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Glassammlung"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Verschluss",
+      "type": "Kork",
+      "use": "Bioabfall"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Kapsel",
+      "type": "PVC",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 70",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Bouchon",
+      "type": "Liège",
+      "use": "Collecte des biodéchets"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Capsule",
+      "type": "PVC",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 70",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FOR 51",
+      "item": "Tapón",
+      "type": "Corcho",
+      "use": "Recogida de orgánico"
+     },
+     {
+      "code": "PVC 03",
+      "item": "Cápsula",
+      "type": "PVC",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "20": {
+   "kind": "oil",
+   "origin": "ITALIA",
+   "vintage": "2026/27",
+   "maker": "Società Agricola Il Ciliegio di Pattaro S. & Figli s.s.\nMonteriggioni (SI) · Italia · Stabilimento SI/320",
+   "ean": "8032610050931",
+   "nutrition_per": "g",
+   "volume_ml": 100,
+   "ingredients": {
+    "it": "Olio extra vergine di oliva",
+    "en": "Extra virgin olive oil",
+    "de": "Natives Olivenöl extra",
+    "fr": "Huile d'olive vierge extra",
+    "es": "Aceite de oliva virgen extra"
+   },
+   "nutrition": {
+    "kcal": "899",
+    "kj": "3762",
+    "fat": "99.9",
+    "sat": "14.46",
+    "carb": "0",
+    "sugars": "0",
+    "protein": "0",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "40",
+      "item": "Lattina",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     },
+     {
+      "code": "04",
+      "item": "Tappo",
+      "type": "Plastica (PE-LD)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "40",
+      "item": "Can",
+      "type": "Steel",
+      "use": "Steel collection"
+     },
+     {
+      "code": "04",
+      "item": "Cap",
+      "type": "Plastic (PE-LD)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "40",
+      "item": "Dose",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     },
+     {
+      "code": "04",
+      "item": "Verschluss",
+      "type": "Kunststoff (PE-LD)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "40",
+      "item": "Boîte",
+      "type": "Acier",
+      "use": "Collecte de l'acier"
+     },
+     {
+      "code": "04",
+      "item": "Bouchon",
+      "type": "Plastique (PE-LD)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "40",
+      "item": "Lata",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     },
+     {
+      "code": "04",
+      "item": "Tapón",
+      "type": "Plástico (PE-LD)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   },
+   "notes": {
+    "it": "Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici. 100% olio italiano. Estratto a freddo. Conservare in luogo asciutto al riparo della luce e da fonti di calore.",
+    "en": "Superior category olive oil obtained directly from olives and solely by mechanical means. 100% Italian oil. Cold extracted. Store in a dry place, away from light and heat."
+   }
+  },
+  "21": {
+   "kind": "oil",
+   "origin": "ITALIA",
+   "vintage": "2026/27",
+   "maker": "Società Agricola Il Ciliegio di Pattaro S. & Figli s.s.\nMonteriggioni (SI) · Italia · Stabilimento SI/320",
+   "ean": "8032610050306",
+   "nutrition_per": "g",
+   "volume_ml": 250,
+   "ingredients": {
+    "it": "Olio extra vergine di oliva",
+    "en": "Extra virgin olive oil",
+    "de": "Natives Olivenöl extra",
+    "fr": "Huile d'olive vierge extra",
+    "es": "Aceite de oliva virgen extra"
+   },
+   "nutrition": {
+    "kcal": "899",
+    "kj": "3762",
+    "fat": "99.9",
+    "sat": "14.46",
+    "carb": "0",
+    "sugars": "0",
+    "protein": "0",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "40",
+      "item": "Lattina",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     },
+     {
+      "code": "04",
+      "item": "Tappo",
+      "type": "Plastica (PE-LD)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "40",
+      "item": "Can",
+      "type": "Steel",
+      "use": "Steel collection"
+     },
+     {
+      "code": "04",
+      "item": "Cap",
+      "type": "Plastic (PE-LD)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "40",
+      "item": "Dose",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     },
+     {
+      "code": "04",
+      "item": "Verschluss",
+      "type": "Kunststoff (PE-LD)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "40",
+      "item": "Boîte",
+      "type": "Acier",
+      "use": "Collecte de l'acier"
+     },
+     {
+      "code": "04",
+      "item": "Bouchon",
+      "type": "Plastique (PE-LD)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "40",
+      "item": "Lata",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     },
+     {
+      "code": "04",
+      "item": "Tapón",
+      "type": "Plástico (PE-LD)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   },
+   "notes": {
+    "it": "Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici. 100% olio italiano. Estratto a freddo. Conservare in luogo asciutto al riparo della luce e da fonti di calore.",
+    "en": "Superior category olive oil obtained directly from olives and solely by mechanical means. 100% Italian oil. Cold extracted. Store in a dry place, away from light and heat."
+   }
+  },
+  "22": {
+   "kind": "oil",
+   "origin": "ITALIA",
+   "vintage": "2026/27",
+   "maker": "Società Agricola Il Ciliegio di Pattaro S. & Figli s.s.\nMonteriggioni (SI) · Italia · Stabilimento SI/320",
+   "ean": "8032610050290",
+   "nutrition_per": "g",
+   "volume_ml": 500,
+   "ingredients": {
+    "it": "Olio extra vergine di oliva",
+    "en": "Extra virgin olive oil",
+    "de": "Natives Olivenöl extra",
+    "fr": "Huile d'olive vierge extra",
+    "es": "Aceite de oliva virgen extra"
+   },
+   "nutrition": {
+    "kcal": "899",
+    "kj": "3762",
+    "fat": "99.9",
+    "sat": "14.46",
+    "carb": "0",
+    "sugars": "0",
+    "protein": "0",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "40",
+      "item": "Lattina",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     },
+     {
+      "code": "04",
+      "item": "Tappo",
+      "type": "Plastica (PE-LD)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "40",
+      "item": "Can",
+      "type": "Steel",
+      "use": "Steel collection"
+     },
+     {
+      "code": "04",
+      "item": "Cap",
+      "type": "Plastic (PE-LD)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "40",
+      "item": "Dose",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     },
+     {
+      "code": "04",
+      "item": "Verschluss",
+      "type": "Kunststoff (PE-LD)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "40",
+      "item": "Boîte",
+      "type": "Acier",
+      "use": "Collecte de l'acier"
+     },
+     {
+      "code": "04",
+      "item": "Bouchon",
+      "type": "Plastique (PE-LD)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "40",
+      "item": "Lata",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     },
+     {
+      "code": "04",
+      "item": "Tapón",
+      "type": "Plástico (PE-LD)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   },
+   "notes": {
+    "it": "Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici. 100% olio italiano. Estratto a freddo. Conservare in luogo asciutto al riparo della luce e da fonti di calore.",
+    "en": "Superior category olive oil obtained directly from olives and solely by mechanical means. 100% Italian oil. Cold extracted. Store in a dry place, away from light and heat."
+   }
+  },
+  "23": {
+   "kind": "oil",
+   "origin": "ITALIA",
+   "vintage": "2026/27",
+   "maker": "Società Agricola Il Ciliegio di Pattaro S. & Figli s.s.\nMonteriggioni (SI) · Italia · Stabilimento SI/320",
+   "ean": "8032610050252",
+   "nutrition_per": "g",
+   "volume_ml": 1000,
+   "ingredients": {
+    "it": "Olio extra vergine di oliva",
+    "en": "Extra virgin olive oil",
+    "de": "Natives Olivenöl extra",
+    "fr": "Huile d'olive vierge extra",
+    "es": "Aceite de oliva virgen extra"
+   },
+   "nutrition": {
+    "kcal": "899",
+    "kj": "3762",
+    "fat": "99.9",
+    "sat": "14.46",
+    "carb": "0",
+    "sugars": "0",
+    "protein": "0",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "40",
+      "item": "Lattina",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     },
+     {
+      "code": "04",
+      "item": "Tappo",
+      "type": "Plastica (PE-LD)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "40",
+      "item": "Can",
+      "type": "Steel",
+      "use": "Steel collection"
+     },
+     {
+      "code": "04",
+      "item": "Cap",
+      "type": "Plastic (PE-LD)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "40",
+      "item": "Dose",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     },
+     {
+      "code": "04",
+      "item": "Verschluss",
+      "type": "Kunststoff (PE-LD)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "40",
+      "item": "Boîte",
+      "type": "Acier",
+      "use": "Collecte de l'acier"
+     },
+     {
+      "code": "04",
+      "item": "Bouchon",
+      "type": "Plastique (PE-LD)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "40",
+      "item": "Lata",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     },
+     {
+      "code": "04",
+      "item": "Tapón",
+      "type": "Plástico (PE-LD)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   },
+   "notes": {
+    "it": "Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici. 100% olio italiano. Estratto a freddo. Conservare in luogo asciutto al riparo della luce e da fonti di calore.",
+    "en": "Superior category olive oil obtained directly from olives and solely by mechanical means. 100% Italian oil. Cold extracted. Store in a dry place, away from light and heat."
+   }
+  },
+  "24": {
+   "kind": "oil",
+   "origin": "ITALIA",
+   "vintage": "2026/27",
+   "maker": "Società Agricola Il Ciliegio di Pattaro S. & Figli s.s.\nMonteriggioni (SI) · Italia · Stabilimento SI/320",
+   "ean": "8032610050276",
+   "nutrition_per": "g",
+   "volume_ml": 3000,
+   "ingredients": {
+    "it": "Olio extra vergine di oliva",
+    "en": "Extra virgin olive oil",
+    "de": "Natives Olivenöl extra",
+    "fr": "Huile d'olive vierge extra",
+    "es": "Aceite de oliva virgen extra"
+   },
+   "nutrition": {
+    "kcal": "899",
+    "kj": "3762",
+    "fat": "99.9",
+    "sat": "14.46",
+    "carb": "0",
+    "sugars": "0",
+    "protein": "0",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "40",
+      "item": "Lattina",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     },
+     {
+      "code": "04",
+      "item": "Tappo",
+      "type": "Plastica (PE-LD)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "40",
+      "item": "Can",
+      "type": "Steel",
+      "use": "Steel collection"
+     },
+     {
+      "code": "04",
+      "item": "Cap",
+      "type": "Plastic (PE-LD)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "40",
+      "item": "Dose",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     },
+     {
+      "code": "04",
+      "item": "Verschluss",
+      "type": "Kunststoff (PE-LD)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "40",
+      "item": "Boîte",
+      "type": "Acier",
+      "use": "Collecte de l'acier"
+     },
+     {
+      "code": "04",
+      "item": "Bouchon",
+      "type": "Plastique (PE-LD)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "40",
+      "item": "Lata",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     },
+     {
+      "code": "04",
+      "item": "Tapón",
+      "type": "Plástico (PE-LD)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   },
+   "notes": {
+    "it": "Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici. 100% olio italiano. Estratto a freddo. Conservare in luogo asciutto al riparo della luce e da fonti di calore.",
+    "en": "Superior category olive oil obtained directly from olives and solely by mechanical means. 100% Italian oil. Cold extracted. Store in a dry place, away from light and heat."
+   }
+  },
+  "25": {
+   "kind": "oil",
+   "origin": "ITALIA",
+   "vintage": "2026/27",
+   "maker": "Società Agricola Il Ciliegio di Pattaro S. & Figli s.s.\nMonteriggioni (SI) · Italia · Stabilimento SI/320",
+   "ean": "8032610050283",
+   "nutrition_per": "g",
+   "volume_ml": 5000,
+   "ingredients": {
+    "it": "Olio extra vergine di oliva",
+    "en": "Extra virgin olive oil",
+    "de": "Natives Olivenöl extra",
+    "fr": "Huile d'olive vierge extra",
+    "es": "Aceite de oliva virgen extra"
+   },
+   "nutrition": {
+    "kcal": "899",
+    "kj": "3762",
+    "fat": "99.9",
+    "sat": "14.46",
+    "carb": "0",
+    "sugars": "0",
+    "protein": "0",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "40",
+      "item": "Lattina",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     },
+     {
+      "code": "04",
+      "item": "Tappo",
+      "type": "Plastica (PE-LD)",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "40",
+      "item": "Can",
+      "type": "Steel",
+      "use": "Steel collection"
+     },
+     {
+      "code": "04",
+      "item": "Cap",
+      "type": "Plastic (PE-LD)",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "40",
+      "item": "Dose",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     },
+     {
+      "code": "04",
+      "item": "Verschluss",
+      "type": "Kunststoff (PE-LD)",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "40",
+      "item": "Boîte",
+      "type": "Acier",
+      "use": "Collecte de l'acier"
+     },
+     {
+      "code": "04",
+      "item": "Bouchon",
+      "type": "Plastique (PE-LD)",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "40",
+      "item": "Lata",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     },
+     {
+      "code": "04",
+      "item": "Tapón",
+      "type": "Plástico (PE-LD)",
+      "use": "Recogida de plástico"
+     }
+    ]
+   },
+   "notes": {
+    "it": "Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici. 100% olio italiano. Estratto a freddo. Conservare in luogo asciutto al riparo della luce e da fonti di calore.",
+    "en": "Superior category olive oil obtained directly from olives and solely by mechanical means. 100% Italian oil. Cold extracted. Store in a dry place, away from light and heat."
+   }
+  },
+  "26": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "allergens": [
+    "glutine"
+   ],
+   "traces": [
+    "senape"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050467",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Farina di **grano** tenero tipo 00",
+    "en": "Type 00 soft **wheat** flour",
+    "de": "**Weichweizen**mehl Type 00",
+    "fr": "Farine de **blé** tendre type 00",
+    "es": "Harina de **trigo** blando tipo 00"
+   },
+   "nutrition": {
+    "kcal": "366",
+    "kj": "1532",
+    "fat": "1.5",
+    "sat": "0.3",
+    "carb": "76.2",
+    "sugars": "0.5",
+    "fiber": "2.4",
+    "protein": "9.7",
+    "salt": "0.02"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "27": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "allergens": [
+    "glutine"
+   ],
+   "traces": [
+    "senape"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050856",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Farina di **grano** tenero tipo 0",
+    "en": "Type 0 soft **wheat** flour",
+    "de": "**Weichweizen**mehl Type 0",
+    "fr": "Farine de **blé** tendre type 0",
+    "es": "Harina de **trigo** blando tipo 0"
+   },
+   "nutrition": {
+    "kcal": "361",
+    "kj": "1510",
+    "fat": "1.7",
+    "sat": "0.3",
+    "carb": "72.5",
+    "sugars": "0.3",
+    "fiber": "2.4",
+    "protein": "12",
+    "salt": "0.02"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "28": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "allergens": [
+    "glutine"
+   ],
+   "traces": [
+    "senape"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050863",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Farina di **grano** tenero tipo 1",
+    "en": "Type 1 soft **wheat** flour",
+    "de": "**Weichweizen**mehl Type 1",
+    "fr": "Farine de **blé** tendre type 1",
+    "es": "Harina de **trigo** blando tipo 1"
+   },
+   "nutrition": {
+    "kcal": "344",
+    "kj": "1439",
+    "fat": "1.7",
+    "sat": "0.3",
+    "carb": "67",
+    "sugars": "2.5",
+    "fiber": "4.5",
+    "protein": "12.2",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "29": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "allergens": [
+    "glutine"
+   ],
+   "traces": [
+    "senape"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050450",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Farina di **grano** tenero tipo 2",
+    "en": "Type 2 soft **wheat** flour",
+    "de": "**Weichweizen**mehl Type 2",
+    "fr": "Farine de **blé** tendre type 2",
+    "es": "Harina de **trigo** blando tipo 2"
+   },
+   "nutrition": {
+    "kcal": "367",
+    "kj": "1553",
+    "fat": "1.5",
+    "sat": "0.3",
+    "carb": "73",
+    "sugars": "2",
+    "fiber": "6.5",
+    "protein": "12",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "30": {
+   "kind": "food",
+   "allergens": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050764",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Farina di **grano** duro",
+    "en": "Durum **wheat** flour",
+    "de": "**Hartweizen**mehl",
+    "fr": "Farine de **blé** dur",
+    "es": "Harina de **trigo** duro"
+   },
+   "nutrition": {
+    "kcal": "304",
+    "kj": "1272",
+    "fat": "2.8",
+    "sat": "0.5",
+    "carb": "61.1",
+    "sugars": "3.1",
+    "fiber": "3.5",
+    "protein": "12.6",
+    "salt": "0.02"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "31": {
+   "kind": "food",
+   "allergens": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050962",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Farina di **grano** duro Senatore Cappelli",
+    "en": "Senatore Cappelli durum **wheat** flour",
+    "de": "**Hartweizen**mehl Senatore Cappelli",
+    "fr": "Farine de **blé** dur Senatore Cappelli",
+    "es": "Harina de **trigo** duro Senatore Cappelli"
+   },
+   "nutrition": {
+    "kcal": "327",
+    "kj": "1385",
+    "fat": "2.8",
+    "sat": "0.45",
+    "carb": "61.1",
+    "sugars": "3.1",
+    "fiber": "3.5",
+    "protein": "12.6",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "32": {
+   "kind": "food",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050818",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "Farina di mais",
+    "en": "Corn flour",
+    "de": "Maismehl",
+    "fr": "Farine de maïs",
+    "es": "Harina de maíz"
+   },
+   "nutrition": {
+    "kcal": "375",
+    "kj": "1569",
+    "fat": "1.4",
+    "sat": "0.2",
+    "carb": "82.7",
+    "sugars": "0.6",
+    "fiber": "1.9",
+    "protein": "5.6",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "33": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050498",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "Farina di ceci",
+    "en": "Chickpea flour",
+    "de": "Kichererbsenmehl",
+    "fr": "Farine de pois chiches",
+    "es": "Harina de garbanzos"
+   },
+   "nutrition": {
+    "kcal": "387",
+    "kj": "1619",
+    "fat": "6.4",
+    "sat": "0.7",
+    "carb": "57.8",
+    "sugars": "10.9",
+    "fiber": "10.8",
+    "protein": "22.4",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "34": {
+   "kind": "food",
+   "allergens": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050344",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "**Farro** decorticato",
+    "en": "Husked **spelt**",
+    "de": "Geschälter **Dinkel**",
+    "fr": "**Épeautre** décortiqué",
+    "es": "**Escanda** pelada"
+   },
+   "nutrition": {
+    "kcal": "335",
+    "kj": "1500",
+    "fat": "2.6",
+    "sat": "0.9",
+    "carb": "67.5",
+    "sugars": "1",
+    "fiber": "6.8",
+    "protein": "11.8",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "36": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "ean": "8032610050368",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "Ceci",
+    "en": "Chickpeas",
+    "de": "Kichererbsen",
+    "fr": "Pois chiches",
+    "es": "Garbanzos"
+   },
+   "nutrition": {
+    "kcal": "364",
+    "kj": "1523",
+    "fat": "6",
+    "sat": "0.6",
+    "carb": "61",
+    "sugars": "11",
+    "fiber": "17.4",
+    "protein": "19",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "37": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "ean": "8032610050375",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Ceci",
+    "en": "Chickpeas",
+    "de": "Kichererbsen",
+    "fr": "Pois chiches",
+    "es": "Garbanzos"
+   },
+   "nutrition": {
+    "kcal": "364",
+    "kj": "1523",
+    "fat": "6",
+    "sat": "0.6",
+    "carb": "61",
+    "sugars": "11",
+    "fiber": "17.4",
+    "protein": "19",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "38": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "ean": "8032610050429",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "Lenticchie",
+    "en": "Lentils",
+    "de": "Linsen",
+    "fr": "Lentilles",
+    "es": "Lentejas"
+   },
+   "nutrition": {
+    "kcal": "353",
+    "kj": "1477",
+    "fat": "1",
+    "sat": "0.1",
+    "carb": "60",
+    "sugars": "2",
+    "fiber": "30.5",
+    "protein": "25.8",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "39": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "ean": "8032610050795",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Lenticchie",
+    "en": "Lentils",
+    "de": "Linsen",
+    "fr": "Lentilles",
+    "es": "Lentejas"
+   },
+   "nutrition": {
+    "kcal": "353",
+    "kj": "1477",
+    "fat": "1",
+    "sat": "0.1",
+    "carb": "60",
+    "sugars": "2",
+    "fiber": "30.5",
+    "protein": "25.8",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "40": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "allergens": [
+    "glutine",
+    "mandorle",
+    "nocciole",
+    "uova",
+    "latte"
+   ],
+   "traces": [
+    "frutta a guscio",
+    "arachidi"
+   ],
+   "ean": "8032610050580",
+   "nutrition_per": "g",
+   "weight_g": 250,
+   "ingredients": {
+    "it": "Farina di **grano** tenero, zucchero, **mandorle**, **nocciole**, **uova**, **burro**, sale e lievito",
+    "en": "Soft **wheat** flour, sugar, **almonds**, **hazelnuts**, **eggs**, **butter**, salt and yeast",
+    "de": "**Weichweizen**mehl, Zucker, **Mandeln**, **Haselnüsse**, **Eier**, **Butter**, Salz und Hefe",
+    "fr": "Farine de **blé** tendre, sucre, **amandes**, **noisettes**, **œufs**, **beurre**, sel et levure",
+    "es": "Harina de **trigo** blando, azúcar, **almendras**, **avellanas**, **huevos**, **mantequilla**, sal y levadura"
+   },
+   "nutrition": {
+    "kcal": "421",
+    "kj": "1761",
+    "fat": "12.6",
+    "sat": "4.3",
+    "carb": "70.2",
+    "sugars": "28.4",
+    "fiber": "2.8",
+    "protein": "8.1",
+    "salt": "0.01"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "41": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "maker": "3G S.A.S.\nVia Recanatese 66 · 60022 Castelfidardo (AN) · Italia",
+   "allergens": [
+    "glutine"
+   ],
+   "traces": [
+    "mandorle",
+    "nocciole",
+    "noci",
+    "solfiti",
+    "latte"
+   ],
+   "ean": "8032610051754",
+   "nutrition_per": "g",
+   "weight_g": 200,
+   "ingredients": {
+    "it": "Farina di **grano** tenero \"00\" e \"0\", zucchero, vino Chianti DOCG 15% (prodotto da Az. Agr. Il Ciliegio), olio di semi di girasole alto oleico, agente lievitante (difosfato disodico, carbonato acido di sodio)",
+    "en": "Soft **wheat** flour \"00\" and \"0\", sugar, Chianti DOCG wine 15% (produced by Az. Agr. Il Ciliegio), high-oleic sunflower seed oil, raising agent (disodium diphosphate, sodium hydrogen carbonate)",
+    "de": "**Weichweizen**mehl „00“ und „0“, Zucker, Chianti-DOCG-Wein 15 % (hergestellt von Az. Agr. Il Ciliegio), High-Oleic-Sonnenblumenöl, Backtriebmittel (Dinatriumdiphosphat, Natriumhydrogencarbonat)",
+    "fr": "Farine de **blé** tendre « 00 » et « 0 », sucre, vin Chianti DOCG 15 % (produit par Az. Agr. Il Ciliegio), huile de tournesol oléique, agent levant (diphosphate disodique, carbonate acide de sodium)",
+    "es": "Harina de **trigo** blando «00» y «0», azúcar, vino Chianti DOCG 15 % (producido por Az. Agr. Il Ciliegio), aceite de girasol alto oleico, gasificante (difosfato disódico, carbonato ácido de sodio)"
+   },
+   "nutrition": {
+    "kcal": "393.6",
+    "kj": "1650",
+    "fat": "18",
+    "sat": "2",
+    "carb": "51.2",
+    "sugars": "8.8",
+    "fiber": "1.2",
+    "protein": "6.3",
+    "salt": "0.05"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "44": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "ean": "8032610050405",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "Fagioli borlotti",
+    "en": "Borlotti beans",
+    "de": "Borlotti-Bohnen",
+    "fr": "Haricots borlotti",
+    "es": "Alubias borlotti"
+   },
+   "nutrition": {
+    "kcal": "335",
+    "kj": "1393",
+    "fat": "1.2",
+    "sat": "0.3",
+    "carb": "60",
+    "sugars": "2.1",
+    "fiber": "24.7",
+    "protein": "23",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "45": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "traces": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "ean": "8032610050412",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Fagioli borlotti",
+    "en": "Borlotti beans",
+    "de": "Borlotti-Bohnen",
+    "fr": "Haricots borlotti",
+    "es": "Alubias borlotti"
+   },
+   "nutrition": {
+    "kcal": "335",
+    "kj": "1393",
+    "fat": "1.2",
+    "sat": "0.3",
+    "carb": "60",
+    "sugars": "2.1",
+    "fiber": "24.7",
+    "protein": "23",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "47": {
+   "kind": "food",
+   "allergens": [
+    "glutine"
+   ],
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050832",
+   "nutrition_per": "g",
+   "weight_g": 1000,
+   "ingredients": {
+    "it": "Sfarinato di **farro** integrale",
+    "en": "Wholegrain **spelt** flour",
+    "de": "Vollkorn-**Dinkel**mehl",
+    "fr": "Farine d'**épeautre** complet",
+    "es": "Harina de **escanda** integral"
+   },
+   "nutrition": {
+    "kcal": "360",
+    "kj": "1520",
+    "fat": "3.1",
+    "sat": "0.5",
+    "carb": "62",
+    "sugars": "6.6",
+    "fiber": "11.6",
+    "protein": "15",
+    "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
      }
     ]
    }
