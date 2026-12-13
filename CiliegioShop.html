@@ -82,13 +82,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Il Ciliegio">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#FAF7F1">
   <link rel="apple-touch-icon" href="ciliegio_maskable_192.png">
   <title>Il Ciliegio — Shop</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      theme: { extend: { colors: { gold: '#D4AF37', dark: '#121212' } } }
+      theme: { extend: { colors: { gold: 'var(--gold)', dark: '#FFFFFF' } } }
     }
   </script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -131,9 +131,9 @@
     .prod-img          { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:3px; background:#1a1a1a; }
     .prod-img-fallback { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:1.4rem; background:#1a1a1a; border-radius:3px; }
     /* Product grid: small on mobile, larger on desktop */
-    .prod-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+    .prod-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
     @media (min-width: 768px) {
-      .prod-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+      .prod-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     }
 
     /* ── Catalog page layout ── */
@@ -178,6 +178,54 @@
       .cart-close      { display:none; }
     }
   </style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style id="tema-sito">
+:root{--ink:#2B2622;--text:#4A433D;--muted:#5A5249;--white:#fff;--cream:#FAF7F1;--cream-2:#F1EADB;--line:#E7DFD0;--gold:#B8922A;--gold-btn:#8A6D17;--gold-btn-h:#715910}
+body{background:var(--cream)!important;color:var(--text)!important;font-family:'Jost','Segoe UI',system-ui,sans-serif!important}
+h1,h2,h3,.gold-text.text-2xl{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600}
+.gold-border{border-color:var(--gold)!important} .gold-text{color:var(--gold-btn)!important}
+.gold-bg{background-color:var(--gold-btn)!important;color:#fff!important}
+input,select,textarea{background:var(--white)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+input:focus{border-color:var(--gold)!important}
+::-webkit-scrollbar-track{background:var(--cream)!important}::-webkit-scrollbar-thumb{background:var(--gold)!important}
+.prod-img,.prod-img-fallback{background:var(--cream-2)!important}
+@media (max-width:767px){.cart-col{background:var(--white)!important;border-top:2px solid var(--gold)!important}}
+/* classi Tailwind scure -> chiare */
+.bg-black,.bg-gray-900,.bg-neutral-900,.bg-dark{background:var(--white)!important}.bg-gray-800{background:var(--cream-2)!important}
+.bg-white{background:var(--white)!important}
+input::placeholder{color:#857b70!important;opacity:1}
+.rounded.border.gold-border{box-shadow:0 2px 14px rgba(43,38,34,.06)}
+.bg-yellow-950,.hover\:bg-yellow-900:hover{background:var(--cream-2)!important}
+.hover\:bg-yellow-600:hover{background:var(--gold-btn-h)!important}
+.hover\:bg-\[\#D4AF37\]:hover{background:var(--gold-btn)!important}
+.hover\:text-black:hover{color:#fff!important}
+.text-white{color:var(--ink)!important}
+.text-gray-100,.text-gray-200,.text-gray-300{color:var(--text)!important}
+.text-gray-400,.text-gray-500,.text-gray-600{color:var(--muted)!important}
+.text-yellow-200,.text-yellow-300,.text-yellow-400,.text-yellow-500,.text-yellow-600{color:var(--gold-btn)!important}
+.border-gray-600,.border-gray-700,.border-gray-800{border-color:var(--line)!important}
+.border-yellow-700,.border-yellow-800{border-color:var(--gold)!important}
+.text-red-400,.text-red-300{color:#b91c1c!important}.text-green-400{color:#15803d!important}
+.bg-red-950{background:#fdecec!important}
+
+.bg-\[\#1a1a1a\]{background:var(--white)!important}
+.border-\[\#D4AF37\]{border-color:var(--gold)!important}
+.bg-\[\#D4AF37\]{background:var(--gold-btn)!important;color:#fff!important}
+.bg-gray-800.text-gray-500{border:1px solid var(--line)}
+.shadow-yellow-900\/20{--tw-shadow-color:rgba(43,38,34,.08)!important}
+
+/* leggibilità: testi piccoli più grandi e più scuri */
+.text-xs{font-size:13.5px!important;line-height:1.45!important}.text-sm{font-size:15px!important}
+.text-gray-400,.text-gray-500,.text-gray-600{color:var(--muted)!important;font-weight:500}
+.text-gray-200,.text-gray-300{color:var(--ink)!important}
+label,.text-gray-400{letter-spacing:.01em}
+input,select{font-size:16px!important;color:var(--ink)!important}
+
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#2B2622!important}
+.opacity-70{opacity:1!important}
+.italic,em,i{color:var(--muted)!important}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -221,77 +269,77 @@
     it:{
       subtitle:'App Shop Online',
       msg:"Per un'esperienza migliore, installa l'app toccando il bottone Installa. Grazie!",
-      samsungInstr:'Tocca il <b style="color:#D4AF37">☰ menu</b> in basso<br>' +
-        '→ <b style="color:#D4AF37">Aggiungi pagina a</b><br>' +
-        '→ <b style="color:#D4AF37">Schermata Home</b>',
-      samsungAfter:'Poi apri l\'icona <b style="color:#fff">IL CILIEGIO</b> dalla tua Schermata Home.',
+      samsungInstr:'Tocca il <b style="color:var(--gold-btn,#8A6D17)">☰ menu</b> in basso<br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Aggiungi pagina a</b><br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Schermata Home</b>',
+      samsungAfter:'Poi apri l\'icona <b style="color:var(--ink,#2B2622)">IL CILIEGIO</b> dalla tua Schermata Home.',
       install:'⬇ Installa',
       already:"Hai già installato l'app Il Ciliegio sul tuo telefono. Per un'esperienza migliore, aprila dalla Schermata Home.",
       pressX:'Premi ✕ per continuare sul sito',
       installedTitle:'App Installata!',
-      installedMsg:'Vai alla tua <b style="color:#fff">Schermata Home</b><br>e tocca l\'icona<br><b style="color:#D4AF37">IL CILIEGIO</b><br>per aprire l\'app.',
-      iosInstr:'Su Safari: tocca <b style="color:#D4AF37">⬆ Condividi</b> → <b style="color:#D4AF37">Aggiungi alla schermata Home</b>',
-      iosAfter:'Una volta aggiunta, <b style="color:#fff">chiudi questa pagina</b> e apri l\'icona <b style="color:#D4AF37">IL CILIEGIO</b> dalla tua Schermata Home.',
+      installedMsg:'Vai alla tua <b style="color:var(--ink,#2B2622)">Schermata Home</b><br>e tocca l\'icona<br><b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b><br>per aprire l\'app.',
+      iosInstr:'Su Safari: tocca <b style="color:var(--gold-btn,#8A6D17)">⬆ Condividi</b> → <b style="color:var(--gold-btn,#8A6D17)">Aggiungi alla schermata Home</b>',
+      iosAfter:'Una volta aggiunta, <b style="color:var(--ink,#2B2622)">chiudi questa pagina</b> e apri l\'icona <b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b> dalla tua Schermata Home.',
     },
     en:{
       subtitle:'Online Shop App',
       msg:'To ensure a better App experience, click the Install button. Thanks!',
-      samsungInstr:'Tap the <b style="color:#D4AF37">☰ menu</b> at the bottom<br>' +
-        '→ <b style="color:#D4AF37">Add page to</b><br>' +
-        '→ <b style="color:#D4AF37">Home screen</b>',
-      samsungAfter:'Then open the <b style="color:#fff">IL CILIEGIO</b> icon from your Home Screen.',
+      samsungInstr:'Tap the <b style="color:var(--gold-btn,#8A6D17)">☰ menu</b> at the bottom<br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Add page to</b><br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Home screen</b>',
+      samsungAfter:'Then open the <b style="color:var(--ink,#2B2622)">IL CILIEGIO</b> icon from your Home Screen.',
       install:'⬇ Install',
       already:'To ensure a better App experience, use the app you have already installed: open it from your Home Screen.',
       pressX:'Press ✕ to continue in the website',
       installedTitle:'App Installed!',
-      installedMsg:'Go to your <b style="color:#fff">Home Screen</b><br>and tap the<br><b style="color:#D4AF37">IL CILIEGIO</b> icon<br>to open the app.',
-      iosInstr:'In Safari: tap <b style="color:#D4AF37">⬆ Share</b> → <b style="color:#D4AF37">Add to Home Screen</b>',
-      iosAfter:'Once added, <b style="color:#fff">close this page</b> and open the <b style="color:#D4AF37">IL CILIEGIO</b> icon from your Home Screen.',
+      installedMsg:'Go to your <b style="color:var(--ink,#2B2622)">Home Screen</b><br>and tap the<br><b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b> icon<br>to open the app.',
+      iosInstr:'In Safari: tap <b style="color:var(--gold-btn,#8A6D17)">⬆ Share</b> → <b style="color:var(--gold-btn,#8A6D17)">Add to Home Screen</b>',
+      iosAfter:'Once added, <b style="color:var(--ink,#2B2622)">close this page</b> and open the <b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b> icon from your Home Screen.',
     },
     de:{
       subtitle:'Online Shop App',
       msg:'Für ein besseres App-Erlebnis tippen Sie auf die Schaltfläche Installieren. Danke!',
-      samsungInstr:'Tippen Sie unten auf das <b style="color:#D4AF37">☰ Menü</b><br>' +
-        '→ <b style="color:#D4AF37">Seite hinzufügen zu</b><br>' +
-        '→ <b style="color:#D4AF37">Startbildschirm</b>',
-      samsungAfter:'Öffnen Sie dann das Symbol <b style="color:#fff">IL CILIEGIO</b> von Ihrem Startbildschirm.',
+      samsungInstr:'Tippen Sie unten auf das <b style="color:var(--gold-btn,#8A6D17)">☰ Menü</b><br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Seite hinzufügen zu</b><br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Startbildschirm</b>',
+      samsungAfter:'Öffnen Sie dann das Symbol <b style="color:var(--ink,#2B2622)">IL CILIEGIO</b> von Ihrem Startbildschirm.',
       install:'⬇ Installieren',
       already:'Für ein besseres App-Erlebnis nutzen Sie die bereits installierte App: öffnen Sie sie über Ihren Startbildschirm.',
       pressX:'Tippen Sie auf ✕, um auf der Website fortzufahren',
       installedTitle:'App installiert!',
-      installedMsg:'Gehen Sie zu Ihrem <b style="color:#fff">Startbildschirm</b><br>und tippen Sie auf das Symbol<br><b style="color:#D4AF37">IL CILIEGIO</b><br>um die App zu öffnen.',
-      iosInstr:'In Safari: Tippen Sie auf <b style="color:#D4AF37">⬆ Teilen</b> → <b style="color:#D4AF37">Zum Home-Bildschirm</b>',
-      iosAfter:'Nach dem Hinzufügen <b style="color:#fff">schließen Sie diese Seite</b> und öffnen Sie das Symbol <b style="color:#D4AF37">IL CILIEGIO</b> von Ihrem Startbildschirm.',
+      installedMsg:'Gehen Sie zu Ihrem <b style="color:var(--ink,#2B2622)">Startbildschirm</b><br>und tippen Sie auf das Symbol<br><b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b><br>um die App zu öffnen.',
+      iosInstr:'In Safari: Tippen Sie auf <b style="color:var(--gold-btn,#8A6D17)">⬆ Teilen</b> → <b style="color:var(--gold-btn,#8A6D17)">Zum Home-Bildschirm</b>',
+      iosAfter:'Nach dem Hinzufügen <b style="color:var(--ink,#2B2622)">schließen Sie diese Seite</b> und öffnen Sie das Symbol <b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b> von Ihrem Startbildschirm.',
     },
     fr:{
       subtitle:'Application boutique en ligne',
       msg:"Pour une meilleure expérience, appuyez sur le bouton Installer. Merci !",
-      samsungInstr:'Appuyez sur le <b style="color:#D4AF37">☰ menu</b> en bas<br>' +
-        '→ <b style="color:#D4AF37">Ajouter la page à</b><br>' +
-        '→ <b style="color:#D4AF37">Écran d\'accueil</b>',
-      samsungAfter:'Ouvrez ensuite l\'icône <b style="color:#fff">IL CILIEGIO</b> depuis votre écran d\'accueil.',
+      samsungInstr:'Appuyez sur le <b style="color:var(--gold-btn,#8A6D17)">☰ menu</b> en bas<br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Ajouter la page à</b><br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Écran d\'accueil</b>',
+      samsungAfter:'Ouvrez ensuite l\'icône <b style="color:var(--ink,#2B2622)">IL CILIEGIO</b> depuis votre écran d\'accueil.',
       install:'⬇ Installer',
       already:"Pour une meilleure expérience, utilisez l'application déjà installée : ouvrez-la depuis votre écran d'accueil.",
       pressX:'Appuyez sur ✕ pour continuer sur le site',
       installedTitle:'Application installée !',
-      installedMsg:'Allez sur votre <b style="color:#fff">écran d\'accueil</b><br>et appuyez sur l\'icône<br><b style="color:#D4AF37">IL CILIEGIO</b><br>pour ouvrir l\'application.',
-      iosInstr:'Sur Safari : appuyez sur <b style="color:#D4AF37">⬆ Partager</b> → <b style="color:#D4AF37">Sur l\'écran d\'accueil</b>',
-      iosAfter:'Une fois ajoutée, <b style="color:#fff">fermez cette page</b> et ouvrez l\'icône <b style="color:#D4AF37">IL CILIEGIO</b> depuis votre écran d\'accueil.',
+      installedMsg:'Allez sur votre <b style="color:var(--ink,#2B2622)">écran d\'accueil</b><br>et appuyez sur l\'icône<br><b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b><br>pour ouvrir l\'application.',
+      iosInstr:'Sur Safari : appuyez sur <b style="color:var(--gold-btn,#8A6D17)">⬆ Partager</b> → <b style="color:var(--gold-btn,#8A6D17)">Sur l\'écran d\'accueil</b>',
+      iosAfter:'Une fois ajoutée, <b style="color:var(--ink,#2B2622)">fermez cette page</b> et ouvrez l\'icône <b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b> depuis votre écran d\'accueil.',
     },
     es:{
       subtitle:'App de la tienda online',
       msg:'Para una mejor experiencia, toca el botón Instalar. ¡Gracias!',
-      samsungInstr:'Toca el <b style="color:#D4AF37">☰ menú</b> en la parte inferior<br>' +
-        '→ <b style="color:#D4AF37">Añadir página a</b><br>' +
-        '→ <b style="color:#D4AF37">Pantalla de inicio</b>',
-      samsungAfter:'Luego abre el icono <b style="color:#fff">IL CILIEGIO</b> desde tu pantalla de inicio.',
+      samsungInstr:'Toca el <b style="color:var(--gold-btn,#8A6D17)">☰ menú</b> en la parte inferior<br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Añadir página a</b><br>' +
+        '→ <b style="color:var(--gold-btn,#8A6D17)">Pantalla de inicio</b>',
+      samsungAfter:'Luego abre el icono <b style="color:var(--ink,#2B2622)">IL CILIEGIO</b> desde tu pantalla de inicio.',
       install:'⬇ Instalar',
       already:'Para una mejor experiencia, usa la app que ya tienes instalada: ábrela desde tu pantalla de inicio.',
       pressX:'Toca ✕ para continuar en el sitio web',
       installedTitle:'¡App instalada!',
-      installedMsg:'Ve a tu <b style="color:#fff">pantalla de inicio</b><br>y toca el icono<br><b style="color:#D4AF37">IL CILIEGIO</b><br>para abrir la app.',
-      iosInstr:'En Safari: toca <b style="color:#D4AF37">⬆ Compartir</b> → <b style="color:#D4AF37">Añadir a pantalla de inicio</b>',
-      iosAfter:'Una vez añadida, <b style="color:#fff">cierra esta página</b> y abre el icono <b style="color:#D4AF37">IL CILIEGIO</b> desde tu pantalla de inicio.',
+      installedMsg:'Ve a tu <b style="color:var(--ink,#2B2622)">pantalla de inicio</b><br>y toca el icono<br><b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b><br>para abrir la app.',
+      iosInstr:'En Safari: toca <b style="color:var(--gold-btn,#8A6D17)">⬆ Compartir</b> → <b style="color:var(--gold-btn,#8A6D17)">Añadir a pantalla de inicio</b>',
+      iosAfter:'Una vez añadida, <b style="color:var(--ink,#2B2622)">cierra esta página</b> y abre el icono <b style="color:var(--gold-btn,#8A6D17)">IL CILIEGIO</b> desde tu pantalla de inicio.',
     },
   };
   var _savedLang = null;
@@ -310,18 +358,18 @@
 
   // Overlay backdrop
   var overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.75)';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(43,38,34,0.62)';
 
   // Popup box
   var popup = document.createElement('div');
   popup.style.cssText = [
     'position:fixed','top:50%','left:50%',
     'transform:translate(-50%,-50%)',
-    'z-index:9999','background:#1a1a1a',
-    'border:2px solid #D4AF37','border-radius:16px',
+    'z-index:9999','background:var(--cream,#FAF7F1)',
+    'border:2px solid var(--gold,#B8922A)','border-radius:16px',
     'padding:32px 28px 28px','width:86vw','max-width:360px',
-    'text-align:center','font-family:sans-serif',
-    'box-shadow:0 8px 40px rgba(0,0,0,0.8)'
+    'text-align:center','font-family:Jost,Segoe UI,sans-serif',
+    'box-shadow:0 8px 40px rgba(43,38,34,0.25)'
   ].join(';');
 
   function dismiss(){ sessionStorage.setItem('ciliegio_install_dismissed','1'); overlay.remove(); popup.remove(); }
@@ -337,7 +385,7 @@
   // Close button — larger touch target for iOS
   var close = document.createElement('button');
   close.textContent = '✕';
-  close.style.cssText = 'position:absolute;top:8px;right:8px;background:none;border:1px solid #555;color:#aaa;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent';
+  close.style.cssText = 'position:absolute;top:8px;right:8px;background:none;border:1px solid var(--gold,#B8922A);color:var(--muted,#5A5249);width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent';
   close.addEventListener('click', dismiss);
   close.addEventListener('touchend', function(e){ e.preventDefault(); dismiss(); });
 
@@ -348,16 +396,16 @@
 
   // Main title
   var title = document.createElement('div');
-  title.style.cssText = 'color:#D4AF37;font-weight:bold;font-size:22px;margin-bottom:6px;letter-spacing:0.05em';
+  title.style.cssText = 'color:var(--gold-btn,#8A6D17);font-weight:bold;font-size:22px;margin-bottom:6px;letter-spacing:0.05em';
   title.innerHTML = 'IL CILIEGIO<br><span style="font-size:15px;letter-spacing:0.08em;font-weight:normal">'+IP.subtitle+'</span>';
 
   // Divider
   var divider = document.createElement('div');
-  divider.style.cssText = 'height:1px;background:#333;margin:16px 0';
+  divider.style.cssText = 'height:1px;background:var(--line,#E7DFD0);margin:16px 0';
 
   // Message
   var msg = document.createElement('div');
-  msg.style.cssText = 'color:#ccc;font-size:14px;line-height:1.7;margin-bottom:4px';
+  msg.style.cssText = 'color:var(--text,#4A433D);font-size:15px;line-height:1.7;margin-bottom:4px';
   msg.textContent = IP.msg;
 
   popup.appendChild(close);
@@ -374,19 +422,19 @@
       // Samsung Internet generates WebAPKs with old targetSdkVersion → Play Protect blocks them.
       // Show manual "Add to Home Screen" instructions instead (creates a shortcut, no WebAPK, no Play Protect).
       var samsungInstr = document.createElement('div');
-      samsungInstr.style.cssText = 'color:#888;font-size:13px;margin-top:14px;line-height:1.8;text-align:left';
+      samsungInstr.style.cssText = 'color:var(--muted,#5A5249);font-size:14px;margin-top:14px;line-height:1.8;text-align:left';
       samsungInstr.innerHTML = IP.samsungInstr;
       popup.appendChild(samsungInstr);
 
       var samsungAfter = document.createElement('div');
-      samsungAfter.style.cssText = 'color:#D4AF37;font-size:12px;margin-top:10px;line-height:1.6;font-style:italic';
+      samsungAfter.style.cssText = 'color:var(--gold-btn,#8A6D17);font-size:13px;margin-top:10px;line-height:1.6;font-style:italic';
       samsungAfter.innerHTML = IP.samsungAfter;
       popup.appendChild(samsungAfter);
     } else {
       // Chrome on Android — use native PWA install prompt
       var btn = document.createElement('button');
       btn.textContent = IP.install;
-      btn.style.cssText = 'display:block;width:100%;margin-top:18px;background:#D4AF37;color:#000;border:none;padding:14px;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;letter-spacing:0.05em';
+      btn.style.cssText = 'display:block;width:100%;margin-top:18px;background:var(--gold-btn,#8A6D17);color:#fff;border:none;padding:14px;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer;letter-spacing:0.05em';
       btn.style.display = 'none';
       popup.appendChild(btn);
 
@@ -402,7 +450,7 @@
       }, 2500);
 
       var xhint = document.createElement('div');
-      xhint.style.cssText = 'color:#555;font-size:11px;margin-top:10px;text-align:center;line-height:1.4';
+      xhint.style.cssText = 'color:var(--muted,#5A5249);font-size:12.5px;margin-top:10px;text-align:center;line-height:1.4';
       xhint.textContent = IP.pressX;
       popup.appendChild(xhint);
 
@@ -422,16 +470,16 @@
 
       window.addEventListener('appinstalled', function(){
         sessionStorage.setItem('ciliegio_install_dismissed','1');
-        overlay.style.background = 'rgba(0,0,0,0.95)';
+        overlay.style.background = 'rgba(43,38,34,0.8)';
         popup.innerHTML = '';
         var doneIcon = document.createElement('div');
         doneIcon.textContent = '✅';
         doneIcon.style.cssText = 'font-size:56px;margin-bottom:16px';
         var doneTitle = document.createElement('div');
-        doneTitle.style.cssText = 'color:#D4AF37;font-weight:bold;font-size:20px;margin-bottom:12px';
+        doneTitle.style.cssText = 'color:var(--gold-btn,#8A6D17);font-weight:bold;font-size:20px;margin-bottom:12px';
         doneTitle.textContent = IP.installedTitle;
         var doneMsg = document.createElement('div');
-        doneMsg.style.cssText = 'color:#ccc;font-size:14px;line-height:1.8;text-align:center';
+        doneMsg.style.cssText = 'color:var(--text,#4A433D);font-size:15px;line-height:1.8;text-align:center';
         doneMsg.innerHTML = IP.installedMsg;
         popup.appendChild(doneIcon);
         popup.appendChild(doneTitle);
@@ -444,12 +492,12 @@
   // iOS: just show the message, no install button possible
   if(isIOS){
     var iosInstr = document.createElement('div');
-    iosInstr.style.cssText = 'color:#888;font-size:12px;margin-top:14px;line-height:1.6';
+    iosInstr.style.cssText = 'color:var(--muted,#5A5249);font-size:13px;margin-top:14px;line-height:1.6';
     iosInstr.innerHTML = IP.iosInstr;
     popup.appendChild(iosInstr);
 
     var iosAfter = document.createElement('div');
-    iosAfter.style.cssText = 'color:#D4AF37;font-size:12px;margin-top:10px;line-height:1.6;font-style:italic';
+    iosAfter.style.cssText = 'color:var(--gold-btn,#8A6D17);font-size:13px;margin-top:10px;line-height:1.6;font-style:italic';
     iosAfter.innerHTML = IP.iosAfter;
     popup.appendChild(iosAfter);
   }
@@ -1958,12 +2006,12 @@ function App(){
 
   if(loading||!splashReady) return(
     <div className="min-h-screen bg-black flex flex-col items-center justify-center" style={{padding:'40px 32px',textAlign:'center'}}>
-      <img src="https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/ciliegio_trasparente.png" alt="Il Ciliegio" style={{height:'100px',objectFit:'contain',marginBottom:'36px'}}/>
-      <p style={{color:'#D4AF37',fontSize:'16px',fontWeight:'bold',letterSpacing:'0.04em',lineHeight:'1.8',marginBottom:'22px'}}>{L.splash.tagline}</p>
-      <p style={{color:'#fff',fontSize:'14px',lineHeight:'1.85',marginBottom:'18px'}}>{L.splash.offer1a}<br/>{L.splash.offer1b}</p>
-      <p style={{color:'#666',fontSize:'13px',marginBottom:'18px'}}>{L.splash.or}</p>
-      <p style={{color:'#fff',fontSize:'14px',lineHeight:'1.85'}}>{L.splash.offer2a} <span style={{color:'#D4AF37',fontWeight:'bold'}}>{L.splash.limitedEdition}</span><br/>{L.splash.offer2b}</p>
-      {loading&&<p style={{color:'#D4AF37',fontSize:'11px',marginTop:'48px',opacity:0.45,textTransform:'uppercase',letterSpacing:'0.12em'}}>{L.splash.loading}</p>}
+      <img src="https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/ciliegio_scuro.png" alt="Il Ciliegio" style={{height:'100px',objectFit:'contain',marginBottom:'36px'}}/>
+      <p style={{color:'var(--gold-btn)',fontSize:'16px',fontWeight:'bold',letterSpacing:'0.04em',lineHeight:'1.8',marginBottom:'22px'}}>{L.splash.tagline}</p>
+      <p style={{color:'var(--ink)',fontSize:'15px',lineHeight:'1.85',marginBottom:'18px'}}>{L.splash.offer1a}<br/>{L.splash.offer1b}</p>
+      <p style={{color:'var(--muted)',fontSize:'13px',marginBottom:'18px'}}>{L.splash.or}</p>
+      <p style={{color:'var(--ink)',fontSize:'15px',lineHeight:'1.85'}}>{L.splash.offer2a} <span style={{color:'var(--gold-btn)',fontWeight:'bold'}}>{L.splash.limitedEdition}</span><br/>{L.splash.offer2b}</p>
+      {loading&&<p style={{color:'var(--gold-btn)',fontSize:'13.5px',marginTop:'48px',opacity:0.45,textTransform:'uppercase',letterSpacing:'0.12em'}}>{L.splash.loading}</p>}
     </div>);
   if(err) return(
     <div className="min-h-screen bg-black flex items-center justify-center p-8">
@@ -1979,12 +2027,12 @@ function App(){
         {/* Header */}
         <div className="relative text-center mb-4 flex flex-col items-center" style={{paddingTop:"env(safe-area-inset-top,0px)"}}>
           <span style={{position:"absolute",right:0,top:0,display:"flex",alignItems:"center",gap:"8px"}}>
-            <span style={{fontSize:"10px"}}>
+            <span style={{fontSize:"12.5px"}}>
               {isVendita
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#fff",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.128</span>}
+                  :<span style={{color:"#2B2622",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.129</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -1992,7 +2040,7 @@ function App(){
             className="absolute left-0 top-0 px-3 py-2 rounded border gold-border gold-text text-xs uppercase tracking-widest hover:bg-[#D4AF37] hover:text-black transition font-bold">
             {L.header.home}
           </button>
-          <img id="logo-img" src="https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/ciliegio_trasparente.png" alt="Il Ciliegio" className="h-16 object-contain"
+          <img id="logo-img" src="https://raw.githubusercontent.com/shopilciliegio-ship-it/CiliegioShop/refs/heads/main/ciliegio_scuro.png" alt="Il Ciliegio" className="h-16 object-contain"
             onLoad={()=>{const t=document.getElementById('logo-txt');if(t)t.style.display='none';}}
             onError={()=>{const i=document.getElementById('logo-img');if(i)i.style.display='none';const t=document.getElementById('logo-txt');if(t)t.style.display='block';}}/>
           <h1 id="logo-txt" className="text-2xl font-bold gold-text tracking-widest" style={{display:'none'}}>IL CILIEGIO</h1>
@@ -2008,7 +2056,7 @@ function App(){
         {showPromoManager && <PromoManager onClose={()=>setShowPromoManager(false)}/>}
         {schedaId && window.__SCHEDE && window.__SCHEDE.products[schedaId] && <SchedaModal id={schedaId} lang={lang} prods={prods} onClose={()=>setSchedaId(null)}/>}
         {thanks && (
-          <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+          <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
             <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'380px',width:'100%',padding:'28px',textAlign:'center'}}>
               <div style={{fontSize:'3rem',marginBottom:'12px'}}>{thanks.kind==='success'?'🍷':'ℹ️'}</div>
               <h2 className="gold-text font-bold uppercase mb-4" style={{fontSize:'15px',letterSpacing:'0.05em'}}>{thanks.kind==='success'?L.thanks.title:L.thanks.cancelTitle}</h2>
@@ -2018,10 +2066,10 @@ function App(){
                     {thanks.loading
                       ? <p className="text-gray-400 mb-6" style={{fontSize:'12px'}}>{L.thanks.wait}</p>
                       : thanks.orderNumber
-                        ? <div className="mb-6" style={{border:'1px solid #D4AF37',borderRadius:'8px',padding:'12px'}}>
-                            <p className="text-gray-400" style={{fontSize:'11px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{L.thanks.orderNo}</p>
+                        ? <div className="mb-6" style={{border:'1px solid var(--gold)',borderRadius:'8px',padding:'12px'}}>
+                            <p className="text-gray-400" style={{fontSize:'13.5px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{L.thanks.orderNo}</p>
                             <p className="gold-text font-bold" style={{fontSize:'22px',margin:'2px 0 8px'}}>{thanks.orderNumber}</p>
-                            {thanks.amount&&<><p className="text-gray-400" style={{fontSize:'11px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{L.thanks.total}</p>
+                            {thanks.amount&&<><p className="text-gray-400" style={{fontSize:'13.5px',textTransform:'uppercase',letterSpacing:'0.05em'}}>{L.thanks.total}</p>
                             <p className="text-white font-bold" style={{fontSize:'18px'}}>{(thanks.currency==='EUR'?'€':thanks.currency+' ')}{Number(thanks.amount).toFixed(2)}</p></>}
                           </div>
                         : <p className="text-gray-400 mb-6" style={{fontSize:'12px'}}>{L.thanks.noNum}</p>}
@@ -2032,7 +2080,7 @@ function App(){
           </div>
         )}
         {showCAWarn && (
-          <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+          <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
             <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'360px',width:'100%',padding:'28px',textAlign:'center'}}>
               <div style={{fontSize:'3rem',marginBottom:'12px'}}>🚫</div>
               <h2 className="gold-text font-bold uppercase mb-4" style={{fontSize:'15px',letterSpacing:'0.05em'}}>{L.caWarn.title}</h2>
@@ -2198,7 +2246,7 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
           {showNat&&natTxt&&!form.nationality&&(
             <div className="absolute z-30 w-full mt-1 bg-[#1a1a1a] border gold-border rounded max-h-44 overflow-y-auto">
               {nations.length>0?nations.map(c=>(
-                <div key={c.code} className="p-3 hover:bg-[#333] cursor-pointer flex items-center gap-2 uppercase text-sm"
+                <div key={c.code} className="p-3 hover:bg-[#F1EADB] cursor-pointer flex items-center gap-2 uppercase text-sm"
                   onClick={()=>pickCountry(c)}>{c.flag} {c.name} ({c.code})</div>
               )):<div className="p-3 text-gray-500 text-sm">{L.form.noCountry}</div>}
             </div>)}
@@ -2413,7 +2461,7 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
           {showNat&&natTxt&&!form.nationality&&(
             <div className="absolute z-30 w-full mt-1 bg-[#1a1a1a] border gold-border rounded max-h-44 overflow-y-auto">
               {nations.length>0?nations.map(c=>(
-                <div key={c.code} className="p-3 hover:bg-[#333] cursor-pointer flex items-center gap-2 uppercase text-sm"
+                <div key={c.code} className="p-3 hover:bg-[#F1EADB] cursor-pointer flex items-center gap-2 uppercase text-sm"
                   onClick={()=>pickCountry(c)}>{c.flag} {c.name} ({c.code})</div>
               )):<div className="p-3 text-gray-500 text-sm">{L.form.noCountry}</div>}
             </div>)}
@@ -2583,7 +2631,7 @@ function SummaryStep({form,onEdit,onConfirm,onDestForm,onPrivacy,cookieConsent,o
             ${cookieDecided?'gold-border gold-text hover:bg-[#D4AF37] hover:text-black':'border-gray-800 text-gray-600 cursor-not-allowed'}`}>
           🍷 {clubLinked?L.summary.continueClub:L.summary.joinClub}
         </button>}
-      <p className="text-gray-500 text-center mt-4" style={{fontSize:'11px',lineHeight:'1.5'}}>
+      <p className="text-gray-500 text-center mt-4" style={{fontSize:'13.5px',lineHeight:'1.5'}}>
         {L.summary.disclaimer}
       </p>
 
@@ -2623,27 +2671,27 @@ function OfferCard({offer,info,onAdd,blocked,lang}){
   const seen = {};
   const thumbs = info.items.filter(x=>x.prod.img&&!seen[x.prod.id]&&(seen[x.prod.id]=1)).slice(0,5);
   return(
-    <div className={`rounded border flex flex-col gap-1${blocked?' opacity-50':''}`} style={{padding:'8px',borderColor:'#D4AF37',background:'#14110a'}}>
+    <div className={`rounded border flex flex-col gap-1${blocked?' opacity-50':''}`} style={{padding:'8px',borderColor:'var(--gold)',background:'var(--cream-2)'}}>
       <div className="flex justify-between items-start gap-2">
         <p className="font-bold gold-text leading-tight" style={{fontSize:'12px'}}>{name}</p>
-        <span className="font-bold rounded shrink-0" style={{background:'#16a34a',color:'#fff',fontSize:'10px',padding:'1px 5px'}}>-{pct}%</span>
+        <span className="font-bold rounded shrink-0" style={{background:'#16a34a',color:'#fff',fontSize:'12.5px',padding:'1px 5px'}}>-{pct}%</span>
       </div>
       <div className="flex gap-1" style={{height:'46px'}}>
         {thumbs.map(x=><img key={x.prod.id} src={window.CFG.imgBase+x.prod.img} alt="" style={{height:'46px',width:'auto',objectFit:'contain'}} onError={e=>{e.target.style.display='none';}}/>)}
       </div>
-      <p className="text-gray-400" style={{fontSize:'9px'}}>{T.inc} · {info.units} {T.bt}:</p>
-      <ul className="text-gray-300" style={{fontSize:'10px',lineHeight:'1.3',listStyle:'none',padding:0,margin:0}}>
+      <p className="text-gray-400" style={{fontSize:'12px'}}>{T.inc} · {info.units} {T.bt}:</p>
+      <ul className="text-gray-300" style={{fontSize:'12.5px',lineHeight:'1.3',listStyle:'none',padding:0,margin:0}}>
         {info.items.map(x=><li key={x.prod.id}>{x.qty}× {pName(x.prod,lang)} <SchedaLink id={x.prod.id} lang={lang} inline/></li>)}
       </ul>
       <div className="flex items-baseline gap-2" style={{marginTop:'2px'}}>
         <span className="gold-text font-bold" style={{fontSize:'16px'}}>€{(offer.price+shipInc).toFixed(2)}</span>
-        <span className="text-gray-500" style={{fontSize:'11px',textDecoration:'line-through'}}>€{(info.list+shipInc).toFixed(2)}</span>
+        <span className="text-gray-500" style={{fontSize:'13.5px',textDecoration:'line-through'}}>€{(info.list+shipInc).toFixed(2)}</span>
       </div>
-      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included</p>}
-      <p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.2'}}>{T.note}</p>
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'11.5px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included</p>}
+      <p className="text-gray-500" style={{fontSize:'11.5px',lineHeight:'1.2'}}>{T.note}</p>
       {blocked
-        ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700 text-center" style={{fontSize:'10px',padding:'3px 0'}}>{L.product.notAvailable}</div>
-        :<button onClick={onAdd} className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition" style={{fontSize:'10px',padding:'3px 0'}}>{T.add}</button>}
+        ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700 text-center" style={{fontSize:'12.5px',padding:'3px 0'}}>{L.product.notAvailable}</div>
+        :<button onClick={onAdd} className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition" style={{fontSize:'12.5px',padding:'3px 0'}}>{T.add}</button>}
     </div>
   );
 }
@@ -2671,7 +2719,7 @@ function SchedaLink({id,lang,inline}){
   if(!(window.__SCHEDE&&window.__SCHEDE.products&&window.__SCHEDE.products[id])) return null;
   const T=SCHEDA_T[lang]||SCHEDA_T.en;
   return <button type="button" onClick={e=>{e.stopPropagation();window.dispatchEvent(new CustomEvent('openScheda',{detail:id}));}}
-    className="scheda-link" style={{background:'none',border:'none',padding:0,margin:inline?'0 0 0 4px':'0',cursor:'pointer',color:'#D4AF37',textDecoration:'underline',fontSize:inline?'9px':'9px',lineHeight:'1.2'}}>{inline?'ⓘ ':'ⓘ '}{T.link}</button>;
+    className="scheda-link" style={{background:'none',border:'none',padding:0,margin:inline?'0 0 0 4px':'0',cursor:'pointer',color:'var(--gold-btn)',textDecoration:'underline',fontSize:'13.5px',lineHeight:'1.3'}}>{inline?'ⓘ ':'ⓘ '}{T.link}</button>;
 }
 function SchedaModal({id,lang,prods,onClose}){
   const S=window.__SCHEDE, d=S.products[id], pr=S.producer||{};
@@ -2680,16 +2728,16 @@ function SchedaModal({id,lang,prods,onClose}){
   const V=(new URLSearchParams(window.location.search).get('var')||'B').toUpperCase();
   const img=p&&p.img?window.CFG.imgBase+p.img:null;
   const dec=v=>lang==='en'?String(v):String(v).replace('.',',');
-  const bold=t=>String(t||'').split('**').map((s,i)=>i%2?<b key={i} style={{color:'#fff'}}>{s}</b>:s);
+  const bold=t=>String(t||'').split('**').map((s,i)=>i%2?<b key={i} style={{color:'var(--ink)',fontWeight:700}}>{s}</b>:s);
   const ingTxt=d.ingredients&&(d.ingredients[lang]||d.ingredients.en||d.ingredients.it)||'';
   const hasSulph=d.sulphites||/sulf|solfit|sulphit/i.test(ingTxt);
-  const H=({children})=><p className="gold-text font-bold uppercase" style={{fontSize:'11px',letterSpacing:'0.06em',margin:'14px 0 4px',borderBottom:'1px solid #3a3320',paddingBottom:'2px'}}>{children}</p>;
-  const chip=(t,k)=>t?<span key={k} style={{display:'inline-block',border:'1px solid #D4AF37',color:'#D4AF37',borderRadius:'999px',padding:'2px 9px',fontSize:'11px',fontWeight:700,margin:'0 5px 5px 0',whiteSpace:'nowrap'}}>{t}</span>:null;
+  const H=({children})=><p className="gold-text font-bold uppercase" style={{fontSize:'13.5px',letterSpacing:'0.06em',margin:'14px 0 4px',borderBottom:'1px solid #3a3320',paddingBottom:'2px'}}>{children}</p>;
+  const chip=(t,k)=>t?<span key={k} style={{display:'inline-block',border:'1px solid var(--gold)',color:'var(--gold-btn)',borderRadius:'999px',padding:'2px 9px',fontSize:'13.5px',fontWeight:700,margin:'0 5px 5px 0',whiteSpace:'nowrap'}}>{t}</span>:null;
   const chips=[chip(d.vintage,'v'),chip(d.abv?dec(d.abv)+'% vol':'','a'),chip(d.geo,'g')];
   const wtTxt=d.weight_g?(d.weight_g>=1000?dec(d.weight_g/1000)+' kg':d.weight_g+' g'):'';
   const isWine=d.kind==='wine';
   const facts=[[T.type,T.kinds[d.kind]||d.kind],[T.vol,d.volume_ml?d.volume_ml+' ml':wtTxt],...((d.grown_in||d.milled_in)?[[T.grown,T.countries[d.grown_in]||d.grown_in],[T.milled,T.countries[d.milled_in]||d.milled_in]]:[[T.origin,T.countries[d.origin]||d.origin]]),[T.color,T.colors[d.color]||d.color],[T.grapes,d.grapes]].filter(x=>x[1]);
-  const factsGrid=(cols)=><div style={{display:'grid',gridTemplateColumns:cols,gap:'6px 12px',fontSize:'12px'}}>{facts.map(([k,v])=><div key={k}><div style={{color:'#9ca3af',fontSize:'10px',textTransform:'uppercase',letterSpacing:'0.04em'}}>{k}</div><div style={{color:'#e5e7eb'}}>{v}</div></div>)}</div>;
+  const factsGrid=(cols)=><div style={{display:'grid',gridTemplateColumns:cols,gap:'6px 12px',fontSize:'12px'}}>{facts.map(([k,v])=><div key={k}><div style={{color:'var(--muted)',fontSize:'12.5px',textTransform:'uppercase',letterSpacing:'0.04em'}}>{k}</div><div style={{color:'var(--ink)'}}>{v}</div></div>)}</div>;
   const n=d.nutrition||{};
   const nz=k=>n[k]!==undefined&&parseFloat(n[k])!==0;
   const nutRows=[['fat',0],['sat',1],['mono',1],['poly',1],['carb',0],['sugars',1],['polyols',1],['starch',1],['fiber',0],['protein',0],['salt',0],['vitamins',0]]
@@ -2699,25 +2747,25 @@ function SchedaModal({id,lang,prods,onClose}){
     <H>{T.nut} · {d.nutrition_per==='g'?T.perg:T.per}</H>
     <div style={{display:'flex',alignItems:'baseline',gap:'8px',marginBottom:'6px'}}><span className="text-gray-300" style={{fontSize:'13px'}}>{T.n.kcal.split(' (')[0]}</span><span className="gold-text font-bold" style={{fontSize:'20px'}}>{dec(n.kcal)} kcal</span><span className="text-gray-400" style={{fontSize:'13px'}}>/ {dec(n.kj)} kJ</span></div>
     <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 18px',fontSize:'12px'}}>
-      {nutRows.map(([k,sub])=><div key={k} style={{display:'flex',justifyContent:'space-between',borderBottom:'1px solid #222',padding:'3px 0',paddingLeft:sub?'10px':0,color:sub?'#9ca3af':'#d1d5db'}}><span>{lab(k)}</span><span style={{color:'#e5e7eb'}}>{dec(n[k])} g</span></div>)}
+      {nutRows.map(([k,sub])=><div key={k} style={{display:'flex',justifyContent:'space-between',borderBottom:'1px solid var(--line)',padding:'3px 0',paddingLeft:sub?'10px':0,color:sub?'var(--muted)':'var(--text)'}}><span>{lab(k)}</span><span style={{color:'var(--ink)'}}>{dec(n[k])} g</span></div>)}
     </div></>;
   const pk=(d.packaging&&(d.packaging[lang]||d.packaging.en))||[];
   const note=d.notes&&(d.notes[lang]||d.notes.en||d.notes.it);
-  const Det=({title,children})=><details style={{borderBottom:'1px solid #2a2a2a',padding:'7px 0'}}><summary style={{cursor:'pointer',color:'#D4AF37',fontSize:'11px',letterSpacing:'0.06em',textTransform:'uppercase',fontWeight:700}}>{title}</summary><div style={{paddingTop:'6px'}}>{children}</div></details>;
+  const Det=({title,children})=><details style={{borderBottom:'1px solid var(--line)',padding:'7px 0'}}><summary style={{cursor:'pointer',color:'var(--gold-btn)',fontSize:'13.5px',letterSpacing:'0.06em',textTransform:'uppercase',fontWeight:700}}>{title}</summary><div style={{paddingTop:'6px'}}>{children}</div></details>;
   const noteBlock=note&&<><H>{T.notes}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45',whiteSpace:'pre-line'}}>{note}</p></>;
   const ingBlock=ingTxt&&<><H>{T.ing}</H><p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.45'}}>{bold(ingTxt)}</p></>;
   const alName=x=>(ALLERG[x]&&ALLERG[x][lang])||x;
   const alA=(d.allergens||[]), alT=(d.traces||[]);
-  const alBadge=(txt,k,soft)=><span key={k} style={{display:'inline-block',background:soft?'#1f1c14':'#2a2412',color:soft?'#e8d9a8':'#f3d88a',border:'1px solid '+(soft?'#4d4220':'#6b5a1e'),borderRadius:'4px',padding:'2px 8px',fontSize:'11px',fontWeight:soft?600:700,margin:'0 5px 5px 0'}}>⚠ {txt}</span>;
+  const alBadge=(txt,k,soft)=><span key={k} style={{display:'inline-block',background:soft?'var(--cream)':'var(--cream-2)',color:soft?'var(--gold-btn)':'var(--gold-btn)',border:'1px solid '+(soft?'var(--line)':'var(--gold)'),borderRadius:'4px',padding:'2px 8px',fontSize:'13.5px',fontWeight:soft?600:700,margin:'0 5px 5px 0'}}>⚠ {txt}</span>;
   const alergie=<>{alA.length>0&&alBadge(T.contains+' '+alA.map(alName).join(', '),'c')}{alT.length>0&&alBadge(T.traces+' '+alT.map(alName).join(', '),'t',true)}</>;
-  const sulph=(hasSulph&&!alA.includes('solfiti'))&&<span style={{display:'inline-block',background:'#2a2412',color:'#f3d88a',border:'1px solid #6b5a1e',borderRadius:'4px',padding:'2px 8px',fontSize:'11px',fontWeight:700}}>⚠ {T.sulph}</span>;
-  const imgEl=(w)=>img&&<img src={img} alt="" style={{width:w+'px',height:'auto',aspectRatio:isWine?'500/1004':'auto',objectFit:'contain',background:'#1a1a1a',borderRadius:'6px',flex:'none'}} onError={e=>{e.target.style.display='none';}}/>;
-  const title=<><p className="gold-text font-bold uppercase" style={{fontSize:'10px',letterSpacing:'0.08em'}}>{T.title}</p>
+  const sulph=(hasSulph&&!alA.includes('solfiti'))&&<span style={{display:'inline-block',background:'var(--cream-2)',color:'var(--gold-btn)',border:'1px solid #6b5a1e',borderRadius:'4px',padding:'2px 8px',fontSize:'13.5px',fontWeight:700}}>⚠ {T.sulph}</span>;
+  const imgEl=(w)=>img&&<img src={img} alt="" style={{width:w+'px',height:'auto',aspectRatio:isWine?'500/1004':'auto',objectFit:'contain',background:'var(--cream-2)',borderRadius:'6px',flex:'none'}} onError={e=>{e.target.style.display='none';}}/>;
+  const title=<><p className="gold-text font-bold uppercase" style={{fontSize:'12.5px',letterSpacing:'0.08em'}}>{T.title}</p>
     <h2 className="font-bold text-gray-100" style={{fontSize:'15px',lineHeight:'1.25',margin:'2px 0 8px'}}>{p?pName(p,lang):''}</h2></>;
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:2100,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}} onClick={onClose}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:2100,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}} onClick={onClose}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'560px',width:'100%',maxHeight:'92vh',overflowY:'auto',padding:'16px'}} onClick={e=>e.stopPropagation()}>
-        <button onClick={onClose} aria-label={T.close} style={{position:'sticky',top:0,float:'right',background:'none',border:'none',color:'#9ca3af',fontSize:'24px',lineHeight:1,cursor:'pointer'}}>×</button>
+        <button onClick={onClose} aria-label={T.close} style={{position:'sticky',top:0,float:'right',background:'none',border:'none',color:'var(--muted)',fontSize:'24px',lineHeight:1,cursor:'pointer'}}>×</button>
         {V==='B'
           ? <>{title}<div>{chips}</div>
               <div style={{display:'flex',gap:'14px',marginTop:'6px'}}>
@@ -2734,17 +2782,17 @@ function SchedaModal({id,lang,prods,onClose}){
         {nut}
         <div style={{marginTop:'12px'}}>
           {pk.length>0&&<Det title={T.packs}>
-            <table style={{width:'100%',fontSize:'11px'}}><tbody>{pk.map((r,i)=><tr key={i} style={{borderTop:i?'1px solid #222':'none',verticalAlign:'top',color:'#d1d5db'}}><td style={{padding:'3px 6px 3px 0',whiteSpace:'nowrap'}}>{r.code}</td><td style={{paddingRight:'6px'}}>{r.item}</td><td style={{paddingRight:'6px'}}>{r.type}</td><td>{r.use}</td></tr>)}</tbody></table>
-            <p className="text-gray-500" style={{fontSize:'10px',fontStyle:'italic',marginTop:'3px'}}>{T.check}</p></Det>}
+            <table style={{width:'100%',fontSize:'13.5px'}}><tbody>{pk.map((r,i)=><tr key={i} style={{borderTop:i?'1px solid var(--line)':'none',verticalAlign:'top',color:'var(--text)'}}><td style={{padding:'3px 6px 3px 0',whiteSpace:'nowrap'}}>{r.code}</td><td style={{paddingRight:'6px'}}>{r.item}</td><td style={{paddingRight:'6px'}}>{r.type}</td><td>{r.use}</td></tr>)}</tbody></table>
+            <p className="text-gray-500" style={{fontSize:'12.5px',fontStyle:'italic',marginTop:'3px'}}>{T.check}</p></Det>}
           <Det title={T.makerF}>
             {d.maker
               ?<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5',whiteSpace:'pre-line'}}>{d.maker}</p>
               :<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5'}}><b>{pr.name}</b><br/>{pr.address} · {pr.city}<br/>{pr.phone} · {pr.email}<br/>{T.icqrf}: {pr.icqrf}</p>}
-            {(d.ean||d.sku)&&<p className="text-gray-500" style={{fontSize:'10px',marginTop:'6px'}}>{d.ean&&<>{T.ean}: {d.ean}</>}{d.sku&&<> · {T.sku}: {d.sku}</>}</p>}
+            {(d.ean||d.sku)&&<p className="text-gray-500" style={{fontSize:'12.5px',marginTop:'6px'}}>{d.ean&&<>{T.ean}: {d.ean}</>}{d.sku&&<> · {T.sku}: {d.sku}</>}</p>}
           </Det>
         </div>
-        <p className="text-gray-500" style={{fontSize:'10px',marginTop:'10px'}}>{T.resp}{d.source&&<> · <a href={d.source} target="_blank" rel="noopener noreferrer" style={{color:'#9ca3af'}}>{T.src}</a></>}</p>
-        <button onClick={onClose} className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition" style={{fontSize:'11px',padding:'6px 0',marginTop:'12px'}}>{T.close}</button>
+        <p className="text-gray-500" style={{fontSize:'12.5px',marginTop:'10px'}}>{(d.kind==='wine'||d.kind==='spirit'||(p&&(p.category==='BEER'||p.category==='SPARKLING'||p.category==='WINE'||p.category==='DISTILLATES')))?T.resp:''}{d.source&&<>{(d.kind==='wine'||d.kind==='spirit'||(p&&(p.category==='BEER'||p.category==='SPARKLING'||p.category==='WINE'||p.category==='DISTILLATES')))?' · ':''}<a href={d.source} target="_blank" rel="noopener noreferrer" style={{color:'var(--muted)'}}>{T.src}</a></>}</p>
+        <button onClick={onClose} className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition" style={{fontSize:'13.5px',padding:'6px 0',marginTop:'12px'}}>{T.close}</button>
       </div>
     </div>
   );
@@ -2762,17 +2810,17 @@ function ProductCard({p,onAdd,blocked,lang}){
       {src&&!imgErr
         ?<img src={src} alt={pName(p,lang)} className="prod-img" onError={()=>setImgErr(true)} style={disabled?{filter:'grayscale(100%)'}:{}}/>
         :<div className="prod-img-fallback">🍷</div>}
-      <p className="font-bold leading-tight text-gray-200" style={{fontSize:'10px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
+      <p className="font-bold leading-tight text-gray-200" style={{fontSize:'14.5px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
       <SchedaLink id={p.id} lang={lang}/>
-      <p className="gold-text font-bold" style={{fontSize:'11px'}}>€{(p.price+(window.__INCL?((p.category==='WINE'||p.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(p.id):0)).toFixed(2)}</p>
-      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included<br/>(min. order 6 bottles)</p>}
+      <p className="gold-text font-bold" style={{fontSize:'17px'}}>€{(p.price+(window.__INCL?((p.category==='WINE'||p.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(p.id):0)).toFixed(2)}</p>
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'12.5px',lineHeight:'1.25'}}>shipping to {window.__INCL.cc} included<br/>(min. order 6 bottles)</p>}
       {unavail
-        ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'10px',padding:'3px 0'}}>{L.product.outOfStock}</div>
+        ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'12.5px',padding:'3px 0'}}>{L.product.outOfStock}</div>
         :blocked
-          ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'10px',padding:'3px 0'}}>{L.product.notAvailable}</div>
+          ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'12.5px',padding:'3px 0'}}>{L.product.notAvailable}</div>
           :<button onClick={()=>onAdd(p)}
             className="w-full border gold-border gold-text rounded uppercase hover:bg-[#D4AF37] hover:text-black transition"
-            style={{fontSize:'10px',padding:'3px 0'}}>
+            style={{fontSize:'12.5px',padding:'3px 0'}}>
             {L.product.add}
           </button>}
     </div>
@@ -2797,55 +2845,55 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
       {/* Avviso paese non coperto */}
       {noRate&&(
         <div className="bg-yellow-950 border border-yellow-700 rounded p-2 shrink-0">
-          <p className="text-yellow-300 font-bold" style={{fontSize:'10px'}}>{L.cart.noRateWarnTitle}</p>
-          <p className="text-yellow-500 mt-1" style={{fontSize:'9px'}}>{L.cart.noRateWarnMsg}</p>
+          <p className="text-yellow-300 font-bold" style={{fontSize:'12.5px'}}>{L.cart.noRateWarnTitle}</p>
+          <p className="text-yellow-500 mt-1" style={{fontSize:'12px'}}>{L.cart.noRateWarnMsg}</p>
         </div>)}
 
       {/* Speed selector — tutto su un rigo compatto */}
       {spSel&&(
         <div className="border border-gray-700 rounded px-2 py-1 shrink-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-gray-500 uppercase shrink-0" style={{fontSize:'9px',letterSpacing:'0.05em'}}>{L.cart.ship}</span>
+            <span className="text-gray-500 uppercase shrink-0" style={{fontSize:'12px',letterSpacing:'0.05em'}}>{L.cart.ship}</span>
             {['STANDARD','EXPRESS'].map(o=>(
               <button key={o} onClick={()=>setSpeed(o)}
                 className={`px-2 rounded border font-bold uppercase transition shrink-0
                   ${speed===o?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-                style={{fontSize:'10px',padding:'2px 6px'}}>
+                style={{fontSize:'12.5px',padding:'2px 6px'}}>
                 {o}
               </button>))}
-            {dl&&<span className="gold-text font-bold" style={{fontSize:'10px'}}>{dl}</span>}
+            {dl&&<span className="gold-text font-bold" style={{fontSize:'12.5px'}}>{dl}</span>}
           </div>
         </div>)}
 
       {/* No speed — solo delivery label in oro */}
       {!spSel&&dl&&(
         <div className="shrink-0">
-          <span className="gold-text font-bold" style={{fontSize:'10px'}}>⏱ {dl}</span>
+          <span className="gold-text font-bold" style={{fontSize:'12.5px'}}>⏱ {dl}</span>
         </div>)}
 
       <div className="cart-inner"><div className="space-y-1">
         {totals.sel&&totals.sel.groups.map(g=>(
-          <div key={g.id} className="rounded px-2 py-1" style={{border:'1px solid #D4AF37',background:'#14110a'}}>
+          <div key={g.id} className="rounded px-2 py-1" style={{border:'1px solid var(--gold)',background:'var(--cream-2)'}}>
             <div className="flex justify-between items-start gap-2">
-              <p className="font-bold gold-text" style={{fontSize:'11px'}}>{g.name}</p>
+              <p className="font-bold gold-text" style={{fontSize:'13.5px'}}>{g.name}</p>
               <div className="flex items-center gap-1 shrink-0">
                 <button onClick={()=>onChangeSel(g.id,-1)} className="w-5 h-5 bg-gray-800 rounded hover:bg-red-700 font-bold" style={{fontSize:'12px'}}>−</button>
-                <span className="text-gray-200 font-bold" style={{fontSize:'11px',minWidth:'12px',textAlign:'center'}}>{g.n}</span>
+                <span className="text-gray-200 font-bold" style={{fontSize:'13.5px',minWidth:'12px',textAlign:'center'}}>{g.n}</span>
                 <button onClick={()=>onChangeSel(g.id,1)} className="w-5 h-5 gold-bg rounded font-bold" style={{fontSize:'12px'}}>+</button>
-                <button onClick={()=>onRemoveSel(g.id)} className="text-red-400 hover:text-red-300" style={{fontSize:'10px',marginLeft:'4px'}}>✕</button>
+                <button onClick={()=>onRemoveSel(g.id)} className="text-red-400 hover:text-red-300" style={{fontSize:'12.5px',marginLeft:'4px'}}>✕</button>
               </div>
             </div>
             {(()=>{const sh=window.__INCL?cart.filter(c=>c.selId===g.id).reduce((t,c)=>t+((c.category==='WINE'||c.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(c.id)*c.qty,0):0;
-              return <p className="text-gray-300" style={{fontSize:'10px'}}>€{(g.unit*g.n+sh).toFixed(2)} {OT.was} €{(g.list+sh).toFixed(2)} (-{((g.list-g.unit*g.n)/(g.list+sh)*100).toFixed(1)}%){window.__INCL?' · shipping incl.':''}</p>;})()}
+              return <p className="text-gray-300" style={{fontSize:'12.5px'}}>€{(g.unit*g.n+sh).toFixed(2)} {OT.was} €{(g.list+sh).toFixed(2)} (-{((g.list-g.unit*g.n)/(g.list+sh)*100).toFixed(1)}%){window.__INCL?' · shipping incl.':''}</p>;})()}
           </div>))}
-        {totals.sel&&<p className="text-gray-500" style={{fontSize:'8px',lineHeight:'1.2'}}>{OT.note}</p>}
+        {totals.sel&&<p className="text-gray-500" style={{fontSize:'11.5px',lineHeight:'1.2'}}>{OT.note}</p>}
         {cart.length===0
           ?<p className="text-gray-500 italic text-center py-4" style={{fontSize:'12px'}}>{L.cart.empty}</p>
           :cart.map(c=>(
             <div key={c.id+'|'+(c.selId||'')} className="flex items-center bg-black rounded px-2 py-1 gap-2">
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-gray-200 truncate" style={{fontSize:'10px'}}>{pName(c,lang)}</p>
-                <p className="text-gray-400" style={{fontSize:'10px'}}>
+                <p className="font-bold text-gray-200 truncate" style={{fontSize:'12.5px'}}>{pName(c,lang)}</p>
+                <p className="text-gray-400" style={{fontSize:'12.5px'}}>
                   {(()=>{const u=c.price+(window.__INCL&&c.price>0?((c.category==='WINE'||c.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(c.id):0);return <>€{u.toFixed(2)} ×{c.qty} = <span className="text-gray-300">€{(u*c.qty).toFixed(2)}</span></>;})()}
                 </p>
               </div>
@@ -2859,43 +2907,43 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
       {/* Promo / coupon */}
       <div className="shrink-0">
         {activePromo
-          ? <div className="flex justify-between items-center bg-[#1a1a1a] rounded px-2 py-1" style={{fontSize:'10px'}}>
-              <span style={{color:'#4ade80'}}>✅ {L.cart.promo.applied(activePromo.code)}</span>
-              <button onClick={onRemovePromo} className="text-red-400 hover:text-red-300" style={{fontSize:'10px'}}>{L.cart.promo.remove}</button>
+          ? <div className="flex justify-between items-center bg-[#1a1a1a] rounded px-2 py-1" style={{fontSize:'12.5px'}}>
+              <span style={{color:'#15803d'}}>✅ {L.cart.promo.applied(activePromo.code)}</span>
+              <button onClick={onRemovePromo} className="text-red-400 hover:text-red-300" style={{fontSize:'12.5px'}}>{L.cart.promo.remove}</button>
             </div>
           : <div style={{display:'flex',gap:'6px'}}>
               <input value={promoInput} onChange={e=>setPromoInput(e.target.value)}
                 onKeyDown={e=>e.key==='Enter'&&onApplyPromo()}
                 placeholder={L.cart.promo.placeholder}
-                className="flex-1 p-1 rounded uppercase" style={{fontSize:'10px'}}/>
+                className="flex-1 p-1 rounded uppercase" style={{fontSize:'12.5px'}}/>
               <button onClick={onApplyPromo} disabled={promoLoading}
-                className="px-2 rounded border gold-border gold-text font-bold uppercase" style={{fontSize:'10px'}}>
+                className="px-2 rounded border gold-border gold-text font-bold uppercase" style={{fontSize:'12.5px'}}>
                 {L.cart.promo.apply}
               </button>
             </div>}
-        {promoMsg&&<p className="text-right" style={{color:'#f87171',fontSize:'10px',marginTop:'2px'}}>{promoMsg}</p>}
+        {promoMsg&&<p className="text-right" style={{color:'#b91c1c',fontSize:'12.5px',marginTop:'2px'}}>{promoMsg}</p>}
       </div>
 
       {/* Totals — always visible, pinned above Send button */}
       <div className="cart-send">
-      {window.__INCL&&<p className="text-center" style={{color:'#4ade80',fontSize:'11px',margin:'6px 0 0'}}>✔ Shipping to {window.__INCL.cc==='USA'?'the USA':window.__INCL.cc} is INCLUDED in the prices · Minimum order: 6 bottles (6, 12, 18…)</p>}
-      <div className="border-t border-gray-800 pt-2" style={{fontSize:'11px'}}>
+      {window.__INCL&&<p className="text-center" style={{color:'#15803d',fontSize:'13.5px',margin:'6px 0 0'}}>✔ Shipping to {window.__INCL.cc==='USA'?'the USA':window.__INCL.cc} is INCLUDED in the prices · Minimum order: 6 bottles (6, 12, 18…)</p>}
+      <div className="border-t border-gray-800 pt-2" style={{fontSize:'13.5px'}}>
         <div className="flex justify-between text-gray-400"><span>{L.cart.products(totals.qty)}</span><span>€{(totals.prod+(window.__INCL?window.__INCL.dispShip:0)).toFixed(2)}</span></div>
-        {totals.discount>0&&<div className="flex justify-between" style={{color:'#4ade80'}}><span>{totals.sel?totals.sel.name+' (-'+totals.sel.pct.toFixed(1)+'%)':activePromo&&activePromo.type==='percent'?L.cart.promo.discountLabel(activePromo.code,activePromo.percent):L.cart.discount}</span><span>-€{totals.discount.toFixed(2)}</span></div>}
-        {window.__INCL&&window.__INCL.ok&&window.__INCL.saving>0.005&&<div className="flex justify-between" style={{color:'#4ade80'}}><span>Discount ({window.__INCL.shipQty})</span><span>-€{window.__INCL.saving.toFixed(2)}</span></div>}
+        {totals.discount>0&&<div className="flex justify-between" style={{color:'#15803d'}}><span>{totals.sel?totals.sel.name+' (-'+totals.sel.pct.toFixed(1)+'%)':activePromo&&activePromo.type==='percent'?L.cart.promo.discountLabel(activePromo.code,activePromo.percent):L.cart.discount}</span><span>-€{totals.discount.toFixed(2)}</span></div>}
+        {window.__INCL&&window.__INCL.ok&&window.__INCL.saving>0.005&&<div className="flex justify-between" style={{color:'#15803d'}}><span>Discount ({window.__INCL.shipQty})</span><span>-€{window.__INCL.saving.toFixed(2)}</span></div>}
         {hasDuty&&<div className="flex justify-between text-gray-400"><span>{L.cart.duties}</span><span>€{totals.duty.toFixed(2)}</span></div>}
         {italyFreeShip
-          ?<div className="flex justify-between" style={{color:'#4ade80'}}><span>{L.cart.shipping}</span><span>{L.cart.freeShip}</span></div>
+          ?<div className="flex justify-between" style={{color:'#15803d'}}><span>{L.cart.shipping}</span><span>{L.cart.freeShip}</span></div>
           :window.__INCL
             ?null
-            :<div className="flex justify-between text-gray-400"><span>{L.cart.shipping}</span><span className="text-white"><span className="text-gray-300 mr-1" style={{fontSize:'10px'}}>{tierLabel(totals.shipQty,lang,natCode==='IT')}</span>€{totals.ship.toFixed(2)}</span></div>}
-        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#f87171',fontSize:'11px',marginTop:'2px'}}>{window.__INCL.oilOnly?`Add ${window.__INCL.need} more oil slots`:window.__INCL.hasOil?`Add ${window.__INCL.need} products / ${window.__INCL.need} more oil slots`:`Add ${window.__INCL.need} products`}</p>}
-        {!window.__INCL&&!italyFreeShip&&!totals.sel&&aRate&&!aRate.max_items&&(()=>{const h=shippingTierHint(totals.shipQty,natCode==='IT');return h>0?<p className="text-right" style={{color:'#60a5fa',fontSize:'10px',marginTop:'2px'}}>{L.cart.addMoreItems(h)}</p>:null;})()}
-        {totals.qty>0&&!aRate&&<p className="text-yellow-600 text-right" style={{fontSize:'10px'}}>{L.cart.noRate}</p>}
+            :<div className="flex justify-between text-gray-400"><span>{L.cart.shipping}</span><span className="text-white"><span className="text-gray-300 mr-1" style={{fontSize:'12.5px'}}>{tierLabel(totals.shipQty,lang,natCode==='IT')}</span>€{totals.ship.toFixed(2)}</span></div>}
+        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#b91c1c',fontSize:'13.5px',marginTop:'2px'}}>{window.__INCL.oilOnly?`Add ${window.__INCL.need} more oil ${window.__INCL.need===1?'slot':'slots'}`:window.__INCL.hasOil?`Add ${window.__INCL.need} ${window.__INCL.need===1?'product':'products'} / ${window.__INCL.need} more oil ${window.__INCL.need===1?'slot':'slots'}`:`Add ${window.__INCL.need} ${window.__INCL.need===1?'product':'products'}`}</p>}
+        {!window.__INCL&&!italyFreeShip&&!totals.sel&&aRate&&!aRate.max_items&&(()=>{const h=shippingTierHint(totals.shipQty,natCode==='IT');return h>0?<p className="text-right" style={{color:'#1d4ed8',fontSize:'12.5px',marginTop:'2px'}}>{L.cart.addMoreItems(h)}</p>:null;})()}
+        {totals.qty>0&&!aRate&&<p className="text-yellow-600 text-right" style={{fontSize:'12.5px'}}>{L.cart.noRate}</p>}
         <div className="flex justify-between font-bold gold-text border-t border-gray-800 pt-1 mt-1" style={{fontSize:'13px'}}>
           <span>{L.cart.total}</span><span>€{totalEUR.toFixed(2)}</span>
         </div>
-        {fx&&totals.qty>0&&<p className="text-right text-gray-400" style={{fontSize:'10px',margin:'2px 0 0'}}>≈ {new Intl.NumberFormat('en-US',{style:'currency',currency:fx.cur,maximumFractionDigits:fx.rate>50?0:2}).format(totalEUR*fx.rate)} · approx., ECB rate {fx.date}</p>}
+        {fx&&totals.qty>0&&<p className="text-right text-gray-400" style={{fontSize:'12.5px',margin:'2px 0 0'}}>≈ {new Intl.NumberFormat('en-US',{style:'currency',currency:fx.cur,maximumFractionDigits:fx.rate>50?0:2}).format(totalEUR*fx.rate)} · approx., ECB rate {fx.date}</p>}
       </div>
       <button onClick={onPlaceOrder} disabled={cart.length===0||(window.__INCL&&!window.__INCL.ok)}
         className={`w-full rounded font-bold uppercase transition
@@ -2914,7 +2962,7 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
 function DutyReminderPopup({msg,onConfirm,onClose,lang}){
   const L = I18N[lang];
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'400px',width:'100%',padding:'28px',textAlign:'center'}}>
         <div style={{fontSize:'2.5rem',marginBottom:'12px'}}>⚠️</div>
         <h2 className="gold-text font-bold uppercase tracking-widest mb-4" style={{fontSize:'14px'}}>{L.dutyPopup.title}</h2>
@@ -2951,7 +2999,7 @@ function LanguageSelector({lang,setLang}){
           <div className="absolute right-0 mt-1 bg-[#1a1a1a] border gold-border rounded shadow-xl overflow-hidden" style={{minWidth:'130px',zIndex:50}}>
             {SUPPORTED_LANGS.map(l=>(
               <div key={l} onClick={()=>{setLang(l);setOpen(false);}}
-                className={`flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-[#333] text-left ${l===lang?'gold-text font-bold':'text-gray-300'}`}
+                className={`flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-[#F1EADB] text-left ${l===lang?'gold-text font-bold':'text-gray-300'}`}
                 style={{fontSize:'12px'}}>
                 <FlagIcon code={l} size={18}/>{LANG_NAMES[l]}
               </div>))}
@@ -2966,11 +3014,11 @@ function LanguageSelector({lang,setLang}){
 function CookieConsentBlock({onAccept,onReject,onPrivacy,lang}){
   const L = I18N[lang];
   return(
-    <div style={{marginTop:'20px',padding:'14px',border:'1px solid #333',borderRadius:'8px',background:'#111'}}>
-      <p style={{color:'#ddd',fontSize:'12px',lineHeight:'1.6',margin:'0 0 6px 0'}}>
+    <div style={{marginTop:'20px',padding:'14px',border:'1px solid var(--line)',borderRadius:'8px',background:'var(--white)'}}>
+      <p style={{color:'var(--ink)',fontSize:'12px',lineHeight:'1.6',margin:'0 0 6px 0'}}>
         {L.cookie.main} <span style={{textDecoration:'underline',cursor:'pointer'}} onClick={onPrivacy}>{L.cookie.readPrivacy}</span>.
       </p>
-      <p style={{color:'#777',fontSize:'10px',lineHeight:'1.5',margin:'0 0 12px 0'}}>
+      <p style={{color:'var(--muted)',fontSize:'12.5px',lineHeight:'1.5',margin:'0 0 12px 0'}}>
         {L.cookie.secondary}
       </p>
       <div style={{display:'flex',gap:'8px'}}>
@@ -2997,7 +3045,7 @@ function PrivacyText({text,lang}){
 function PrivacyPopup({text,onClose,lang}){
   const L = I18N[lang];
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'500px',width:'100%',maxHeight:'80vh',display:'flex',flexDirection:'column'}}>
         <div className="flex justify-between items-center p-4 border-b border-[#D4AF37]">
           <h2 className="gold-text font-bold uppercase tracking-widest" style={{fontSize:'14px'}}>{L.privacy.title}</h2>
@@ -3017,7 +3065,7 @@ function GiftPopup({products,onYes,onNo,lang}){
   const giftProd = products.find(p=>p.id===5);
   const imgSrc = giftProd ? window.CFG.imgBase + giftProd.img : null;
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'340px',width:'100%',padding:'24px',textAlign:'center'}}>
         <div className="gold-text font-bold mb-3" style={{fontSize:'14px'}}>{L.gift.title}</div>
         <p className="text-white mb-2" style={{fontSize:'13px',lineHeight:'1.6'}}>
@@ -3111,7 +3159,7 @@ function WineClubSignupStep({form,ship,lang,onBack}){
               <div key={tier} className="border gold-border rounded p-4" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'12px',flexWrap:'wrap'}}>
                 <div>
                   <div className="gold-text font-bold uppercase" style={{fontSize:'14px'}}>{t.label} · {L.club.tierBottles(t.bottles)}</div>
-                  <div className="text-gray-400 mt-1" style={{fontSize:'11px'}}>
+                  <div className="text-gray-400 mt-1" style={{fontSize:'13.5px'}}>
                     {L.club.box} €{prices[tier].toFixed(2)} + {L.club.shipping} €{shippingCost.toFixed(2)}
                   </div>
                   <div className="font-bold mt-1" style={{fontSize:'13px'}}>{L.club.total}: €{total.toFixed(2)}</div>
@@ -3439,14 +3487,14 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
       {pendingBottlePromo && <PromoBottlePicker promo={pendingBottlePromo} products={products} blocked={caBlock}
         onConfirm={confirmBottlePicker} onCancel={()=>setPendingBottlePromo(null)} lang={lang}/>}
       {showOrderPopup&&(
-        <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.88)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+        <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
           <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'380px',width:'100%',padding:'28px',textAlign:'center'}}>
             <div style={{fontSize:'2.5rem',marginBottom:'12px'}}>🍷</div>
             <h2 className="gold-text font-bold mb-3" style={{fontSize:'17px',letterSpacing:'0.04em'}}>{L.catalog.orderPopup.thanks}<br/>{L.catalog.orderPopup.brand}</h2>
             <p className="text-gray-300 mb-4" style={{fontSize:'12px',lineHeight:'1.8'}}>
               {L.catalog.orderPopup.completed}
             </p>
-            <p className="gold-text mb-4" style={{fontSize:'11px',fontStyle:'italic'}}>
+            <p className="gold-text mb-4" style={{fontSize:'13.5px',fontStyle:'italic'}}>
               {!isVendita&&noRate ? L.catalog.orderPopup.choosePaymentQuote : L.catalog.orderPopup.choosePayment}
             </p>
             {isVendita
@@ -3460,12 +3508,12 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
                 : <div style={{display:'flex',gap:'8px',marginBottom:'8px'}}>
                     <button onClick={()=>{setShowOrderPopup(false);onStripe('card');}}
                       className="flex-1 p-3 rounded font-bold uppercase transition"
-                      style={{fontSize:'11px',background:'#635BFF',color:'#fff',border:'none'}}>
+                      style={{fontSize:'13.5px',background:'#635BFF',color:'#fff',border:'none'}}>
                       {L.catalog.orderPopup.payCard}
                     </button>
                     <button onClick={()=>{setShowOrderPopup(false);onStripe('paypal');}}
                       className="flex-1 p-3 rounded font-bold uppercase transition"
-                      style={{fontSize:'11px',background:'#003087',color:'#fff',border:'none'}}>
+                      style={{fontSize:'13.5px',background:'#003087',color:'#fff',border:'none'}}>
                       {L.catalog.orderPopup.payPaypal}
                     </button>
                   </div>
@@ -3473,12 +3521,12 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
 
             <button onClick={()=>setShowOrderPopup(false)}
               className="w-full p-2 rounded border border-gray-700 text-gray-500 hover:border-gray-400 hover:text-gray-300 transition uppercase"
-              style={{fontSize:'11px'}}>{L.catalog.orderPopup.goBack}</button>
+              style={{fontSize:'13.5px'}}>{L.catalog.orderPopup.goBack}</button>
           </div>
         </div>
       )}
       {showDutyWarn && (
-        <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+        <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:1000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
           <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'380px',width:'100%',padding:'28px',textAlign:'center'}}>
             <div style={{fontSize:'2.5rem',marginBottom:'12px'}}>⚠️</div>
             <h2 className="gold-text font-bold uppercase mb-4" style={{fontSize:'15px',letterSpacing:'0.05em'}}>{L.dutyPopup.title}</h2>
@@ -3506,7 +3554,7 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
               <button key={t} onClick={()=>setTab(t)}
                 className={`px-2 py-1 rounded font-bold uppercase border transition
                   ${tabEff===t?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-                style={{fontSize:'10px'}}>
+                style={{fontSize:'12.5px'}}>
                 {CAT_LABEL[lang][t]}
               </button>))}
           </div>
@@ -3535,10 +3583,10 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
         </div>
 
         {/* ── Cart column ── */}
-        <div className={"cart-col bg-[#111] rounded border gold-border"+(cartOpen?" cart-open":"")} style={{padding:'8px'}}>
+        <div className={"cart-col bg-white rounded border gold-border"+(cartOpen?" cart-open":"")} style={{padding:'8px'}}>
           <div className="cart-mobilebar" onClick={()=>setCartOpen(true)}>
             <span className="gold-text font-bold" style={{fontSize:'14px'}}>{L.catalog.cartTitle}{totals.qty>0?' · '+totals.qty:''}</span>
-            <span className="font-bold" style={{fontSize:'15px',color:totals.qty>0?'#D4AF37':'#6b7280'}}>€{totals.final.toFixed(2)} ▲</span>
+            <span className="font-bold" style={{fontSize:'15px',color:totals.qty>0?'var(--gold)':'#6b7280'}}>€{totals.final.toFixed(2)} ▲</span>
           </div>
           <div className="cart-body">
           <div className="flex justify-between items-center border-b border-gray-800 pb-1 mb-2">
@@ -3546,7 +3594,7 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
             <div className="flex items-center gap-2">
             {cart.length>0&&<button onClick={doResetCart}
               className="border border-gray-600 text-gray-400 hover:border-red-500 hover:text-red-400 rounded transition"
-              style={{fontSize:'9px',padding:'2px 6px'}}>{L.catalog.reset}</button>}
+              style={{fontSize:'12px',padding:'2px 6px'}}>{L.catalog.reset}</button>}
             <button className="cart-close gold-border border rounded gold-text" onClick={()=>setCartOpen(false)}
               style={{fontSize:'13px',padding:'4px 12px'}}>▼ ✕</button>
             </div>
@@ -3577,7 +3625,7 @@ function LoginPopup({onClose,onLogin,onOpenCalc,onOpenPromo,onEnableClubTest}){
     } else { onClose(); }
   };
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.85)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'300px',width:'100%',padding:'28px',textAlign:'center'}}>
         <h2 className="gold-text font-bold mb-4" style={{fontSize:'16px'}}>Staff Login</h2>
         <input type="text" placeholder="Username" value={u} onChange={e=>setU(e.target.value)}
@@ -3644,7 +3692,7 @@ function WineClubCalculator({onClose}){
   const targetBottles = box ? WINECLUB_TIERS[box.tier].bottles : 0;
 
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.9)',zIndex:3000,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:3000,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'760px',width:'100%',maxHeight:'92vh',display:'flex',flexDirection:'column'}}>
         <div className="flex justify-between items-center p-4 border-b border-[#D4AF37]">
           <h2 className="gold-text font-bold uppercase tracking-widest" style={{fontSize:'14px'}}>🍷 Wine Club</h2>
@@ -3655,7 +3703,7 @@ function WineClubCalculator({onClose}){
             <button key={v} onClick={()=>setView(v)}
               className={`px-3 py-1 rounded border font-bold uppercase transition
                 ${view===v?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-              style={{fontSize:'10px'}}>{l}</button>
+              style={{fontSize:'12.5px'}}>{l}</button>
           ))}
         </div>
 
@@ -3663,18 +3711,18 @@ function WineClubCalculator({onClose}){
 
         {view==='calc' && <div style={{display:'flex',flex:1,minHeight:0,overflow:'hidden'}}>
           {/* Lista box salvati */}
-          <div style={{width:'190px',borderRight:'1px solid #333',overflowY:'auto',padding:'10px',flexShrink:0}}>
-            <button onClick={addBox} className="w-full p-2 rounded gold-bg font-bold mb-3" style={{fontSize:'11px'}}>+ Nuovo box</button>
+          <div style={{width:'190px',borderRight:'1px solid var(--line)',overflowY:'auto',padding:'10px',flexShrink:0}}>
+            <button onClick={addBox} className="w-full p-2 rounded gold-bg font-bold mb-3" style={{fontSize:'13.5px'}}>+ Nuovo box</button>
             {boxes.map(b=>(
               <div key={b.id} onClick={()=>setSelectedId(b.id)}
                 className={`rounded p-2 mb-2 cursor-pointer border ${b.id===selectedId?'gold-border bg-[#1a1a1a]':'border-gray-800 hover:border-gray-600'}`}>
-                <div className="font-bold text-gray-200 truncate" style={{fontSize:'11px'}}>{b.name||'(senza nome)'}</div>
-                <div className="text-gray-500" style={{fontSize:'10px'}}>{WINECLUB_TIERS[b.tier].label} · {b.entries.reduce((s,e)=>s+(Number(e.qty)||0),0)} bott.</div>
+                <div className="font-bold text-gray-200 truncate" style={{fontSize:'13.5px'}}>{b.name||'(senza nome)'}</div>
+                <div className="text-gray-500" style={{fontSize:'12.5px'}}>{WINECLUB_TIERS[b.tier].label} · {b.entries.reduce((s,e)=>s+(Number(e.qty)||0),0)} bott.</div>
                 <button onClick={(e)=>{e.stopPropagation();deleteBox(b.id);}}
-                  className="text-red-400 hover:text-red-300 mt-1" style={{fontSize:'9px'}}>✕ elimina</button>
+                  className="text-red-400 hover:text-red-300 mt-1" style={{fontSize:'12px'}}>✕ elimina</button>
               </div>
             ))}
-            {boxes.length===0&&<p className="text-gray-500 italic text-center" style={{fontSize:'11px'}}>Nessun box salvato</p>}
+            {boxes.length===0&&<p className="text-gray-500 italic text-center" style={{fontSize:'13.5px'}}>Nessun box salvato</p>}
           </div>
 
           {/* Editor box selezionato */}
@@ -3683,45 +3731,45 @@ function WineClubCalculator({onClose}){
               ? <p className="text-gray-500 italic text-center" style={{fontSize:'12px'}}>Crea un nuovo box per iniziare</p>
               : <>
                 <div className="mb-3">
-                  <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Nome box</label>
+                  <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Nome box</label>
                   <input value={box.name} onChange={e=>updateBox({name:e.target.value})}
                     className="w-full p-2 rounded" style={{fontSize:'12px'}}/>
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Tier</label>
+                  <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Tier</label>
                   <div style={{display:'flex',gap:'6px'}}>
                     {Object.keys(WINECLUB_TIERS).map(t=>(
                       <button key={t} onClick={()=>updateBox({tier:t})}
                         className={`flex-1 p-2 rounded border font-bold uppercase transition
                           ${box.tier===t?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-                        style={{fontSize:'10px'}}>
+                        style={{fontSize:'12.5px'}}>
                         {WINECLUB_TIERS[t].label}<br/>{WINECLUB_TIERS[t].bottles} bott.
                       </button>
                     ))}
                   </div>
                   {totalBottles!==targetBottles&&
-                    <p className="mt-1" style={{fontSize:'10px',color:'#facc15'}}>⚠️ {totalBottles} bottiglie inserite, il tier {WINECLUB_TIERS[box.tier].label} prevede {targetBottles}.</p>}
+                    <p className="mt-1" style={{fontSize:'12.5px',color:'var(--gold-btn)'}}>⚠️ {totalBottles} bottiglie inserite, il tier {WINECLUB_TIERS[box.tier].label} prevede {targetBottles}.</p>}
                 </div>
 
                 <div className="mb-3">
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-gray-400" style={{fontSize:'10px'}}>Vini nel box</label>
-                    <button onClick={addEntry} className="px-2 py-1 rounded border gold-border gold-text" style={{fontSize:'10px'}}>+ Aggiungi vino</button>
+                    <label className="text-gray-400" style={{fontSize:'12.5px'}}>Vini nel box</label>
+                    <button onClick={addEntry} className="px-2 py-1 rounded border gold-border gold-text" style={{fontSize:'12.5px'}}>+ Aggiungi vino</button>
                   </div>
                   <div style={{display:'flex',flexDirection:'column',gap:'6px'}}>
                     {box.entries.map(e=>(
                       <div key={e.id} className="bg-[#1a1a1a] rounded p-2" style={{display:'grid',gridTemplateColumns:'1.2fr 1.4fr 0.7fr 0.5fr auto',gap:'6px',alignItems:'center'}}>
                         <input placeholder="Cantina" value={e.winery} onChange={ev=>updateEntry(e.id,{winery:ev.target.value})}
-                          className="p-1 rounded" style={{fontSize:'11px'}}/>
+                          className="p-1 rounded" style={{fontSize:'13.5px'}}/>
                         <input placeholder="Vino" value={e.wine} onChange={ev=>updateEntry(e.id,{wine:ev.target.value})}
-                          className="p-1 rounded" style={{fontSize:'11px'}}/>
+                          className="p-1 rounded" style={{fontSize:'13.5px'}}/>
                         <input type="number" step="0.01" placeholder="€/bott." value={e.costPerBottle}
                           onChange={ev=>updateEntry(e.id,{costPerBottle:ev.target.value})}
-                          className="p-1 rounded" style={{fontSize:'11px'}}/>
+                          className="p-1 rounded" style={{fontSize:'13.5px'}}/>
                         <input type="number" placeholder="Qty" value={e.qty}
                           onChange={ev=>updateEntry(e.id,{qty:ev.target.value})}
-                          className="p-1 rounded" style={{fontSize:'11px'}}/>
+                          className="p-1 rounded" style={{fontSize:'13.5px'}}/>
                         <button onClick={()=>removeEntry(e.id)} className="text-red-400 hover:text-red-300 font-bold" style={{fontSize:'14px'}}>✕</button>
                       </div>
                     ))}
@@ -3730,18 +3778,18 @@ function WineClubCalculator({onClose}){
 
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   <div>
-                    <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Spedizione interna totale (€)</label>
+                    <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Spedizione interna totale (€)</label>
                     <input type="number" step="0.01" value={box.inboundShipping}
                       onChange={e=>updateBox({inboundShipping:e.target.value})}
                       className="w-full p-2 rounded" style={{fontSize:'12px'}}/>
-                    <p className="text-gray-600 mt-1" style={{fontSize:'9px'}}>Costo per portare tutte le bottiglie di questo box a casa vostra</p>
+                    <p className="text-gray-600 mt-1" style={{fontSize:'12px'}}>Costo per portare tutte le bottiglie di questo box a casa vostra</p>
                   </div>
                   <div>
-                    <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Prezzo di vendita del box (€)</label>
+                    <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Prezzo di vendita del box (€)</label>
                     <input type="number" step="0.01" value={box.salePrice}
                       onChange={e=>updateBox({salePrice:e.target.value})}
                       className="w-full p-2 rounded" style={{fontSize:'12px'}}/>
-                    <p className="text-gray-600 mt-1" style={{fontSize:'9px'}}>Quanto pagherà il cliente per questo box (spedizione al cliente esclusa)</p>
+                    <p className="text-gray-600 mt-1" style={{fontSize:'12px'}}>Quanto pagherà il cliente per questo box (spedizione al cliente esclusa)</p>
                   </div>
                 </div>
 
@@ -3814,10 +3862,10 @@ function ClubPricingPanel(){
 
   return(
     <div style={{flex:1,overflowY:'auto',padding:'14px'}}>
-      <p className="text-gray-400 mb-4" style={{fontSize:'11px',lineHeight:'1.6'}}>
+      <p className="text-gray-400 mb-4" style={{fontSize:'13.5px',lineHeight:'1.6'}}>
         Prezzo del pacco (senza spedizione — calcolata a parte in base al paese del cliente, come nel negozio). {prices&&<>Attuali: Entry €{prices.entry} · Core €{prices.core} · Reserve €{prices.reserve}.</>}
       </p>
-      {loading&&<p className="text-gray-500 italic" style={{fontSize:'11px'}}>Caricamento…</p>}
+      {loading&&<p className="text-gray-500 italic" style={{fontSize:'13.5px'}}>Caricamento…</p>}
 
       {!adminKey ? (
         <div>
@@ -3831,10 +3879,10 @@ function ClubPricingPanel(){
         </div>
       ) : (
         <form onSubmit={savePrices}>
-          {msg&&<p className="mb-3" style={{fontSize:'11px',color:msg.startsWith('✅')?'#4ade80':'#f87171'}}>{msg}</p>}
+          {msg&&<p className="mb-3" style={{fontSize:'13.5px',color:msg.startsWith('✅')?'#15803d':'#b91c1c'}}>{msg}</p>}
           {Object.keys(WINECLUB_TIERS).map(t=>(
             <div key={t} className="mb-3">
-              <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>{WINECLUB_TIERS[t].label} ({WINECLUB_TIERS[t].bottles} bottiglie) — €</label>
+              <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>{WINECLUB_TIERS[t].label} ({WINECLUB_TIERS[t].bottles} bottiglie) — €</label>
               <input type="number" step="0.01" min="0" value={form[t]}
                 onChange={e=>setForm(f=>({...f,[t]:e.target.value}))}
                 className="w-full p-2 rounded" style={{fontSize:'12px'}} required/>
@@ -3867,7 +3915,7 @@ function PromoBottlePicker({promo,products,blocked,onConfirm,onCancel,lang}){
   };
 
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.9)',zIndex:2500,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:2500,display:'flex',alignItems:'center',justifyContent:'center',padding:'16px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'440px',width:'100%',maxHeight:'85vh',display:'flex',flexDirection:'column'}}>
         <div className="flex justify-between items-center p-4 border-b border-[#D4AF37]">
           <h2 className="gold-text font-bold uppercase tracking-widest" style={{fontSize:'13px'}}>{L.cart.promo.pickTitle(promo.bottles)}</h2>
@@ -3886,7 +3934,7 @@ function PromoBottlePicker({promo,products,blocked,onConfirm,onCancel,lang}){
                     return(
                       <div key={p.id} className="bg-[#1a1a1a] rounded border border-gray-800 text-center" style={{padding:'6px'}}>
                         {src&&<img src={src} alt={pName(p,lang)} style={{width:'100%',height:'70px',objectFit:'cover',borderRadius:'4px'}}/>}
-                        <p className="font-bold text-gray-200 leading-tight" style={{fontSize:'9px',margin:'4px 0'}}>{pName(p,lang)}</p>
+                        <p className="font-bold text-gray-200 leading-tight" style={{fontSize:'12px',margin:'4px 0'}}>{pName(p,lang)}</p>
                         <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}>
                           <button onClick={()=>dec(p)} disabled={!q} className="w-6 h-6 bg-gray-800 rounded font-bold text-sm disabled:opacity-30">−</button>
                           <span className="gold-text font-bold" style={{fontSize:'12px'}}>{q}</span>
@@ -3898,7 +3946,7 @@ function PromoBottlePicker({promo,products,blocked,onConfirm,onCancel,lang}){
                 </div>
               </div>
               <div className="p-4 border-t border-gray-800">
-                <p className="text-center mb-3" style={{fontSize:'11px',color:total===promo.bottles?'#4ade80':'#9ca3af'}}>{L.cart.promo.pickCount(total,promo.bottles)}</p>
+                <p className="text-center mb-3" style={{fontSize:'13.5px',color:total===promo.bottles?'#15803d':'var(--muted)'}}>{L.cart.promo.pickCount(total,promo.bottles)}</p>
                 <button onClick={confirm} disabled={total!==promo.bottles}
                   className={`w-full p-3 rounded font-bold uppercase transition ${total===promo.bottles?'gold-bg hover:bg-yellow-600':'bg-gray-800 text-gray-500 cursor-not-allowed'}`}
                   style={{fontSize:'12px'}}>{L.cart.promo.pickConfirm}</button>
@@ -3971,7 +4019,7 @@ function PromoManager({onClose}){
   const deletePromo  = async (p)=>{ if(!window.confirm('Eliminare la promo "'+p.code+'"?')) return; await call(adminKey,'delete',{code:p.code}); loadList(adminKey); };
 
   return(
-    <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.9)',zIndex:3000,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}}>
+    <div style={{position:'fixed',inset:0,background:'rgba(43,38,34,0.62)',zIndex:3000,display:'flex',alignItems:'center',justifyContent:'center',padding:'12px'}}>
       <div className="bg-dark border gold-border rounded-lg shadow-xl" style={{maxWidth:'640px',width:'100%',maxHeight:'92vh',display:'flex',flexDirection:'column'}}>
         <div className="flex justify-between items-center p-4 border-b border-[#D4AF37]">
           <h2 className="gold-text font-bold uppercase tracking-widest" style={{fontSize:'14px'}}>🎟️ Promo</h2>
@@ -3988,23 +4036,23 @@ function PromoManager({onClose}){
                   className="flex-1 p-2 rounded" style={{fontSize:'12px',WebkitTextSecurity:'disc'}} placeholder="Chiave server"/>
                 <button onClick={unlockWithKey} className="px-4 rounded gold-bg font-bold" style={{fontSize:'12px'}}>Sblocca</button>
               </div>
-              {msg&&<p className="mt-2" style={{fontSize:'11px',color:'#f87171'}}>{msg}</p>}
+              {msg&&<p className="mt-2" style={{fontSize:'13.5px',color:'#b91c1c'}}>{msg}</p>}
             </div>
           ) : (
             <>
-              {msg&&<p className="mb-3" style={{fontSize:'11px',color:msg.startsWith('✅')?'#4ade80':'#f87171'}}>{msg}</p>}
+              {msg&&<p className="mb-3" style={{fontSize:'13.5px',color:msg.startsWith('✅')?'#15803d':'#b91c1c'}}>{msg}</p>}
 
               {/* Lista promo */}
               <div className="mb-5">
-                <h3 className="text-gray-400 uppercase mb-2" style={{fontSize:'10px',letterSpacing:'0.05em'}}>Promo salvate</h3>
-                {loading&&<p className="text-gray-500 italic" style={{fontSize:'11px'}}>Caricamento…</p>}
-                {!loading&&promos.length===0&&<p className="text-gray-500 italic" style={{fontSize:'11px'}}>Nessuna promo creata.</p>}
+                <h3 className="text-gray-400 uppercase mb-2" style={{fontSize:'12.5px',letterSpacing:'0.05em'}}>Promo salvate</h3>
+                {loading&&<p className="text-gray-500 italic" style={{fontSize:'13.5px'}}>Caricamento…</p>}
+                {!loading&&promos.length===0&&<p className="text-gray-500 italic" style={{fontSize:'13.5px'}}>Nessuna promo creata.</p>}
                 <div style={{display:'flex',flexDirection:'column',gap:'6px'}}>
                   {promos.map(p=>(
                     <div key={p.code} className="bg-[#1a1a1a] rounded p-2" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:'8px'}}>
                       <div style={{minWidth:0}}>
                         <div className="font-bold gold-text" style={{fontSize:'12px'}}>{p.code}</div>
-                        <div className="text-gray-400" style={{fontSize:'10px'}}>
+                        <div className="text-gray-400" style={{fontSize:'12.5px'}}>
                           {p.type==='percent'?('-'+p.percent+'%'):(p.bottles+' bottiglia/e omaggio')}
                           {' · '}{p.mode==='recurring'?'ricorrente':'singolo'}
                           {' · usi: '}{p.usesCount||0}{p.maxUses!=null?('/'+p.maxUses):''}
@@ -4014,7 +4062,7 @@ function PromoManager({onClose}){
                       <div style={{display:'flex',gap:'6px',flexShrink:0}}>
                         <button onClick={()=>toggleActive(p)}
                           className={`px-2 py-1 rounded border font-bold uppercase ${p.active?'border-green-600 text-green-400':'border-gray-600 text-gray-500'}`}
-                          style={{fontSize:'9px'}}>{p.active?'Attiva':'Disattiva'}</button>
+                          style={{fontSize:'12px'}}>{p.active?'Attiva':'Disattiva'}</button>
                         <button onClick={()=>deletePromo(p)} className="text-red-400 hover:text-red-300 font-bold" style={{fontSize:'13px'}}>✕</button>
                       </div>
                     </div>
@@ -4024,52 +4072,52 @@ function PromoManager({onClose}){
 
               {/* Crea/aggiorna */}
               <form onSubmit={submitPromo} className="border-t border-gray-800 pt-4">
-                <h3 className="text-gray-400 uppercase mb-2" style={{fontSize:'10px',letterSpacing:'0.05em'}}>Crea / aggiorna promo</h3>
+                <h3 className="text-gray-400 uppercase mb-2" style={{fontSize:'12.5px',letterSpacing:'0.05em'}}>Crea / aggiorna promo</h3>
                 <div className="mb-3">
-                  <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Codice</label>
+                  <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Codice</label>
                   <input value={form.code} onChange={e=>setForm(f=>({...f,code:e.target.value.toUpperCase()}))}
                     className="w-full p-2 rounded uppercase" style={{fontSize:'12px'}} placeholder="ES. ESTATE10" required/>
                 </div>
 
                 <div className="mb-3">
-                  <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Tipo</label>
+                  <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Tipo</label>
                   <div style={{display:'flex',gap:'6px'}}>
                     {[['percent','Sconto %'],['bottles','Bottiglie omaggio']].map(([v,l])=>(
                       <button key={v} type="button" onClick={()=>setForm(f=>({...f,type:v}))}
                         className={`flex-1 p-2 rounded border font-bold uppercase transition
                           ${form.type===v?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-                        style={{fontSize:'10px'}}>{l}</button>
+                        style={{fontSize:'12.5px'}}>{l}</button>
                     ))}
                   </div>
                 </div>
 
                 {form.type==='percent'
                   ? <div className="mb-3">
-                      <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Percentuale di sconto</label>
+                      <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Percentuale di sconto</label>
                       <input type="number" min="1" max="100" value={form.percent}
                         onChange={e=>setForm(f=>({...f,percent:e.target.value}))}
                         className="w-full p-2 rounded" style={{fontSize:'12px'}}/>
                     </div>
                   : <div className="mb-3">
-                      <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Numero bottiglie omaggio</label>
+                      <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Numero bottiglie omaggio</label>
                       <div style={{display:'flex',gap:'6px'}}>
                         {[1,2,3].map(n=>(
                           <button key={n} type="button" onClick={()=>setForm(f=>({...f,bottles:n}))}
                             className={`flex-1 p-2 rounded border font-bold ${Number(form.bottles)===n?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-                            style={{fontSize:'11px'}}>{n}</button>
+                            style={{fontSize:'13.5px'}}>{n}</button>
                         ))}
                       </div>
-                      <p className="text-gray-600 mt-1" style={{fontSize:'9px'}}>Il cliente scieglierà i vini al momento del riscatto, fino al numero indicato.</p>
+                      <p className="text-gray-600 mt-1" style={{fontSize:'12px'}}>Il cliente scieglierà i vini al momento del riscatto, fino al numero indicato.</p>
                     </div>}
 
                 <div className="mb-3">
-                  <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Utilizzo</label>
+                  <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Utilizzo</label>
                   <div style={{display:'flex',gap:'6px'}}>
                     {[['single','Singolo (1 uso)'],['recurring','Ricorrente']].map(([v,l])=>(
                       <button key={v} type="button" onClick={()=>setForm(f=>({...f,mode:v}))}
                         className={`flex-1 p-2 rounded border font-bold uppercase transition
                           ${form.mode===v?'gold-bg border-[#D4AF37]':'border-gray-700 text-gray-400 hover:border-[#D4AF37]'}`}
-                        style={{fontSize:'10px'}}>{l}</button>
+                        style={{fontSize:'12.5px'}}>{l}</button>
                     ))}
                   </div>
                 </div>
@@ -4077,13 +4125,13 @@ function PromoManager({onClose}){
                 {form.mode==='recurring'&&(
                   <div className="grid grid-cols-2 gap-3 mb-3">
                     <div>
-                      <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Tetto utilizzi (opzionale)</label>
+                      <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Tetto utilizzi (opzionale)</label>
                       <input type="number" min="1" value={form.maxUses}
                         onChange={e=>setForm(f=>({...f,maxUses:e.target.value}))}
                         className="w-full p-2 rounded" style={{fontSize:'12px'}} placeholder="illimitato"/>
                     </div>
                     <div>
-                      <label className="block text-gray-400 mb-1" style={{fontSize:'10px'}}>Scadenza (opzionale)</label>
+                      <label className="block text-gray-400 mb-1" style={{fontSize:'12.5px'}}>Scadenza (opzionale)</label>
                       <input type="date" value={form.expiresAt}
                         onChange={e=>setForm(f=>({...f,expiresAt:e.target.value}))}
                         className="w-full p-2 rounded" style={{fontSize:'12px'}}/>

@@ -4413,6 +4413,97 @@
     ]
    }
   },
+  "46": {
+   "kind": "spirit",
+   "origin": "ITALIA",
+   "maker": "Arribal srl\nLoc. Fosci 25/F · 53036 Poggibonsi (SI) · Italia",
+   "allergens": [
+    "glutine"
+   ],
+   "ean": "8032610050726",
+   "nutrition_per": "ml",
+   "volume_ml": 330,
+   "abv": "5",
+   "ingredients": {
+    "it": "Acqua, malto d'**orzo**, luppolo, lievito",
+    "en": "Water, **barley** malt, hops, yeast",
+    "de": "Wasser, **Gersten**malz, Hopfen, Hefe",
+    "fr": "Eau, malt d'**orge**, houblon, levure",
+    "es": "Agua, malta de **cebada**, lúpulo, levadura"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "GL 72",
+      "item": "Bottiglia",
+      "type": "Vetro",
+      "use": "Raccolta vetro"
+     },
+     {
+      "code": "FE 40",
+      "item": "Tappo",
+      "type": "Acciaio",
+      "use": "Raccolta acciaio"
+     }
+    ],
+    "en": [
+     {
+      "code": "GL 72",
+      "item": "Bottle",
+      "type": "Glass",
+      "use": "Glass collection"
+     },
+     {
+      "code": "FE 40",
+      "item": "Cap",
+      "type": "Steel",
+      "use": "Steel collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "GL 72",
+      "item": "Flasche",
+      "type": "Glas",
+      "use": "Altglasentsorgung"
+     },
+     {
+      "code": "FE 40",
+      "item": "Verschluss",
+      "type": "Stahl",
+      "use": "Stahlsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "GL 72",
+      "item": "Bouteille",
+      "type": "Verre",
+      "use": "Collecte du verre"
+     },
+     {
+      "code": "FE 40",
+      "item": "Bouchon",
+      "type": "Acier",
+      "use": "Collecte de l’acier"
+     }
+    ],
+    "es": [
+     {
+      "code": "GL 72",
+      "item": "Botella",
+      "type": "Vidrio",
+      "use": "Recogida de vidrio"
+     },
+     {
+      "code": "FE 40",
+      "item": "Tapón",
+      "type": "Acero",
+      "use": "Recogida de acero"
+     }
+    ]
+   }
+  },
   "47": {
    "kind": "food",
    "allergens": [
