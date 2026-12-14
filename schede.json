@@ -2347,7 +2347,13 @@
    "nutrition_per": "ml",
    "volume_ml": 700,
    "abv": "43",
-   "ingredients": {},
+   "ingredients": {
+    "it": "Alcool da distillazione di vinacce di Chianti",
+    "en": "Alcohol from distillation of Chianti grape pomace",
+    "de": "Alkohol aus der Destillation von Chianti-Trestern",
+    "fr": "Alcool issu de la distillation de marcs de raisin du Chianti",
+    "es": "Alcohol de la destilación de orujo de uva del Chianti"
+   },
    "packaging": {
     "it": [
      {
@@ -2459,7 +2465,13 @@
    "nutrition_per": "ml",
    "volume_ml": 500,
    "abv": "43",
-   "ingredients": {},
+   "ingredients": {
+    "it": "Alcool da distillazione di vinacce di Chianti invecchiate in piccole botti di legno",
+    "en": "Alcohol from distillation of Chianti grape pomace aged in small wooden barrels",
+    "de": "Alkohol aus der Destillation von Chianti-Trestern, gereift in kleinen Holzfässern",
+    "fr": "Alcool issu de la distillation de marcs de raisin du Chianti vieillis en petits fûts de bois",
+    "es": "Alcohol de la destilación de orujo de uva del Chianti envejecido en pequeños barriles de madera"
+   },
    "packaging": {
     "it": [
      {
@@ -4531,6 +4543,76 @@
     "fiber": "11.6",
     "protein": "15",
     "salt": "0"
+   },
+   "packaging": {
+    "it": [
+     {
+      "code": "07",
+      "item": "Busta",
+      "type": "Plastica",
+      "use": "Raccolta plastica"
+     }
+    ],
+    "en": [
+     {
+      "code": "07",
+      "item": "Bag",
+      "type": "Plastic",
+      "use": "Plastic collection"
+     }
+    ],
+    "de": [
+     {
+      "code": "07",
+      "item": "Beutel",
+      "type": "Kunststoff",
+      "use": "Kunststoffsammlung"
+     }
+    ],
+    "fr": [
+     {
+      "code": "07",
+      "item": "Sachet",
+      "type": "Plastique",
+      "use": "Collecte des plastiques"
+     }
+    ],
+    "es": [
+     {
+      "code": "07",
+      "item": "Bolsa",
+      "type": "Plástico",
+      "use": "Recogida de plástico"
+     }
+    ]
+   }
+  },
+  "48": {
+   "kind": "food",
+   "origin": "ITALIA",
+   "maker": "Amiata Bio\nLoc. Valletta, Via Saragiolo 135 · 53025 Piancastagnaio (SI) · Italia",
+   "grown_in": "ITALIA",
+   "milled_in": "ITALIA",
+   "ean": "8032610050849",
+   "nutrition_per": "g",
+   "weight_g": 500,
+   "ingredients": {
+    "it": "Castagne",
+    "en": "Chestnuts",
+    "de": "Kastanien",
+    "fr": "Châtaignes",
+    "es": "Castañas"
+   },
+   "nutrition": {
+    "kcal": "372",
+    "kj": "1570",
+    "fat": "3.6",
+    "sat": "0.6",
+    "carb": "74",
+    "sugars": "24",
+    "fiber": "9.4",
+    "protein": "6.3",
+    "salt": "0.01"
    },
    "packaging": {
     "it": [

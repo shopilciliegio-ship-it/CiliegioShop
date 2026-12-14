@@ -585,6 +585,17 @@ const QTY_TIERS   = [6,12,18,24,30,36,42,48,54,60]; // tolto lo scaglione da 3 (
 const OIL_WEIGHTS = {20:0.5, 21:0.75, 22:1.5, 23:2.0, 24:4.0, 25:6.0};
 const isWineI=(i)=>i.id!=='5_gift'&&(i.category==='WINE'||i.category==='SPARKLING'); // l'omaggio 11+1 conta solo vino/spumante
 function slotOf(id){ const w=OIL_WEIGHTS[id==='5_gift'?5:id]; return w? w/1.5 : 1; } // slot frazionari per mostrare il prezzo (1 slot = 1,5 kg)
+// Testi della spedizione inclusa (v130: seguono la lingua scelta in alto, non la nazionalita')
+const INCL_TXT = {
+  en:{card1:(c)=>`shipping to ${c} included`, card2:'(min. order 6 bottles)', offer:(c)=>`shipping to ${c} included`, cart:(c)=>`✔ Shipping to ${c==='USA'?'the USA':c} is INCLUDED in the prices · Minimum order: 6 bottles (6, 12, 18…)`, disc:'Discount', prod:(n)=>`${n===1?'product':'products'}`, slot:(n)=>`${n===1?'slot':'slots'}`, addP:(n,w)=>`Add ${n} ${w}`, addO:(n,w)=>`Add ${n} more oil ${w}`},
+  it:{card1:(c)=>`spedizione inclusa · ${c}`, card2:'(ordine min. 6 bottiglie)', offer:(c)=>`spedizione inclusa · ${c}`, cart:(c)=>`✔ Spedizione inclusa nei prezzi (${c}) · Ordine minimo: 6 bottiglie (6, 12, 18…)`, disc:'Sconto', prod:(n)=>`${n===1?'prodotto':'prodotti'}`, slot:(n)=>`${n===1?'slot':'slot'}`, addP:(n,w)=>`Aggiungi ${n} ${w}`, addO:(n,w)=>`Aggiungi altri ${n} ${w} olio`},
+  de:{card1:(c)=>`Versand inklusive · ${c}`, card2:'(Mindestbestellung 6 Flaschen)', offer:(c)=>`Versand inklusive · ${c}`, cart:(c)=>`✔ Versand (${c}) ist in den Preisen ENTHALTEN · Mindestbestellung: 6 Flaschen (6, 12, 18…)`, disc:'Rabatt', prod:(n)=>`${n===1?'Produkt':'Produkte'}`, slot:(n)=>'Slots', addP:(n,w)=>`${n} ${w} hinzufügen`, addO:(n,w)=>`Noch ${n} Öl-${w} hinzufügen`},
+  fr:{card1:(c)=>`livraison incluse · ${c}`, card2:'(commande min. 6 bouteilles)', offer:(c)=>`livraison incluse · ${c}`, cart:(c)=>`✔ Livraison (${c}) INCLUSE dans les prix · Commande minimum : 6 bouteilles (6, 12, 18…)`, disc:'Remise', prod:(n)=>`${n===1?'produit':'produits'}`, slot:(n)=>`${n===1?'emplacement':'emplacements'}`, addP:(n,w)=>`Ajoutez ${n} ${w}`, addO:(n,w)=>`Ajoutez encore ${n} ${w} huile`},
+  es:{card1:(c)=>`envío incluido · ${c}`, card2:'(pedido mín. 6 botellas)', offer:(c)=>`envío incluido · ${c}`, cart:(c)=>`✔ Envío (${c}) INCLUIDO en los precios · Pedido mínimo: 6 botellas (6, 12, 18…)`, disc:'Descuento', prod:(n)=>`${n===1?'producto':'productos'}`, slot:(n)=>`${n===1?'hueco':'huecos'}`, addP:(n,w)=>`Añade ${n} ${w}`, addO:(n,w)=>`Añade ${n} ${w} más de aceite`}
+};
+function inclT(lang){ return INCL_TXT[lang]||INCL_TXT.en; }
+// Nome del paese nella lingua scelta (inglese: invariato; altre lingue: nomi dei paesi del browser)
+function inclC(lang){ const I=window.__INCL; if(!I) return ''; if(lang==='en') return I.cc; try{ return new Intl.DisplayNames([lang],{type:'region'}).of(I.code)||I.cc; }catch(e){ return I.cc; } }
 const UNIT_KG = 1.5;
 function effectiveUnits(item){
   const realId = item.id==='5_gift' ? 5 : item.id;
@@ -1765,7 +1776,7 @@ function App(){
   const itemShipPS = (c)=> (c.price>0 ? refPer(c.category==='WINE'||c.category==='SPARKLING') * slotOf(c.id) : 0);
   const dispShip = inclUS ? cart.reduce((t,c)=>t+itemShipPS(c)*c.qty,0) : 0;
   const hasOilI = cart.some(c=>c.price>0&&slotOf(c.id)!==1), hasWineI = cart.some(c=>c.price>0&&(c.category==='WINE'||c.category==='SPARKLING'));
-  window.__INCL = inclUS ? {on:true, cc:inclCC, hasOil:hasOilI, oilOnly:hasOilI&&!hasWineI, wine:refPer(true), other:refPer(false), dispShip, saving: shipQty>0?(dispShip-sc):0,
+  window.__INCL = inclUS ? {on:true, cc:inclCC, code:shipForm.natCode, hasOil:hasOilI, oilOnly:hasOilI&&!hasWineI, wine:refPer(true), other:refPer(false), dispShip, saving: shipQty>0?(dispShip-sc):0,
     ok: shipQty>=6 && shipQty%6===0, need: shipQty<6?6-shipQty:(6-shipQty%6)%6, shipQty, speed} : null;
   // Paesi con spedizione inclusa (minimo 6 bottiglie): la Selection da 3 bottiglie sparisce e la Medium diventa 'Base'. Italia e paesi senza tabella: offerte invariate.
   const offersEff = (inclUS&&Array.isArray(offers)) ? offers.filter(o=>o.id!=='sel_base').map(o=>o.id==='sel_medium'?{...o,name:'Ciliegio Selection Base',names:undefined}:o) : offers;
@@ -2032,7 +2043,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#2B2622",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.129</span>}
+                  :<span style={{color:"#2B2622",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.130</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -2687,7 +2698,7 @@ function OfferCard({offer,info,onAdd,blocked,lang}){
         <span className="gold-text font-bold" style={{fontSize:'16px'}}>€{(offer.price+shipInc).toFixed(2)}</span>
         <span className="text-gray-500" style={{fontSize:'13.5px',textDecoration:'line-through'}}>€{(info.list+shipInc).toFixed(2)}</span>
       </div>
-      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'11.5px',lineHeight:'1.1'}}>shipping to {window.__INCL.cc} included</p>}
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'11.5px',lineHeight:'1.1'}}>{inclT(lang).offer(inclC(lang))}</p>}
       <p className="text-gray-500" style={{fontSize:'11.5px',lineHeight:'1.2'}}>{T.note}</p>
       {blocked
         ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700 text-center" style={{fontSize:'12.5px',padding:'3px 0'}}>{L.product.notAvailable}</div>
@@ -2813,7 +2824,7 @@ function ProductCard({p,onAdd,blocked,lang}){
       <p className="font-bold leading-tight text-gray-200" style={{fontSize:'14.5px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
       <SchedaLink id={p.id} lang={lang}/>
       <p className="gold-text font-bold" style={{fontSize:'17px'}}>€{(p.price+(window.__INCL?((p.category==='WINE'||p.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(p.id):0)).toFixed(2)}</p>
-      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'12.5px',lineHeight:'1.25'}}>shipping to {window.__INCL.cc} included<br/>(min. order 6 bottles)</p>}
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'12.5px',lineHeight:'1.25'}}>{inclT(lang).card1(inclC(lang))}<br/>{inclT(lang).card2}</p>}
       {unavail
         ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'12.5px',padding:'3px 0'}}>{L.product.outOfStock}</div>
         :blocked
@@ -2926,18 +2937,18 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
 
       {/* Totals — always visible, pinned above Send button */}
       <div className="cart-send">
-      {window.__INCL&&<p className="text-center" style={{color:'#15803d',fontSize:'13.5px',margin:'6px 0 0'}}>✔ Shipping to {window.__INCL.cc==='USA'?'the USA':window.__INCL.cc} is INCLUDED in the prices · Minimum order: 6 bottles (6, 12, 18…)</p>}
+      {window.__INCL&&<p className="text-center" style={{color:'#15803d',fontSize:'13.5px',margin:'6px 0 0'}}>{inclT(lang).cart(inclC(lang))}</p>}
       <div className="border-t border-gray-800 pt-2" style={{fontSize:'13.5px'}}>
         <div className="flex justify-between text-gray-400"><span>{L.cart.products(totals.qty)}</span><span>€{(totals.prod+(window.__INCL?window.__INCL.dispShip:0)).toFixed(2)}</span></div>
         {totals.discount>0&&<div className="flex justify-between" style={{color:'#15803d'}}><span>{totals.sel?totals.sel.name+' (-'+totals.sel.pct.toFixed(1)+'%)':activePromo&&activePromo.type==='percent'?L.cart.promo.discountLabel(activePromo.code,activePromo.percent):L.cart.discount}</span><span>-€{totals.discount.toFixed(2)}</span></div>}
-        {window.__INCL&&window.__INCL.ok&&window.__INCL.saving>0.005&&<div className="flex justify-between" style={{color:'#15803d'}}><span>Discount ({window.__INCL.shipQty})</span><span>-€{window.__INCL.saving.toFixed(2)}</span></div>}
+        {window.__INCL&&window.__INCL.ok&&window.__INCL.saving>0.005&&<div className="flex justify-between" style={{color:'#15803d'}}><span>{inclT(lang).disc} ({window.__INCL.shipQty})</span><span>-€{window.__INCL.saving.toFixed(2)}</span></div>}
         {hasDuty&&<div className="flex justify-between text-gray-400"><span>{L.cart.duties}</span><span>€{totals.duty.toFixed(2)}</span></div>}
         {italyFreeShip
           ?<div className="flex justify-between" style={{color:'#15803d'}}><span>{L.cart.shipping}</span><span>{L.cart.freeShip}</span></div>
           :window.__INCL
             ?null
             :<div className="flex justify-between text-gray-400"><span>{L.cart.shipping}</span><span className="text-white"><span className="text-gray-300 mr-1" style={{fontSize:'12.5px'}}>{tierLabel(totals.shipQty,lang,natCode==='IT')}</span>€{totals.ship.toFixed(2)}</span></div>}
-        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#b91c1c',fontSize:'13.5px',marginTop:'2px'}}>{window.__INCL.oilOnly?`Add ${window.__INCL.need} more oil ${window.__INCL.need===1?'slot':'slots'}`:window.__INCL.hasOil?`Add ${window.__INCL.need} ${window.__INCL.need===1?'product':'products'} / ${window.__INCL.need} more oil ${window.__INCL.need===1?'slot':'slots'}`:`Add ${window.__INCL.need} ${window.__INCL.need===1?'product':'products'}`}</p>}
+        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#b91c1c',fontSize:'13.5px',marginTop:'2px'}}>{(()=>{const I=window.__INCL,T=inclT(lang),n=I.need;return I.oilOnly?T.addO(n,T.slot(n)):I.hasOil?T.addP(n,T.prod(n))+' / '+T.addO(n,T.slot(n)):T.addP(n,T.prod(n));})()}</p>}
         {!window.__INCL&&!italyFreeShip&&!totals.sel&&aRate&&!aRate.max_items&&(()=>{const h=shippingTierHint(totals.shipQty,natCode==='IT');return h>0?<p className="text-right" style={{color:'#1d4ed8',fontSize:'12.5px',marginTop:'2px'}}>{L.cart.addMoreItems(h)}</p>:null;})()}
         {totals.qty>0&&!aRate&&<p className="text-yellow-600 text-right" style={{fontSize:'12.5px'}}>{L.cart.noRate}</p>}
         <div className="flex justify-between font-bold gold-text border-t border-gray-800 pt-1 mt-1" style={{fontSize:'13px'}}>
