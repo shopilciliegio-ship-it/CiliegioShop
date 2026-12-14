@@ -132,6 +132,8 @@
     .prod-img-fallback { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:1.4rem; background:#1a1a1a; border-radius:3px; }
     /* Product grid: small on mobile, larger on desktop */
     .prod-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+    /* v132: nome prodotto elastico; scheda, prezzo e pulsante sempre in basso e alla stessa altezza */
+    .prod-name { min-height:4.8em; flex:1 1 auto; display:flex; align-items:center; justify-content:center; }
     @media (min-width: 768px) {
       .prod-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     }
@@ -146,8 +148,13 @@
       /* Cart: fixed height with internal scroll so Send button is always visible */
       .cart-col        { width:300px; flex-shrink:0; display:flex; flex-direction:column;
                          max-height:calc(var(--vh,1vh)*100 - 108px); position:sticky; top:8px; }
-      .cart-inner      { flex:1; overflow-y:auto; min-height:0; }
+      .cart-inner      { flex:1; overflow-y:auto; min-height:80px; }
       .cart-send       { flex-shrink:0; padding-top:8px; }
+      /* v131: il contenitore del carrello deve avere un'altezza vincolata, altrimenti con molti prodotti
+         la lista cresce senza scorrere e totali/pulsante ordine escono dallo schermo */
+      .cart-col        { overflow:hidden; }
+      .cart-body       { display:flex; flex-direction:column; flex:1; min-height:0; }
+      .cart-body > div:last-child { flex:1; min-height:0; }
     }
 
     /* MOBILE (<768px): top=products, bottom=cart — cart has fixed structure */
@@ -511,6 +518,8 @@ input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100
 const { useState, useEffect, useRef } = React;
 
 /* ── Constants ─────────────────────────────────────────────── */
+/* v134: telefono valido solo se, oltre al prefisso del paese, ci sono almeno 6 cifre */
+function validMobile(f){ const c=COUNTRIES.find(x=>x.code===f.natCode); const pd=c?c.prefix.replace(/\D/g,'').length:0; const d=String(f.mobile||'').replace(/\D/g,''); return d.length>=pd+6; }
 const COUNTRIES = [
   {name:'AUSTRALIA',      code:'AU', prefix:'+61',  flag:'🇦🇺'},
   {name:'AUSTRIA',        code:'AT', prefix:'+43',  flag:'🇦🇹'},
@@ -587,11 +596,11 @@ const isWineI=(i)=>i.id!=='5_gift'&&(i.category==='WINE'||i.category==='SPARKLIN
 function slotOf(id){ const w=OIL_WEIGHTS[id==='5_gift'?5:id]; return w? w/1.5 : 1; } // slot frazionari per mostrare il prezzo (1 slot = 1,5 kg)
 // Testi della spedizione inclusa (v130: seguono la lingua scelta in alto, non la nazionalita')
 const INCL_TXT = {
-  en:{card1:(c)=>`shipping to ${c} included`, card2:'(min. order 6 bottles)', offer:(c)=>`shipping to ${c} included`, cart:(c)=>`✔ Shipping to ${c==='USA'?'the USA':c} is INCLUDED in the prices · Minimum order: 6 bottles (6, 12, 18…)`, disc:'Discount', prod:(n)=>`${n===1?'product':'products'}`, slot:(n)=>`${n===1?'slot':'slots'}`, addP:(n,w)=>`Add ${n} ${w}`, addO:(n,w)=>`Add ${n} more oil ${w}`},
-  it:{card1:(c)=>`spedizione inclusa · ${c}`, card2:'(ordine min. 6 bottiglie)', offer:(c)=>`spedizione inclusa · ${c}`, cart:(c)=>`✔ Spedizione inclusa nei prezzi (${c}) · Ordine minimo: 6 bottiglie (6, 12, 18…)`, disc:'Sconto', prod:(n)=>`${n===1?'prodotto':'prodotti'}`, slot:(n)=>`${n===1?'slot':'slot'}`, addP:(n,w)=>`Aggiungi ${n} ${w}`, addO:(n,w)=>`Aggiungi altri ${n} ${w} olio`},
-  de:{card1:(c)=>`Versand inklusive · ${c}`, card2:'(Mindestbestellung 6 Flaschen)', offer:(c)=>`Versand inklusive · ${c}`, cart:(c)=>`✔ Versand (${c}) ist in den Preisen ENTHALTEN · Mindestbestellung: 6 Flaschen (6, 12, 18…)`, disc:'Rabatt', prod:(n)=>`${n===1?'Produkt':'Produkte'}`, slot:(n)=>'Slots', addP:(n,w)=>`${n} ${w} hinzufügen`, addO:(n,w)=>`Noch ${n} Öl-${w} hinzufügen`},
-  fr:{card1:(c)=>`livraison incluse · ${c}`, card2:'(commande min. 6 bouteilles)', offer:(c)=>`livraison incluse · ${c}`, cart:(c)=>`✔ Livraison (${c}) INCLUSE dans les prix · Commande minimum : 6 bouteilles (6, 12, 18…)`, disc:'Remise', prod:(n)=>`${n===1?'produit':'produits'}`, slot:(n)=>`${n===1?'emplacement':'emplacements'}`, addP:(n,w)=>`Ajoutez ${n} ${w}`, addO:(n,w)=>`Ajoutez encore ${n} ${w} huile`},
-  es:{card1:(c)=>`envío incluido · ${c}`, card2:'(pedido mín. 6 botellas)', offer:(c)=>`envío incluido · ${c}`, cart:(c)=>`✔ Envío (${c}) INCLUIDO en los precios · Pedido mínimo: 6 botellas (6, 12, 18…)`, disc:'Descuento', prod:(n)=>`${n===1?'producto':'productos'}`, slot:(n)=>`${n===1?'hueco':'huecos'}`, addP:(n,w)=>`Añade ${n} ${w}`, addO:(n,w)=>`Añade ${n} ${w} más de aceite`}
+  en:{card1:(c)=>`shipping to ${c} included`, card2:'(min. order 6 products)', offer:(c)=>`shipping to ${c} included`, cart:(c)=>`✔ Shipping to ${c==='USA'?'the USA':c} is INCLUDED in the prices · Minimum order: 6 products (6, 12, 18…)`, disc:'Discount', prod:(n)=>`${n===1?'product':'products'}`, slot:(n)=>`${n===1?'slot':'slots'}`, addP:(n,w)=>`Add ${n} ${w}`, addO:(n,w)=>`Add ${n} more oil ${w}`},
+  it:{card1:(c)=>`spedizione inclusa · ${c}`, card2:'(ordine min. 6 prodotti)', offer:(c)=>`spedizione inclusa · ${c}`, cart:(c)=>`✔ Spedizione inclusa nei prezzi (${c}) · Ordine minimo: 6 prodotti (6, 12, 18…)`, disc:'Sconto', prod:(n)=>`${n===1?'prodotto':'prodotti'}`, slot:(n)=>`${n===1?'slot':'slot'}`, addP:(n,w)=>`Aggiungi ${n} ${w}`, addO:(n,w)=>`Aggiungi altri ${n} ${w} olio`},
+  de:{card1:(c)=>`Versand inklusive · ${c}`, card2:'(Mindestbestellung 6 Produkte)', offer:(c)=>`Versand inklusive · ${c}`, cart:(c)=>`✔ Versand (${c}) ist in den Preisen ENTHALTEN · Mindestbestellung: 6 Produkte (6, 12, 18…)`, disc:'Rabatt', prod:(n)=>`${n===1?'Produkt':'Produkte'}`, slot:(n)=>'Slots', addP:(n,w)=>`${n} ${w} hinzufügen`, addO:(n,w)=>`Noch ${n} Öl-${w} hinzufügen`},
+  fr:{card1:(c)=>`livraison incluse · ${c}`, card2:'(commande min. 6 produits)', offer:(c)=>`livraison incluse · ${c}`, cart:(c)=>`✔ Livraison (${c}) INCLUSE dans les prix · Commande minimum : 6 produits (6, 12, 18…)`, disc:'Remise', prod:(n)=>`${n===1?'produit':'produits'}`, slot:(n)=>`${n===1?'emplacement':'emplacements'}`, addP:(n,w)=>`Ajoutez ${n} ${w}`, addO:(n,w)=>`Ajoutez encore ${n} ${w} huile`},
+  es:{card1:(c)=>`envío incluido · ${c}`, card2:'(pedido mín. 6 productos)', offer:(c)=>`envío incluido · ${c}`, cart:(c)=>`✔ Envío (${c}) INCLUIDO en los precios · Pedido mínimo: 6 productos (6, 12, 18…)`, disc:'Descuento', prod:(n)=>`${n===1?'producto':'productos'}`, slot:(n)=>`${n===1?'hueco':'huecos'}`, addP:(n,w)=>`Añade ${n} ${w}`, addO:(n,w)=>`Añade ${n} ${w} más de aceite`}
 };
 function inclT(lang){ return INCL_TXT[lang]||INCL_TXT.en; }
 // Nome del paese nella lingua scelta (inglese: invariato; altre lingue: nomi dei paesi del browser)
@@ -689,7 +698,7 @@ const I18N = {
     caWarn:{title:'Shipping Restriction',msg:'Please note that you cannot ship alcohol to your destination province or region!',btn:'I Understand'},
     dutyPopup:{title:'Important Notice',cancel:'Cancel',confirm:'I Understand — Send Order'},
     form:{
-      title:'Customer Registration', required:'all fields are required',
+      title:'Order details', required:'all fields are required', note:'Your details are used only to process and ship this order. No account is created.',
       nationality:'Nationality', nationalityPh:'Start typing country name…', noCountry:'No country found…', taxCode:'Tax code (Codice Fiscale)', taxCodePh:'16 characters',
       zip:'ZIP Code', zipHint:'(auto-fills city & region on blur)', zipPh:'Enter ZIP…', zipPhDisabled:'Select nationality first',
       firstName:'First Name', lastName:'Last Name',
@@ -764,6 +773,7 @@ const I18N = {
         sendWA:'📲 Send Order via WhatsApp', payCard:'💳 Pay by Card', payPaypal:'🅿️ PayPal (+5%)',
         sendQuote:'📩 Send Order Request (no payment)',
         goBack:'← Go Back',
+        marketing:'I would like to receive news and offers from Il Ciliegio / Siena Wine by email (optional). You can unsubscribe at any time.',
       },
       dutyWarn:{goBack:'← Go Back', understand:'I understand →'},
     },
@@ -807,7 +817,7 @@ const I18N = {
     caWarn:{title:'Restrizione di spedizione',msg:'Attenzione: non è possibile spedire alcolici nella tua provincia o regione di destinazione!',btn:'Ho capito'},
     dutyPopup:{title:'Avviso importante',cancel:'Annulla',confirm:"Ho capito — Invia l'ordine"},
     form:{
-      title:'Registrazione cliente', required:'tutti i campi sono obbligatori',
+      title:'Dati per l\'ordine', required:'tutti i campi sono obbligatori', note:'I tuoi dati servono solo a gestire e spedire questo ordine. Non viene creato alcun account.',
       nationality:'Nazionalità', nationalityPh:'Inizia a digitare il nome del paese…', noCountry:'Nessun paese trovato…', taxCode:'Codice Fiscale', taxCodePh:'16 caratteri',
       zip:'Codice postale', zipHint:'(compila automaticamente città e regione)', zipPh:'Inserisci il CAP…', zipPhDisabled:'Seleziona prima la nazionalità',
       firstName:'Nome', lastName:'Cognome',
@@ -882,6 +892,7 @@ const I18N = {
         sendWA:"📲 Invia l'ordine via WhatsApp", payCard:'💳 Paga con carta', payPaypal:'🅿️ PayPal (+5%)',
         sendQuote:"📩 Invia richiesta d'ordine (senza pagamento)",
         goBack:'← Torna indietro',
+        marketing:'Desidero ricevere novità e offerte di Il Ciliegio / Siena Wine via email (facoltativo). Puoi annullare l\'iscrizione in qualsiasi momento.',
       },
       dutyWarn:{goBack:'← Torna indietro', understand:'Ho capito →'},
     },
@@ -925,7 +936,7 @@ const I18N = {
     caWarn:{title:'Versandbeschränkung',msg:'Bitte beachten Sie, dass wir keinen Alkohol in Ihre Provinz oder Region versenden können!',btn:'Verstanden'},
     dutyPopup:{title:'Wichtiger Hinweis',cancel:'Abbrechen',confirm:'Verstanden — Bestellung senden'},
     form:{
-      title:'Kundenregistrierung', required:'alle Felder sind erforderlich',
+      title:'Bestelldaten', required:'alle Felder sind erforderlich', note:'Ihre Daten werden nur zur Abwicklung und zum Versand dieser Bestellung verwendet. Es wird kein Konto angelegt.',
       nationality:'Nationalität', nationalityPh:'Land eingeben…', noCountry:'Kein Land gefunden…', taxCode:'Steuernummer (Codice Fiscale)', taxCodePh:'16 Zeichen',
       zip:'Postleitzahl', zipHint:'(füllt Stadt & Region automatisch aus)', zipPh:'PLZ eingeben…', zipPhDisabled:'Zuerst Nationalität wählen',
       firstName:'Vorname', lastName:'Nachname',
@@ -1000,6 +1011,7 @@ const I18N = {
         sendWA:'📲 Bestellung per WhatsApp senden', payCard:'💳 Mit Karte zahlen', payPaypal:'🅿️ PayPal (+5%)',
         sendQuote:'📩 Bestellanfrage senden (ohne Zahlung)',
         goBack:'← Zurück',
+        marketing:'Ich möchte Neuigkeiten und Angebote von Il Ciliegio / Siena Wine per E-Mail erhalten (optional). Sie können sich jederzeit abmelden.',
       },
       dutyWarn:{goBack:'← Zurück', understand:'Verstanden →'},
     },
@@ -1043,7 +1055,7 @@ const I18N = {
     caWarn:{title:'Restriction de livraison',msg:"Veuillez noter que nous ne pouvons pas expédier d'alcool vers votre province ou région de destination !",btn:'Compris'},
     dutyPopup:{title:'Avis important',cancel:'Annuler',confirm:'Compris — Envoyer la commande'},
     form:{
-      title:'Inscription client', required:'tous les champs sont obligatoires',
+      title:'Données de la commande', required:'tous les champs sont obligatoires', note:'Vos données servent uniquement à traiter et expédier cette commande. Aucun compte n\'est créé.',
       nationality:'Nationalité', nationalityPh:'Commencez à taper le nom du pays…', noCountry:'Aucun pays trouvé…', taxCode:'Code fiscal (Codice Fiscale)', taxCodePh:'16 caractères',
       zip:'Code postal', zipHint:'(remplit automatiquement la ville et la région)', zipPh:'Entrez le code postal…', zipPhDisabled:"Sélectionnez d'abord la nationalité",
       firstName:'Prénom', lastName:'Nom',
@@ -1118,6 +1130,7 @@ const I18N = {
         sendWA:'📲 Envoyer la commande via WhatsApp', payCard:'💳 Payer par carte', payPaypal:'🅿️ PayPal (+5%)',
         sendQuote:'📩 Envoyer la demande (sans paiement)',
         goBack:'← Retour',
+        marketing:'Je souhaite recevoir par e-mail les nouveautés et offres d\'Il Ciliegio / Siena Wine (facultatif). Vous pouvez vous désinscrire à tout moment.',
       },
       dutyWarn:{goBack:'← Retour', understand:'Compris →'},
     },
@@ -1161,7 +1174,7 @@ const I18N = {
     caWarn:{title:'Restricción de envío',msg:'Ten en cuenta que no podemos enviar alcohol a tu provincia o región de destino.',btn:'Entendido'},
     dutyPopup:{title:'Aviso importante',cancel:'Cancelar',confirm:'Entendido — Enviar pedido'},
     form:{
-      title:'Registro de cliente', required:'todos los campos son obligatorios',
+      title:'Datos del pedido', required:'todos los campos son obligatorios', note:'Tus datos se usan solo para gestionar y enviar este pedido. No se crea ninguna cuenta.',
       nationality:'Nacionalidad', nationalityPh:'Empieza a escribir el nombre del país…', noCountry:'No se encontró ningún país…', taxCode:'Código fiscal (Codice Fiscale)', taxCodePh:'16 caracteres',
       zip:'Código postal', zipHint:'(rellena automáticamente ciudad y región)', zipPh:'Introduce el código postal…', zipPhDisabled:'Selecciona primero la nacionalidad',
       firstName:'Nombre', lastName:'Apellido',
@@ -1236,6 +1249,7 @@ const I18N = {
         sendWA:'📲 Enviar pedido por WhatsApp', payCard:'💳 Pagar con tarjeta', payPaypal:'🅿️ PayPal (+5%)',
         sendQuote:'📩 Enviar solicitud (sin pago)',
         goBack:'← Volver',
+        marketing:'Deseo recibir por correo novedades y ofertas de Il Ciliegio / Siena Wine (opcional). Puedes darte de baja en cualquier momento.',
       },
       dutyWarn:{goBack:'← Volver', understand:'Entendido →'},
     },
@@ -1912,6 +1926,7 @@ function App(){
             order_totals:totalLines.substring(0,490),
             payment_method:'direct_sale',
             promo_code: activePromo ? activePromo.code : '',
+            marketing_consent: mktMeta(),
             order_data: JSON.stringify(buildOrderData(false))
           },
           customer_email:form.emailUser+'@'+form.emailDomain,
@@ -1955,6 +1970,7 @@ function App(){
             order_totals:totalLines.substring(0,490),
             payment_method:'quote_request',
             promo_code: activePromo ? activePromo.code : '',
+            marketing_consent: mktMeta(),
             order_data: JSON.stringify(buildOrderData(true))
           },
           customer_email:form.emailUser+'@'+form.emailDomain,
@@ -1997,6 +2013,7 @@ function App(){
           orderTotals:('Products Total: €'+prod.toFixed(2)+(discount>0?'|'+discLabel+': -€'+discount.toFixed(2):'')+(duty>0?'|Import Duties (10%): €'+duty.toFixed(2):'')+('|Shipping ('+(aRate?aRate.label:'N/A')+'): €'+effectiveSc.toFixed(2))+'|FINAL TOTAL: €'+total.toFixed(2)).substring(0,490),
           method:method,
           promoCode: activePromo ? activePromo.code : '',
+          marketingConsent: mktMeta(),
           channel: (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true?'A':'W',
           orderData: buildOrderData(false),
         })
@@ -2043,7 +2060,7 @@ function App(){
                 ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_vendita');setIsVendita(false);}}>🏪 VENDITA</span>
                 :clubTest
                   ?<span className="gold-text font-bold" style={{cursor:"pointer"}} onClick={()=>{localStorage.removeItem('ciliegio_clubtest');setClubTest(false);}}>🍷 CLUB TEST</span>
-                  :<span style={{color:"#2B2622",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.130</span>}
+                  :<span style={{color:"#2B2622",opacity:0.4,cursor:"pointer"}} onClick={()=>setShowLogin(true)}>v.136</span>}
             </span>
             <LanguageSelector lang={lang} setLang={setLang}/>
           </span>
@@ -2218,7 +2235,7 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
 
   const ok=filled(form.nationality)&&filled(form.name)&&filled(form.surname)&&filled(form.address)&&
     filled(form.zip)&&filled(form.city)&&filled(form.province)&&filled(form.state)&&
-    filled(form.mobile)&&filled(form.emailUser)&&filled(form.emailDomain)&&validDomain(form.emailDomain)&&!domTypo&&
+    validMobile(form)&&filled(form.emailUser)&&filled(form.emailDomain)&&validDomain(form.emailDomain)&&!domTypo&&
     (form.natCode!=='IT'||/^[A-Z0-9]{16}$/.test(form.taxCode||''));
 
   const handleNext=async()=>{
@@ -2242,6 +2259,7 @@ function FormStep({form,setForm,natTxt,setNat,onNext,lang}){
         <h2 className="text-xl gold-text">{L.form.title}</h2>
         <span className="text-xs gold-text opacity-70 italic">{L.form.required}</span>
       </div>
+      {L.form.note&&<p className="text-gray-500" style={{fontSize:'12.5px',marginTop:'-8px',marginBottom:'14px'}}>{L.form.note}</p>}
       <div className="space-y-4">
 
         {/* Nationality */}
@@ -2434,7 +2452,7 @@ function DestFormStep({form,setForm,natTxt,setNat,onBack,onNext,lang}){
   };
 
   const ok=filled(form.nationality)&&filled(form.name)&&filled(form.surname)&&filled(form.address)&&
-    filled(form.zip)&&filled(form.city)&&filled(form.province)&&filled(form.state)&&filled(form.mobile)&&
+    filled(form.zip)&&filled(form.city)&&filled(form.province)&&filled(form.state)&&validMobile(form)&&
     filled(form.emailUser)&&filled(form.emailDomain)&&validDomain(form.emailDomain)&&!domTypo;
 
   const handleNext=async()=>{
@@ -2821,10 +2839,10 @@ function ProductCard({p,onAdd,blocked,lang}){
       {src&&!imgErr
         ?<img src={src} alt={pName(p,lang)} className="prod-img" onError={()=>setImgErr(true)} style={disabled?{filter:'grayscale(100%)'}:{}}/>
         :<div className="prod-img-fallback">🍷</div>}
-      <p className="font-bold leading-tight text-gray-200" style={{fontSize:'14.5px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
-      <SchedaLink id={p.id} lang={lang}/>
+      <p className="prod-name font-bold leading-tight text-gray-200" style={{fontSize:'14.5px',lineHeight:'1.2'}}>{pName(p,lang)}</p>
+      <div style={{minHeight:'18px'}}><SchedaLink id={p.id} lang={lang}/></div>
       <p className="gold-text font-bold" style={{fontSize:'17px'}}>€{(p.price+(window.__INCL?((p.category==='WINE'||p.category==='SPARKLING')?window.__INCL.wine:window.__INCL.other)*slotOf(p.id):0)).toFixed(2)}</p>
-      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'12.5px',lineHeight:'1.25'}}>{inclT(lang).card1(inclC(lang))}<br/>{inclT(lang).card2}</p>}
+      {window.__INCL&&<p className="text-gray-500" style={{fontSize:'12.5px',lineHeight:'1.25',minHeight:'2.5em'}}>{inclT(lang).card1(inclC(lang))}<br/>{inclT(lang).card2}</p>}
       {unavail
         ?<div className="w-full rounded uppercase text-gray-500 border border-gray-700" style={{fontSize:'12.5px',padding:'3px 0'}}>{L.product.outOfStock}</div>
         :blocked
@@ -2948,7 +2966,7 @@ function CartPanel({cart,totals,aRate,hasDuty,dl,addItem,removeItem,onSend,onDir
           :window.__INCL
             ?null
             :<div className="flex justify-between text-gray-400"><span>{L.cart.shipping}</span><span className="text-white"><span className="text-gray-300 mr-1" style={{fontSize:'12.5px'}}>{tierLabel(totals.shipQty,lang,natCode==='IT')}</span>€{totals.ship.toFixed(2)}</span></div>}
-        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#b91c1c',fontSize:'13.5px',marginTop:'2px'}}>{(()=>{const I=window.__INCL,T=inclT(lang),n=I.need;return I.oilOnly?T.addO(n,T.slot(n)):I.hasOil?T.addP(n,T.prod(n))+' / '+T.addO(n,T.slot(n)):T.addP(n,T.prod(n));})()}</p>}
+        {window.__INCL&&!window.__INCL.ok&&totals.qty>0&&<p className="text-right" style={{color:'#b91c1c',fontSize:'13.5px',marginTop:'2px'}}>{(()=>{const I=window.__INCL,T=inclT(lang),n=I.need;return T.addP(n,T.prod(n));})()}</p>}
         {!window.__INCL&&!italyFreeShip&&!totals.sel&&aRate&&!aRate.max_items&&(()=>{const h=shippingTierHint(totals.shipQty,natCode==='IT');return h>0?<p className="text-right" style={{color:'#1d4ed8',fontSize:'12.5px',marginTop:'2px'}}>{L.cart.addMoreItems(h)}</p>:null;})()}
         {totals.qty>0&&!aRate&&<p className="text-yellow-600 text-right" style={{fontSize:'12.5px'}}>{L.cart.noRate}</p>}
         <div className="flex justify-between font-bold gold-text border-t border-gray-800 pt-1 mt-1" style={{fontSize:'13px'}}>
@@ -3191,6 +3209,17 @@ function WineClubSignupStep({form,ship,lang,onBack}){
 }
 
 /* ── CatalogStep ───────────────────────────────────────────── */
+/* v136: consenso marketing facoltativo (casella NON pre-spuntata). Lo stato vive in window.__MKT, azzerato ogni volta che il popup si apre. */
+function mktMeta(){ return window.__MKT===true ? ('yes|'+new Date().toISOString()+'|v1') : 'no'; }
+function MarketingBox({text}){
+  const [on,setOn]=useState(false);
+  useEffect(()=>{ window.__MKT=false; },[]);
+  return(
+    <label style={{display:'flex',alignItems:'flex-start',gap:'8px',textAlign:'left',margin:'0 0 14px 0',cursor:'pointer'}}>
+      <input type="checkbox" checked={on} onChange={e=>{setOn(e.target.checked);window.__MKT=e.target.checked;}} style={{marginTop:'3px',flexShrink:0,width:'16px',height:'16px'}}/>
+      <span className="text-gray-400" style={{fontSize:'12.5px',lineHeight:'1.35'}}>{text}</span>
+    </label>);
+}
 function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
   aRate,aKey,hasDuty,dl,totals,onSend,onDirectSend,onEmail,onSMS,onStripe,onQuoteRequest,getMailtoUrl,isVendita,natCode,province,state,
   resetCart,giftChoice,setGiftChoice,showGiftPopup,setShowGiftPopup,activePromo,setActivePromo,lang}){
@@ -3508,6 +3537,7 @@ function CatalogStep({products,offers,cart,setCart,speed,setSpeed,spSel,
             <p className="gold-text mb-4" style={{fontSize:'13.5px',fontStyle:'italic'}}>
               {!isVendita&&noRate ? L.catalog.orderPopup.choosePaymentQuote : L.catalog.orderPopup.choosePayment}
             </p>
+            <MarketingBox text={L.catalog.orderPopup.marketing}/>
             {isVendita
               ? <button onClick={()=>{setShowOrderPopup(false);onDirectSend();}}
                   className="w-full p-3 rounded font-bold uppercase bg-green-600 hover:bg-green-500 text-white transition mb-2"

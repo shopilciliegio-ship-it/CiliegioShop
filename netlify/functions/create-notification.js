@@ -347,7 +347,7 @@ function emailAddressOf(od, fallback) {
   } catch (e) { return fallback; }
 }
 
-function buildEmailHtml(isShop, customerName, customerEmail, customerPhone, customerAddress, paymentLabel, amount, currency, orderProducts, orderTotals, isQuote, customerTaxCode, orderNumber, mexalNote, lang) {
+function buildEmailHtml(isShop, customerName, customerEmail, customerPhone, customerAddress, paymentLabel, amount, currency, orderProducts, orderTotals, isQuote, customerTaxCode, orderNumber, mexalNote, lang, marketingConsent) {
   var gold = '#D4AF37';
   var L = (!isShop && MAIL_I18N[lang]) || MAIL_I18N.en;
 
@@ -378,7 +378,9 @@ function buildEmailHtml(isShop, customerName, customerEmail, customerPhone, cust
     (customerPhone ? '<tr><td style="padding:6px 12px;font-size:13px;border-bottom:1px solid #eee"><strong>' + L.phone + '</strong></td><td style="padding:6px 12px;font-size:13px;border-bottom:1px solid #eee">' + customerPhone + '</td></tr>' : '') +
     (customerTaxCode ? '<tr><td style="padding:6px 12px;font-size:13px;border-bottom:1px solid #eee"><strong>' + L.taxCode + '</strong></td><td style="padding:6px 12px;font-size:13px;border-bottom:1px solid #eee">' + customerTaxCode + '</td></tr>' : '') +
     (customerAddress ? '<tr><td style="padding:6px 12px;font-size:13px;border-bottom:1px solid #eee"><strong>' + L.address + '</strong></td><td style="padding:6px 12px;font-size:13px;border-bottom:1px solid #eee">' + customerAddress + '</td></tr>' : '') +
-    '<tr><td style="padding:6px 12px;font-size:13px"><strong>' + L.payment + '</strong></td><td style="padding:6px 12px;font-size:13px">' + (isQuote ? '⏳ ' : '✅ ') + paymentLabel + '</td></tr>';
+    '<tr><td style="padding:6px 12px;font-size:13px"><strong>' + L.payment + '</strong></td><td style="padding:6px 12px;font-size:13px">' + (isQuote ? '⏳ ' : '✅ ') + paymentLabel + '</td></tr>' +
+    // Solo nella mail interna: il CRM la legge (v136). Riga in coda, etichetta senza parole che le regex del CRM cercano.
+    (isShop ? '<tr><td style="padding:6px 12px;font-size:13px;border-top:1px solid #eee"><strong>Marketing consent</strong></td><td style="padding:6px 12px;font-size:13px;border-top:1px solid #eee">' + (/^yes\|/.test(marketingConsent || '') ? 'YES | ' + String(marketingConsent).split('|').slice(1).join(' | ') : 'NO') + '</td></tr>' : '');
 
   var productRows = products.map(function(p) {
     return '<tr><td style="padding:7px 12px;font-size:13px;border-bottom:1px solid #f5f5f5">' + p + '</td></tr>';
@@ -714,6 +716,7 @@ async function handleEvent(stripeEvent, brevoKey) {
     const orderProducts   = m.order_products   || '';
     const orderTotals     = m.order_totals     || '';
     const paymentMethod   = m.payment_method   || 'card';
+    const marketingConsent = m.marketing_consent || 'no';
     const promoCode       = m.promo_code       || '';
     const orderData       = readOrderData(m);
     const isQuoteRequest  = paymentMethod === 'quote_request';
@@ -772,7 +775,7 @@ async function handleEvent(stripeEvent, brevoKey) {
       receivedAt: new Date().toISOString(), isQuoteRequest: isQuoteRequest,
       customerName: customerName, customerEmail: customerEmail, customerPhone: customerPhone, customerAddress: customerAddress, customerTaxCode: customerTaxCode,
       orderProducts: orderProducts, orderTotals: orderTotalsOut, amount: amount, currency: currency,
-      paymentMethod: paymentMethod, promoCode: promoCode, orderNumber: orderNumber, orderData: orderData, orderDataProblems: orderDataProblems, emailsSent: false
+      paymentMethod: paymentMethod, promoCode: promoCode, orderNumber: orderNumber, orderData: orderData, orderDataProblems: orderDataProblems, marketingConsent: marketingConsent, emailsSent: false
     });
 
     try {
@@ -808,7 +811,7 @@ async function handleEvent(stripeEvent, brevoKey) {
       }
 
       if (orderData && orderData.bundle) mexal.bundle = orderData.bundle;
-      const shopHtml     = buildEmailHtml(true,  customerName, customerEmail, customerPhone, emailAddress, paymentLabel, amount, currency, orderProducts, orderTotalsOut, isQuoteRequest, customerTaxCode, orderNumber, mexalNoteHtml(mexal));
+      const shopHtml     = buildEmailHtml(true,  customerName, customerEmail, customerPhone, emailAddress, paymentLabel, amount, currency, orderProducts, orderTotalsOut, isQuoteRequest, customerTaxCode, orderNumber, mexalNoteHtml(mexal), undefined, marketingConsent);
       const customerProducts = localizeProductLines(orderProducts ? orderProducts.split('|').map(function(p){ return p.trim(); }).filter(Boolean) : [], orderData, mailLang).join('|');
       const customerPayLabel = paymentMethod === 'paypal' ? paymentLabel : paymentMethod === 'direct_sale' ? MAIL_I18N[mailLang].payDirect : isQuoteRequest ? MAIL_I18N[mailLang].payQuote : MAIL_I18N[mailLang].payCard;
       const customerHtml = buildEmailHtml(false, customerName, customerEmail, customerPhone, emailAddress, customerPayLabel, amount, currency, customerProducts, orderTotalsOut, isQuoteRequest, customerTaxCode, orderNumber, '', mailLang);

@@ -36,6 +36,8 @@ exports.handler = async (event) => {
   const orderProducts   = (body.orderProducts   || '').substring(0, 500);
   const orderTotals     = (body.orderTotals     || '').substring(0, 200);
   const promoCode       = (body.promoCode       || '').substring(0, 24);
+  // Consenso marketing facoltativo: 'no' oppure 'yes|data ISO|versione testo' (v136)
+  const marketingConsent = /^yes\|[0-9TZ:.\-]{10,30}\|v[0-9]+$/.test(String(body.marketingConsent || '')) ? String(body.marketingConsent) : 'no';
   // Canale d'ordine: 'A' = app installata, 'W' = sito web nel browser (v123). Se manca, resta 'A' come prima.
   const channel         = body.channel === 'W' ? 'W' : 'A';
   // Dopo il pagamento il cliente torna sullo stesso indirizzo da cui e' partito (sito o app), non su un altro dominio.
@@ -74,6 +76,7 @@ exports.handler = async (event) => {
     'metadata[order_totals]='   + encodeURIComponent(orderTotals),
     'metadata[payment_method]='   + encodeURIComponent(method),
     'metadata[promo_code]='       + encodeURIComponent(promoCode),
+    'metadata[marketing_consent]=' + encodeURIComponent(marketingConsent),
     'metadata[channel]='          + channel,
     'success_url=' + encodeURIComponent(baseUrl + '/?payment=success&session_id=') + '{CHECKOUT_SESSION_ID}',
     'cancel_url=' + encodeURIComponent(baseUrl + '/?payment=cancel'),
