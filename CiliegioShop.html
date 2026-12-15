@@ -19,7 +19,7 @@
 
     // Service Worker — register directly (no unregister loop that causes reload on iOS PWA)
     if(!window.location.hostname.includes('github.io') && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js?v=104').then(function(reg) {
+      navigator.serviceWorker.register('/sw.js?v=105').then(function(reg) {
         reg.addEventListener('updatefound', function() {
           var newWorker = reg.installing;
           newWorker.addEventListener('statechange', function() {
@@ -1642,12 +1642,30 @@ async function findAddressSuggestion(form){
     const streetPart=lead?lead[2].trim():(m?m[1].trim():baseAddr);
     const houseNo=lead?lead[1]:(m?m[2]:'');
 
-    const pUrl='https://photon.komoot.io/api/?q='+encodeURIComponent(streetPart)+
-      '&limit=10&osm_tag=highway&lat='+cHit.lat+'&lon='+cHit.lon+'&zoom=14&location_bias_scale=0.9';
-    const pRes=await fetch(pUrl);
-    if(!pRes.ok) return null;
-    const pData=await pRes.json();
-    const cands=(pData.features||[]).map(f=>f.properties).filter(p=>p.name||p.street);
+    // Street candidates: Photon first; if it is down/unreachable, fall back to
+    // Nominatim free-text search. Both are normalised to {name,city,postcode,county,state}.
+    let cands=null;
+    try{
+      const pUrl='https://photon.komoot.io/api/?q='+encodeURIComponent(streetPart)+
+        '&limit=10&osm_tag=highway&lat='+cHit.lat+'&lon='+cHit.lon+'&zoom=14&location_bias_scale=0.9';
+      const pRes=await fetch(pUrl);
+      if(pRes.ok){
+        const pData=await pRes.json();
+        cands=(pData.features||[]).map(f=>f.properties).filter(p=>p.name||p.street);
+      }
+    }catch(_){ cands=null; }
+    if(cands===null){
+      const nUrl='https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(streetPart+', '+form.city)+
+        '&countrycodes='+form.natCode.toLowerCase()+'&format=json&addressdetails=1&limit=10';
+      const nRes=await fetch(nUrl,{headers:{'Accept-Language':'en'}});
+      if(!nRes.ok) return null;
+      const nData=await nRes.json();
+      cands=(nData||[]).map(r=>{
+        const a=r.address||{};
+        return {name:a.road||'',city:a.city||a.town||a.village||a.municipality||a.suburb||'',
+          postcode:a.postcode,county:a.county,state:a.state};
+      }).filter(p=>p.name);
+    }
 
     const wantCity=normStreetWord(form.city);
     let best=null,bestScore=-1;
