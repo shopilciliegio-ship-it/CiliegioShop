@@ -2834,7 +2834,7 @@ function SchedaModal({id,lang,prods,onClose}){
           <Det title={T.makerF}>
             {d.maker
               ?<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5',whiteSpace:'pre-line'}}>{d.maker}</p>
-              :<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5'}}><b>{pr.name}</b><br/>{pr.address} · {pr.city}<br/>{pr.phone} · {pr.email}<br/>{T.icqrf}: {pr.icqrf}</p>}
+              :<p className="text-gray-200" style={{fontSize:'12px',lineHeight:'1.5'}}><b>{pr.name}</b><br/>{pr.address} · {pr.city}<br/>{pr.phone} · {pr.email}{d.kind==='wine'&&<><br/>{T.icqrf}: {pr.icqrf}</>}</p>}
             {(d.ean||d.sku)&&<p className="text-gray-500" style={{fontSize:'12.5px',marginTop:'6px'}}>{d.ean&&<>{T.ean}: {d.ean}</>}{d.sku&&<> · {T.sku}: {d.sku}</>}</p>}
           </Det>
         </div>
